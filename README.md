@@ -13,7 +13,7 @@ Una aplicación educativa nativa para macOS, creada para ayudar a la comunidad a
 ![Swift Testing](https://img.shields.io/badge/Swift%20Testing-34C759?logo=swift&logoColor=white)
 ![Status](https://img.shields.io/badge/Estado-Alpha-orange)
 [![Código](https://img.shields.io/badge/C%C3%B3digo-MIT-blue)](LICENSE)
-[![Contenido](https://img.shields.io/badge/Contenido-Derechos%20reservados-orange)](CONTENT-LICENSE.md)
+[![Contenido propio](https://img.shields.io/badge/Contenido%20propio-Derechos%20reservados-orange)](LICENSE-CONTENT.md)
 [![Contribuciones](https://img.shields.io/badge/Contribuciones-Bienvenidas-brightgreen)](CONTRIBUTING.md)
 
 Un proyecto de [Kontrol App Studio](https://github.com/kontroldev).
@@ -32,7 +32,7 @@ El objetivo es ofrecer a la comunidad un entorno de aprendizaje gratuito, accesi
 
 **El objetivo no es memorizar soluciones, sino entenderlas.**
 
-Kontrol Code es un proyecto educativo y colaborativo. Su código fuente se publica bajo la licencia MIT, mientras que el contenido educativo mantiene todos los derechos reservados (consulta [Licencia](#licencia)). Está pensado tanto para quienes empiezan a programar como para desarrolladores que quieran reforzar sus conocimientos de Swift.
+Kontrol Code es un proyecto educativo y colaborativo cuyo código fuente propio es de código abierto bajo la licencia MIT. El contenido educativo y la identidad visual tienen condiciones independientes. Está pensado tanto para quienes empiezan a programar como para desarrolladores que quieran reforzar sus conocimientos de Swift.
 
 > [!NOTE]
 > El proyecto se encuentra en fase alpha. El código fuente es público y las contribuciones son bienvenidas, pero todavía se están validando la seguridad, la calidad y los derechos de distribución del catálogo. No es una versión final ni se anuncia una fecha de lanzamiento.
@@ -255,28 +255,25 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el formato completo, la
 
 ## Licencia
 
-Kontrol Code utiliza dos licencias distintas:
+Kontrol Code distingue dos ámbitos de derechos:
 
-| Estado | Qué incluye | Condiciones |
-| --- | --- | --- |
-| 🟢 **Código abierto — [MIT License](LICENSE)** | Todos los archivos `.swift` de la aplicación y de las pruebas, y la configuración del proyecto de Xcode. | Pueden utilizarse, modificarse, redistribuirse e incluso comercializarse, respetando los avisos de autoría. |
-| 🟠 **Derechos reservados — [Contenido educativo](CONTENT-LICENSE.md)** | Los retos (`.challenge`: enunciados, pistas, código inicial, pruebas, soluciones y traducciones), los textos de la interfaz (`.xcstrings`), las imágenes, el icono, los logotipos, los archivos JSON y demás recursos, tutoriales y vídeos. | Están excluidos de la licencia MIT y no pueden redistribuirse bajo ella. |
-
-### Por qué dos licencias
-
-He tomado esta decisión para fomentar el aprendizaje y la colaboración, pero evitar que otras personas copien íntegramente la aplicación y la publiquen en la App Store.
-
-El código es la parte que más ayuda a quien está aprendiendo: puedes estudiarlo, reutilizar sus ideas y soluciones técnicas en tus propios proyectos y proponer mejoras. El contenido educativo es el trabajo que da identidad a Kontrol Code, por lo que se reserva para que no pueda publicarse una copia de la aplicación con sus retos, sus textos y su imagen.
-
-| Puedes | No puedes, sin autorización por escrito |
+| Ámbito | Licencia y permisos |
 | --- | --- |
-| Estudiar, modificar y reutilizar el código `.swift`, incluso en proyectos comerciales, conservando el aviso de copyright. | Copiar o redistribuir los retos, los textos, las imágenes o el resto del contenido educativo. |
-| Clonar el repositorio y ejecutar la aplicación en tu Mac para aprender. | Publicar en la App Store, o en cualquier otra tienda, una aplicación que incluya el contenido de Kontrol Code. |
-| Proponer mejoras de código y de contenido mediante Pull Requests. | Usar el nombre, el logotipo o la identidad visual de Kontrol Code o Kontrol App Studio en un producto derivado o insinuar que es oficial. |
+| [Código fuente — MIT](LICENSE) | El código Swift propio de la aplicación y la configuración del proyecto Xcode pueden estudiarse, utilizarse, modificarse, redistribuirse e incluso comercializarse, respetando los avisos de autoría y las condiciones de la licencia. |
+| [Contenido educativo e identidad visual — Derechos reservados](LICENSE-CONTENT.md) | Los derechos sobre el contenido original y los recursos de titularidad de Kontrol App Studio se reservan. Los retos, enunciados, pistas, soluciones, pruebas del catálogo, imágenes, textos, iconos, logotipos y otros materiales no se licencian automáticamente bajo MIT. Los contenidos de terceros o colaboradores conservan sus licencias y permisos aplicables. |
 
-Este resumen no sustituye a los textos completos de [LICENSE](LICENSE), [CONTENT-LICENSE.md](CONTENT-LICENSE.md) y [NOTICE](NOTICE).
+### ¿Por qué he elegido este modelo?
 
-Los materiales de terceros conservan sus licencias aplicables y la procedencia de los retos existentes sigue en revisión ([registro de procedencia](docs/CHALLENGE_SOURCES.md)). Tampoco se revocan los derechos concedidos válidamente con anterioridad.
+He tomado esta decisión para fomentar el aprendizaje, el intercambio de conocimientos y la colaboración dentro de la comunidad Swift. Quiero que cualquier persona pueda estudiar el código de Kontrol Code, aprender de su arquitectura, aportar mejoras y utilizar lo aprendido en sus propios proyectos.
+
+Al mismo tiempo, quiero proteger el trabajo creativo que hay detrás de la aplicación y evitar que otras personas copien íntegramente sus contenidos y su identidad para publicar una versión prácticamente idéntica en la App Store sin autorización.
+
+La diferencia es importante: **puedes reutilizar el código MIT, incluso en proyectos comerciales, pero esa licencia no concede permisos sobre el contenido educativo ni la identidad visual.** Es una forma de compartir el conocimiento sin renunciar a los derechos sobre los materiales originales.
+
+Las contribuciones al proyecto son bienvenidas mediante Pull Requests, con revisión del mantenedor y respeto a los derechos de cada autor. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y [NOTICE](NOTICE).
+
+> [!IMPORTANT]
+> La procedencia y licencias de los 20 retos actuales siguen pendientes de revisión. No se presume que sean propiedad de Kontrol App Studio ni que se puedan redistribuir bajo MIT. No debe redistribuirse el catálogo ni la alpha que lo incluye hasta verificar los permisos. Los materiales de terceros conservan sus licencias; no se revocan derechos concedidos válidamente con anterioridad. Consulta [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
 
 ## Autor
 

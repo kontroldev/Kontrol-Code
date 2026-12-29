@@ -5,7 +5,7 @@
 
 ## Flujo de colaboración
 
-1. Crea un fork del repositorio cuando esté público y clónalo.
+1. Crea un fork del repositorio público y clónalo.
 2. Crea una rama descriptiva para tu cambio.
 3. Aplica cambios de alcance reducido, ejecuta las pruebas y documenta su resultado.
 4. Abre un pull request hacia `main`, con una explicación del cambio y su motivación.
@@ -13,14 +13,13 @@
 
 ## Licencia y procedencia
 
-El repositorio usa dos licencias (consulta [NOTICE](NOTICE)):
+El código propio de la aplicación se ofrece bajo la [licencia MIT](LICENSE). El contenido educativo y la identidad visual se rigen de forma separada por la [política de contenido](LICENSE-CONTENT.md), sin perjuicio de los permisos específicos aplicables.
 
-- **Código (`.swift`) y configuración del proyecto:** [MIT License](LICENSE). Las aportaciones de código se aceptan bajo esta licencia.
-- **Contenido educativo** (retos, textos, imágenes y demás recursos): [todos los derechos reservados](CONTENT-LICENSE.md). Al aportar contenido, autorizas al mantenedor a incluirlo y distribuirlo en Kontrol Code en esos términos y conservas tu autoría. En los retos originales, declara `All rights reserved` en `origin.license`.
-
-Los retos existentes requieren una auditoría de procedencia antes de su distribución. No copies enunciados, código, pruebas, soluciones ni traducciones de terceros sin verificar autorización. Las adaptaciones autorizadas conservan su licencia y atribución de origen; si no está clara su compatibilidad, no se aceptarán hasta revisarla. Registra la fuente en [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
-
-Aporta únicamente contenido para el que tengas los derechos necesarios. Los derechos de autor no se transfieren al mantenedor: solo autorizas el uso descrito arriba.
+- Al aportar código Swift o configuración del proyecto bajo la licencia del repositorio, autorizas su uso conforme a los términos de MIT, incluido su uso comercial.
+- Los retos y demás materiales educativos no se licencian automáticamente bajo MIT. Si aportas un reto original, identifica tu autoría y la licencia o permiso real en `origin.license`. Acuerda expresamente con el mantenedor los permisos de uso, adaptación y distribución necesarios para incorporarlo al catálogo y a la aplicación oficial.
+- Las adaptaciones autorizadas conservan su licencia, autoría y atribución. No copies enunciados, código, pruebas, soluciones ni traducciones de terceros sin comprobar el permiso. Registra la fuente en [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
+- Los derechos no se transfieren automáticamente al mantenedor. Cualquier permiso adicional o cambio de licencia deberá acordarse expresamente con los titulares correspondientes.
+- Los retos existentes requieren una auditoría de procedencia antes de su distribución. La revisión de una contribución al catálogo no sustituye esa auditoría.
 
 No incluyas credenciales, datos personales ni material que no tengas permiso de compartir. No utilices los nombres o logotipos del proyecto para presentar una versión derivada como oficial.
 
