@@ -7,7 +7,7 @@
   "summary": "Protege el saldo de una cuenta frente a accesos concurrentes con un actor.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Proteger estado mutable con un actor",
     "Validar operaciones con errores tipados",

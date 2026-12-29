@@ -7,7 +7,7 @@
   "summary": "Añade capacidades a Int y String sin modificar sus tipos originales.",
   "route": "swift-idiomatico",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Extender tipos de la biblioteca estándar",
     "Escribir propiedades calculadas en extensiones",

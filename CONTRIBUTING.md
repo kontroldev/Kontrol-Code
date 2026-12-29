@@ -13,7 +13,7 @@
 
 ## Licencia y procedencia
 
-El código original y los retos propios se ofrecen bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). Las contribuciones originales deben declarar `PolyForm-Noncommercial-1.0.0` en el campo `origin.license` de los retos. Las adaptaciones conservan su licencia y atribución de origen; si no está clara su compatibilidad, no se aceptarán hasta revisarla.
+El código propio de la aplicación se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). Los retos existentes requieren una auditoría de procedencia antes de su distribución. Para nuevos retos genuinamente originales que se licencien bajo los términos no comerciales del proyecto, declara `PolyForm-Noncommercial-1.0.0` en `origin.license`. No copies enunciados, código, pruebas, soluciones ni traducciones de terceros sin verificar autorización. Las adaptaciones autorizadas conservan su licencia y atribución de origen; si no está clara su compatibilidad, no se aceptarán hasta revisarla. Registra la fuente en [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
 
 Aporta únicamente contenido para el que tengas los derechos necesarios. Al contribuir bajo la licencia del repositorio, autorizas su uso conforme a esos términos; si se necesita una autorización comercial adicional para una futura distribución oficial, se solicitará un acuerdo separado antes de incorporar la contribución. Los derechos no se transfieren automáticamente al mantenedor.
 

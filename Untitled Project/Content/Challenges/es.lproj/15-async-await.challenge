@@ -7,7 +7,7 @@
   "summary": "Carga varios recursos en paralelo con un TaskGroup conservando el orden.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Lanzar trabajo concurrente con withThrowingTaskGroup",
     "Conservar el orden de los resultados",

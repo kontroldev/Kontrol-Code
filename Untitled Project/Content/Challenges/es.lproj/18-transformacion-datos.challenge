@@ -7,7 +7,7 @@
   "summary": "Agrupa ventas por producto y obtén un ranking estable.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Agrupar con Dictionary(_:uniquingKeysWith:)",
     "Ordenar con varios criterios",

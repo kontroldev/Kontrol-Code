@@ -7,7 +7,7 @@
   "summary": "Haz que distintas figuras cumplan un mismo protocolo y trabaja con ellas juntas.",
   "route": "swift-idiomatico",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Conformar tipos a un protocolo",
     "Usar existenciales con any",

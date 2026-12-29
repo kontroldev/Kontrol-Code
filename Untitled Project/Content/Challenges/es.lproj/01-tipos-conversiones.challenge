@@ -7,7 +7,7 @@
   "summary": "Convierte temperaturas entre Double e Int sin perder precisión por el camino.",
   "route": "fundamentos",
   "difficulty": "principiante",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Operar con Double",
     "Convertir Double en Int redondeando",

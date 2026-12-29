@@ -7,7 +7,7 @@
   "summary": "Implementa la regla de los años bisiestos y diseña los datos de un test parametrizado.",
   "route": "testing",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Entender @Test(arguments:)",
     "Elegir datos que cubran cada rama de una regla",

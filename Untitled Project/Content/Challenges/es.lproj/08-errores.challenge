@@ -7,7 +7,7 @@
   "summary": "Valida contraseñas lanzando errores tipados y descriptivos.",
   "route": "swift-idiomatico",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Definir errores con un enum",
     "Lanzar errores tipados con throws(Tipo)",

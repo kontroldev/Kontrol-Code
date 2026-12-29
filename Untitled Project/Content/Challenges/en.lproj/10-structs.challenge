@@ -7,7 +7,7 @@
   "summary": "Build a shopping cart with value semantics and mutating methods.",
   "route": "swift-idiomatico",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Write mutating methods",
     "Protect state with private(set)",

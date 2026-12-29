@@ -7,7 +7,7 @@
   "summary": "Think like a test writer: design the cases that break a division.",
   "route": "testing",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Identify edge cases",
     "State the expected result of each case",

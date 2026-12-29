@@ -157,11 +157,11 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el formato de los retos
 
 ## Licencia
 
-El código y los retos originales de Kontrol Code se ofrecen bajo la [PolyForm Noncommercial License 1.0.0](LICENSE), para los usos permitidos por esa licencia. Puedes estudiar, clonar, modificar y distribuir versiones con fines permitidos por ella. La explotación comercial que no esté autorizada por sus términos requiere permiso adicional del titular de los derechos.
+El código propio de la aplicación Kontrol Code se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE), para los usos permitidos por esa licencia. Esta licencia no se extiende automáticamente al catálogo de retos, sus enunciados, código inicial, tests o soluciones de procedencia externa o pendiente de verificar. Puedes estudiar, clonar, modificar y distribuir versiones con fines permitidos por ella. La explotación comercial que no esté autorizada por sus términos requiere permiso adicional del titular de los derechos.
 
 El proyecto es *source available*, no software de código abierto en el sentido de la OSI. El nombre, logotipo e identidad visual de Kontrol Code y Kontrol App Studio no se licencian para identificar productos derivados ni insinuar afiliación. Consulta [NOTICE](NOTICE).
 
-Los componentes y materiales de terceros conservan sus licencias y avisos. Esta política no revoca derechos que ya se hayan concedido válidamente bajo otras licencias.
+Los componentes y materiales de terceros conservan sus licencias y avisos. El catálogo existente está pendiente de una auditoría de procedencia y permisos; las declaraciones de licencia de sus metadatos no se consideran verificadas. No se debe publicar ni distribuir el catálogo ni la alpha existente hasta resolver esta revisión. Consulta [el registro de procedencia](docs/CHALLENGE_SOURCES.md). Esta política no revoca derechos que ya se hayan concedido válidamente bajo otras licencias.
 
 ## Autor
 

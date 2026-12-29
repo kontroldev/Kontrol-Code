@@ -7,7 +7,7 @@
   "summary": "Detecta palíndromos ignorando mayúsculas, espacios, signos y tildes.",
   "route": "fundamentos",
   "difficulty": "principiante",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
   "objectives": [
     "Recorrer los Character de un String",
     "Normalizar texto (mayúsculas y tildes)",
