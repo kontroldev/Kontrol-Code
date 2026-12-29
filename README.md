@@ -265,24 +265,20 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el formato completo, la
 
 ## Licencia
 
-El código propio de la aplicación Kontrol Code se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE).
+Kontrol Code distingue tres ámbitos de derechos para favorecer el aprendizaje y la colaboración, sin autorizar automáticamente la explotación comercial del proyecto ni la reutilización de todos sus materiales.
 
-La intención del proyecto es que cualquier persona pueda aprender, estudiar el código y colaborar sin convertir la aplicación en un producto de explotación comercial no autorizada.
-
-| Puedes, conforme a la licencia | No puedes, salvo autorización o permiso aplicable |
+| Ámbito | Condiciones |
 | --- | --- |
-| Descargar y estudiar el código propio. | Revender la aplicación con fines comerciales no autorizados. |
-| Clonar y modificar el código para los usos permitidos. | Explotar comercialmente el código fuera de los términos de la licencia. |
-| Proponer mejoras mediante Pull Requests. | Presentar una versión derivada como la aplicación oficial de Kontrol App Studio. |
-| Compartir versiones para usos permitidos, conservando los avisos exigidos. | Eliminar los avisos de licencia y atribución exigidos. |
+| Código fuente propio de la aplicación | [PolyForm Noncommercial License 1.0.0](LICENSE). Puedes estudiarlo, clonarlo, modificarlo y distribuirlo para los usos permitidos por la licencia. |
+| Contenido educativo | [Política de contenido](LICENSE-CONTENT.md). Los retos, enunciados, pistas, código inicial, tests, soluciones y traducciones tienen un régimen independiente, sujeto a su autoría y licencia aplicable. |
+| Identidad visual | Los derechos propios sobre los nombres, logotipos, iconos y elementos de marca se reservan; no puedes presentar derivados como productos oficiales ni insinuar afiliación. Consulta [NOTICE](NOTICE). |
 
-La licencia permite los usos contemplados en su texto, incluidas determinadas excepciones institucionales. Este resumen no sustituye a la licencia completa.
+Las contribuciones se reciben mediante Pull Requests, con revisión del mantenedor y respeto a los derechos de cada autor. Consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Kontrol Code es un proyecto *source available*, no software libre ni código abierto según la definición de la Open Source Initiative, ya que restringe los usos comerciales que no estén autorizados.
+**La licencia PolyForm no autoriza la explotación comercial fuera de sus términos.** Incluye determinados usos institucionales y educativos, según su texto completo. Kontrol Code es un proyecto *source available*, no software libre ni código abierto según la definición de la Open Source Initiative.
 
-La licencia del software propio **no concede automáticamente derechos sobre los retos existentes de procedencia externa o pendiente de verificar**, sus enunciados, código inicial, tests, soluciones o traducciones. Los materiales de terceros conservan sus licencias aplicables. No debe redistribuirse el catálogo ni la alpha que lo incluye hasta verificar los permisos. Tampoco se revocan derechos concedidos válidamente con anterioridad.
-
-El nombre, logotipo e identidad visual de Kontrol Code y Kontrol App Studio no se licencian para identificar productos derivados ni insinuar afiliación. Consulta [NOTICE](NOTICE) y [CONTRIBUTING.md](CONTRIBUTING.md).
+> [!IMPORTANT]
+> La procedencia y licencias de los 20 retos actuales siguen pendientes de revisión. No se concede una licencia general sobre este catálogo. No debe redistribuirse el catálogo ni la alpha que lo incluye hasta verificar los permisos. Los materiales de terceros conservan sus licencias y no se revocan derechos concedidos válidamente con anterioridad. Consulta [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
 
 ## Autor
 
