@@ -3,6 +3,22 @@
 ¡Gracias por ayudar a otras personas a aprender Swift! La forma más útil de contribuir es
 **añadir o mejorar retos**.
 
+## Flujo de colaboración
+
+1. Crea un fork del repositorio cuando esté público y clónalo.
+2. Crea una rama descriptiva para tu cambio.
+3. Aplica cambios de alcance reducido, ejecuta las pruebas y documenta su resultado.
+4. Abre un pull request hacia `main`, con una explicación del cambio y su motivación.
+5. El mantenedor revisará la aportación antes de incorporarla. Los cambios no se integran automáticamente.
+
+## Licencia y procedencia
+
+El código propio de la aplicación se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). Los retos existentes requieren una auditoría de procedencia antes de su distribución. Para nuevos retos genuinamente originales que se licencien bajo los términos no comerciales del proyecto, declara `PolyForm-Noncommercial-1.0.0` en `origin.license`. No copies enunciados, código, pruebas, soluciones ni traducciones de terceros sin verificar autorización. Las adaptaciones autorizadas conservan su licencia y atribución de origen; si no está clara su compatibilidad, no se aceptarán hasta revisarla. Registra la fuente en [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
+
+Aporta únicamente contenido para el que tengas los derechos necesarios. Al contribuir bajo la licencia del repositorio, autorizas su uso conforme a esos términos; si se necesita una autorización comercial adicional para una futura distribución oficial, se solicitará un acuerdo separado antes de incorporar la contribución. Los derechos no se transfieren automáticamente al mantenedor.
+
+No incluyas credenciales, datos personales ni material que no tengas permiso de compartir. No utilices los nombres o logotipos del proyecto para presentar una versión derivada como oficial.
+
 ## Formato `.challenge`
 
 Cada reto es un archivo de texto en `Untitled Project/Content/Challenges/es.lproj/` (español) y su
