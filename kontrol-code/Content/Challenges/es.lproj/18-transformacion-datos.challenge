@@ -7,7 +7,7 @@
   "summary": "Agrupa ventas por producto y obtén un ranking estable.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Agrupar con Dictionary(_:uniquingKeysWith:)",
     "Ordenar con varios criterios",

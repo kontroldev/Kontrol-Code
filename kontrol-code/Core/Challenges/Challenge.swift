@@ -3,7 +3,7 @@ import Foundation
 /// Ruta de aprendizaje a la que pertenece un reto (Product Discovery, p.3).
 nonisolated enum ChallengeRoute: String, Codable, CaseIterable, Sendable, Identifiable {
     case fundamentos
-    case idiomatico = "swift-idiomatico"
+    case intermedio = "swift-intermedio"
     case avanzado = "swift-avanzado"
     case testing
 
@@ -12,7 +12,7 @@ nonisolated enum ChallengeRoute: String, Codable, CaseIterable, Sendable, Identi
     var title: LocalizedStringResource {
         switch self {
         case .fundamentos: LocalizedStringResource("Fundamentos", comment: "Learning route name: Swift fundamentals")
-        case .idiomatico: LocalizedStringResource("Swift intermedio", comment: "Learning route name: intermediate Swift")
+        case .intermedio: LocalizedStringResource("Swift intermedio", comment: "Learning route name: intermediate Swift")
         case .avanzado: LocalizedStringResource("Swift avanzado", comment: "Learning route name: advanced Swift")
         case .testing: LocalizedStringResource("Testing", comment: "Learning route name: software testing")
         }

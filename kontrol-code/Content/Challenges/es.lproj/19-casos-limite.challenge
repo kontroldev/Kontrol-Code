@@ -7,7 +7,7 @@
   "summary": "Piensa como quien escribe tests: diseña los casos que rompen una división.",
   "route": "testing",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Identificar casos límite",
     "Expresar el resultado esperado de cada caso",

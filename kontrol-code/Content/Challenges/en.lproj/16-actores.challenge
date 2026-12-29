@@ -7,7 +7,7 @@
   "summary": "Protect an account balance from concurrent access with an actor.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Protect mutable state with an actor",
     "Validate operations with typed errors",

@@ -7,7 +7,7 @@
   "summary": "Create functions that return functions and capture their own state.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Return closures from functions",
     "Understand variable capture",

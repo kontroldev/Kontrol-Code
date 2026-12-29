@@ -5,9 +5,9 @@
   "number": 9,
   "title": "Enums",
   "summary": "Model a traffic light with an enum that knows its next state.",
-  "route": "swift-idiomatico",
+  "route": "swift-intermedio",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Add computed properties to an enum",
     "Use an exhaustive switch without default",

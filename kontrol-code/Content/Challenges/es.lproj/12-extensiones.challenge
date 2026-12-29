@@ -5,9 +5,9 @@
   "number": 12,
   "title": "Extensiones",
   "summary": "Añade capacidades a Int y String sin modificar sus tipos originales.",
-  "route": "swift-idiomatico",
+  "route": "swift-intermedio",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Extender tipos de la biblioteca estándar",
     "Escribir propiedades calculadas en extensiones",

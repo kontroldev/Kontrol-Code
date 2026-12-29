@@ -5,9 +5,9 @@
   "number": 11,
   "title": "Protocols",
   "summary": "Make different shapes conform to the same protocol and work with them together.",
-  "route": "swift-idiomatico",
+  "route": "swift-intermedio",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Conform types to a protocol",
     "Use existentials with any",

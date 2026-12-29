@@ -7,7 +7,7 @@
   "summary": "Classify an age into a life stage, paying attention to the boundary values.",
   "route": "fundamentos",
   "difficulty": "principiante",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Use switch with ranges",
     "Handle invalid values",

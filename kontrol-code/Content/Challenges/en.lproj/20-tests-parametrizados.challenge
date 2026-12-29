@@ -7,7 +7,7 @@
   "summary": "Implement the leap year rule and design the data for a parameterized test.",
   "route": "testing",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Understand @Test(arguments:)",
     "Choose data that covers every branch of a rule",

@@ -5,9 +5,9 @@
   "number": 11,
   "title": "Protocolos",
   "summary": "Haz que distintas figuras cumplan un mismo protocolo y trabaja con ellas juntas.",
-  "route": "swift-idiomatico",
+  "route": "swift-intermedio",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Conformar tipos a un protocolo",
     "Usar existenciales con any",

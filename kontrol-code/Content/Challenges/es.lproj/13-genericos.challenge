@@ -7,7 +7,7 @@
   "summary": "Implementa una pila genérica y una búsqueda de duplicados para cualquier tipo Hashable.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Declarar tipos genéricos",
     "Restringir genéricos con protocolos (Hashable)",

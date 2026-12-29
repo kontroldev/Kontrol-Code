@@ -52,7 +52,7 @@ Solución de referencia (debe pasar todos los tests). No se muestra en la app.
 | `version` | Entero > 0. Súbelo si cambias tests o firma |
 | `number` | Posición en el catálogo; los números son contiguos desde 1 y únicos |
 | `title`, `summary`, `signature` | Texto no vacío |
-| `route` | `fundamentos`, `swift-idiomatico`, `swift-avanzado` o `testing` |
+| `route` | `fundamentos`, `swift-intermedio`, `swift-avanzado` o `testing` |
 | `difficulty` | `principiante`, `intermedio` o `avanzado` |
 | `origin` | `kind` (`original` o `adaptation`), `author`, `license`; las adaptaciones exigen `sourceURL` |
 | `objectives`, `rubric` | Listas no vacías |

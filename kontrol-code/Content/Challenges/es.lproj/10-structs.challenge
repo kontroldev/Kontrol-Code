@@ -5,9 +5,9 @@
   "number": 10,
   "title": "Structs",
   "summary": "Construye un carrito de la compra con semántica de valor y métodos mutating.",
-  "route": "swift-idiomatico",
+  "route": "swift-intermedio",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Escribir métodos mutating",
     "Proteger el estado con private(set)",

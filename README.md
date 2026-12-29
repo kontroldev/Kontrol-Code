@@ -80,30 +80,19 @@ Cada reto incluye un enunciado, objetivos, código inicial, pistas, criterios de
 
 ### Instalar la app desde una release
 
-Si no quieres compilar el proyecto, puedes descargar la app ya compilada desde la página de [releases](https://github.com/kontroldev/kontrol-code/releases):
+Cuando exista una release cuya distribución esté autorizada y validada, podrá descargarse desde la página de [releases](https://github.com/kontroldev/kontrol-code/releases):
 
-1. Descarga `KontrolCode-<versión>-macOS.zip` y, si quieres, comprueba su integridad con el archivo `.sha256` que lo acompaña:
+1. Descarga el archivo `KontrolCode-<versión>-macOS.zip` y verifica su integridad con el archivo `.sha256` correspondiente:
 
    ```bash
    shasum -a 256 -c KontrolCode-<versión>-macOS.zip.sha256
    ```
 
 2. Descomprime el zip y mueve `KontrolCode.app` a la carpeta **Aplicaciones**.
-3. Instala Xcode o, como mínimo, las Command Line Tools (`xcode-select --install`). Sin una toolchain de Swift la app se abre, pero no puede compilar ni ejecutar los retos.
+3. Instala Xcode o las Command Line Tools (`xcode-select --install`). Sin una toolchain de Swift la app no puede compilar ni ejecutar los retos.
 
 > [!IMPORTANT]
-> Durante la alpha, la app no está firmada con Developer ID ni notarizada por Apple. La primera vez que la abras, macOS mostrará un aviso indicando que no puede verificar la app y solo ofrecerá moverla a la papelera o cancelar. En las versiones recientes de macOS, abrirla con clic derecho → **Abrir** ya no evita este bloqueo.
-
-Para abrirla la primera vez, elige una de estas opciones:
-
-- **Desde Ajustes del Sistema:** intenta abrir la app, pulsa **Cancelar** y ve a **Ajustes del Sistema → Privacidad y seguridad**. Al final de la sección **Seguridad** aparecerá un aviso sobre KontrolCode: pulsa **Abrir igualmente** y confirma con tu contraseña.
-- **Desde Terminal:** elimina el atributo de cuarentena que macOS añade a los archivos descargados:
-
-  ```bash
-  xattr -dr com.apple.quarantine /Applications/KontrolCode.app
-  ```
-
-Después de este paso, la app se abrirá con normalidad. Haz esto solo con copias descargadas de este repositorio y, preferiblemente, tras verificar el checksum.
+> La alpha no está firmada con Developer ID ni notarizada por Apple. Si macOS no permite abrir una copia, utiliza el proyecto de Xcode mientras se completa la validación. La existencia de una release no sustituye la auditoría de procedencia del catálogo ni confirma su autorización para redistribuirse.
 
 ### Clonar y abrir el proyecto
 
@@ -112,21 +101,15 @@ git clone https://github.com/kontroldev/kontrol-code.git
 cd kontrol-code
 ```
 
-Abre el proyecto de Xcode que esté presente en el repositorio:
+Abre el proyecto en Xcode:
 
 ```bash
-if [ -d "kontrol-code.xcodeproj" ]; then
-  open kontrol-code.xcodeproj
-else
-  open "kontrol-code.xcodeproj"
-fi
+open kontrol-code.xcodeproj
 ```
-
-El nombre anterior del proyecto puede aparecer en revisiones publicadas antes del cambio de nombre.
 
 En Xcode:
 
-1. Selecciona el esquema de la aplicación y el destino **My Mac**.
+1. Selecciona el esquema **kontrol-code** y el destino **My Mac**.
 2. Si Xcode solicita configurar la firma, utiliza tu propio equipo de desarrollo o una configuración de firma local compatible. No necesitas el equipo de firma de Kontrol App Studio.
 3. Pulsa **⌘R** para compilar y ejecutar.
 4. Si el ejecutor no localiza Swift, comprueba la instalación de Xcode y de la toolchain.
@@ -168,42 +151,38 @@ flowchart TD
 ### Estructura del proyecto
 
 ```text
-kontrol-code/
-├── App/                # Punto de entrada, estado y navegación
-├── Assets.xcassets/     # Recursos visuales
+kontrol-code.xcodeproj/   # Proyecto de Xcode
+kontrol-code/             # Código de la aplicación
+├── App/                  # Punto de entrada, estado y navegación
+├── Assets.xcassets/      # Icono, logotipo y colores
 ├── Content/
-│   └── Challenges/     # Retos en español e inglés
+│   └── Challenges/       # Retos (es.lproj y en.lproj)
 ├── Core/
-│   ├── Challenges/    # Catálogo y validación de retos
-│   ├── Markdown/      # Procesamiento de contenido
-│   ├── Mentor/        # Mentor educativo
-│   ├── Progress/      # Persistencia y reglas de progreso
-│   └── Runner/        # Compilación y ejecución local
-└── Features/          # Pantallas y componentes
+│   ├── Challenges/       # Catálogo y validación de retos
+│   ├── Markdown/         # Procesamiento de contenido
+│   ├── Mentor/           # Mentor educativo
+│   ├── Progress/         # Persistencia y reglas de progreso
+│   └── Runner/           # Compilación y ejecución local
+├── Features/             # Pantallas y componentes
+└── Localizable.xcstrings # Textos de la interfaz en español e inglés
 
-KontrolCodeTests/      # Pruebas unitarias y de integración
-KontrolCodeUITests/    # Pruebas de interfaz
-docs/                # Documentación de seguridad y procedencia
-.github/             # Normas de colaboración en GitHub
+KontrolCodeTests/         # Pruebas unitarias y de integración
+KontrolCodeUITests/       # Pruebas de interfaz
+Recursos/                 # Imágenes del proyecto
+docs/                     # Documentación de seguridad y procedencia
+.github/                  # Normas de colaboración en GitHub
 ```
 
 ## Testing y calidad
 
 El proyecto ya incluye suites con Swift Testing y pruebas de interfaz con XCTest. La validación abarca el catálogo, el parser de retos, la ejecución de soluciones, los diagnósticos del compilador, el progreso y el mentor.
 
-Para ejecutar las pruebas desde Xcode, selecciona el esquema de la aplicación y pulsa **⌘U**.
+Para ejecutar las pruebas desde Xcode, selecciona el esquema **kontrol-code** y pulsa **⌘U**.
 
-Si prefieres utilizar Terminal, identifica primero el proyecto y sus esquemas:
-
-```bash
-PROJECT="kontrol-code.xcodeproj"
-xcodebuild -list -project "$PROJECT"
-```
-
-Con el esquema actual, el comando de referencia es:
+Si prefieres utilizar Terminal:
 
 ```bash
-xcodebuild -project "$PROJECT" \
+xcodebuild -project kontrol-code.xcodeproj \
   -scheme "kontrol-code" \
   -destination 'platform=macOS' \
   test

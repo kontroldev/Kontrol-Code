@@ -5,9 +5,9 @@
   "number": 8,
   "title": "Errores",
   "summary": "Valida contraseñas lanzando errores tipados y descriptivos.",
-  "route": "swift-idiomatico",
+  "route": "swift-intermedio",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Definir errores con un enum",
     "Lanzar errores tipados con throws(Tipo)",

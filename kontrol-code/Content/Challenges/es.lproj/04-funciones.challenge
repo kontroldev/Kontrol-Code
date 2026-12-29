@@ -7,7 +7,7 @@
   "summary": "Diseña funciones con etiquetas de argumento y valores por defecto.",
   "route": "fundamentos",
   "difficulty": "principiante",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Usar etiquetas de argumento",
     "Declarar parámetros con valor por defecto",

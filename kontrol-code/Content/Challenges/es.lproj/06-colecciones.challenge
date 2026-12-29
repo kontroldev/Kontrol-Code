@@ -7,7 +7,7 @@
   "summary": "Practica filter y sorted para quedarte con los números pares ordenados.",
   "route": "fundamentos",
   "difficulty": "principiante",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Usar filter",
     "Ordenar con sorted",

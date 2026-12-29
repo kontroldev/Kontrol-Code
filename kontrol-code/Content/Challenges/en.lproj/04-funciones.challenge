@@ -7,7 +7,7 @@
   "summary": "Design functions with argument labels and default values.",
   "route": "fundamentos",
   "difficulty": "principiante",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
   "objectives": [
     "Use argument labels",
     "Declare parameters with default values",
