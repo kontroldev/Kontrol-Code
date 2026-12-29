@@ -111,7 +111,7 @@ final class AppModel {
         do {
             let locator = ToolchainLocator(
                 executor: POSIXProcessExecutor(),
-                environment: ChallengeRunner(workspaceRoot: ChallengeRunner.defaultWorkspaceRoot()).environment
+                environment: ChallengeRunner.childEnvironment()
             )
             let toolchain = try await locator.locate()
             toolchainStatus = .ready(toolchain.version)

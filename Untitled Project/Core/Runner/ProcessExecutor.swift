@@ -100,7 +100,7 @@ nonisolated struct POSIXProcessExecutor: ProcessExecuting {
         posix_spawn_file_actions_addopen(&fileActions, STDIN_FILENO, "/dev/null", O_RDONLY, 0)
         posix_spawn_file_actions_addopen(&fileActions, STDOUT_FILENO, outputPath, O_WRONLY | O_CREAT | O_TRUNC, 0o600)
         posix_spawn_file_actions_adddup2(&fileActions, STDOUT_FILENO, STDERR_FILENO)
-        posix_spawn_file_actions_addchdir_np(&fileActions, workingDirectory.path(percentEncoded: false))
+        posix_spawn_file_actions_addchdir(&fileActions, workingDirectory.path(percentEncoded: false))
 
         var attributes = posix_spawnattr_t(nil as OpaquePointer?)
         posix_spawnattr_init(&attributes)
@@ -111,24 +111,17 @@ nonisolated struct POSIXProcessExecutor: ProcessExecuting {
         let argv = [executable.path(percentEncoded: false)] + arguments
         let envp = environment.map { "\($0.key)=\($0.value)" }
 
-        var pid: pid_t = 0
-        let result = withCStringArray(argv) { argvPointer in
-            withCStringArray(envp) { envPointer in
-                posix_spawn(&pid, argv[0], &fileActions, &attributes, argvPointer, envPointer)
-            }
+        // Arrays de C terminados en NULL; se liberan al salir.
+        let argvPointers: [UnsafeMutablePointer<CChar>?] = argv.map { strdup($0) } + [nil]
+        let envPointers: [UnsafeMutablePointer<CChar>?] = envp.map { strdup($0) } + [nil]
+        defer {
+            argvPointers.forEach { free($0) }
+            envPointers.forEach { free($0) }
         }
+
+        var pid: pid_t = 0
+        let result = posix_spawn(&pid, argv[0], &fileActions, &attributes, argvPointers, envPointers)
         guard result == 0 else { throw ProcessExecutionError.spawnFailed(errno: result) }
         return pid
-    }
-
-    private func withCStringArray<R>(
-        _ strings: [String],
-        _ body: (UnsafePointer<UnsafeMutablePointer<CChar>?>) -> R
-    ) -> R {
-        let pointers: [UnsafeMutablePointer<CChar>?] = strings.map { strdup($0) } + [nil]
-        defer { pointers.forEach { free($0) } }
-        return pointers.withUnsafeBufferPointer { buffer in
-            body(buffer.baseAddress!)
-        }
     }
 }

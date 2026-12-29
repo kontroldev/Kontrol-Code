@@ -17,7 +17,7 @@
   "estimatedMinutes": 12,
   "hints": [
     "En Swift cada parámetro puede tener una etiqueta externa (la que se escribe al llamar) y un nombre interno (el que usas dentro).",
-    "Para clamp puedes combinar Swift.min y Swift.max. Dentro de la función, min y max son los nombres de las etiquetas, así que usa los nombres internos lower y upper."
+    "Para clamp puedes combinar las funciones estándar min y max. Dentro de la función usa los nombres internos lower y upper, no las etiquetas."
   ],
   "rubric": [
     "Respeta exactamente las firmas pedidas",

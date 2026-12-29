@@ -64,7 +64,7 @@ struct POSIXProcessExecutorTests {
         }
     }
 
-    @Test("Traduce el estado de waitpid", arguments: [(0x0300, Int32(3)), (0x0009, Int32(137)), (0, Int32(0))])
+    @Test("Traduce el estado de waitpid", arguments: [(Int32(0x0300), Int32(3)), (Int32(0x0009), Int32(137)), (Int32(0), Int32(0))])
     func exitCodeTranslation(status: Int32, expected: Int32) {
         #expect(POSIXProcessExecutor.exitCode(from: status) == expected)
     }

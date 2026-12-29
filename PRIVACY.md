@@ -3,7 +3,7 @@
 Kontrol Code funciona **íntegramente en tu Mac**.
 
 - **Sin servidor propio, sin cuentas y sin analíticas.** La app no envía datos a ningún sitio.
-- **Tu código y tu progreso** se guardan localmente con SwiftData en el contenedor de la app.
+- **Tu código y tu progreso** se guardan localmente con SwiftData (en `~/Library/Application Support`).
   Puedes borrarlos desde *Ajustes → Privacidad → Borrar progreso local…*.
 - **Ejecución de retos:** se compila con tu toolchain de Swift en
   `~/Library/Caches/KontrolCode/Workspaces`. Los procesos hijos reciben un entorno mínimo

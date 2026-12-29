@@ -142,9 +142,11 @@ nonisolated enum ChallengeValidator {
             throw .invalidMetadata("las adaptaciones deben indicar sourceURL")
         }
 
-        try requireText(challenge.statement, "statement")
-        try requireText(challenge.starterCode, "starter")
-        try requireText(challenge.referenceSolution, "solution")
+        for (value, field) in [(challenge.statement, "statement"), (challenge.starterCode, "starter"),
+                               (challenge.referenceSolution, "solution")]
+        where value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            throw .invalidContent("la sección '\(field)' está vacía")
+        }
         guard challenge.testCode.contains("import Testing") else {
             throw .invalidContent("los tests deben usar Swift Testing (import Testing)")
         }

@@ -37,7 +37,12 @@ nonisolated struct ChallengeRunner: ChallengeRunning {
     var homeDirectory: URL = FileManager.default.homeDirectoryForCurrentUser
 
     /// Entorno mínimo para los procesos hijos: no se heredan tokens ni claves del usuario.
-    var environment: [String: String] {
+    var environment: [String: String] { Self.childEnvironment(homeDirectory: homeDirectory) }
+
+    static func childEnvironment(
+        homeDirectory: URL = FileManager.default.homeDirectoryForCurrentUser,
+        parentEnvironment: [String: String] = ProcessInfo.processInfo.environment
+    ) -> [String: String] {
         var env = [
             "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
             "HOME": homeDirectory.path(percentEncoded: false),
@@ -45,7 +50,7 @@ nonisolated struct ChallengeRunner: ChallengeRunning {
             "LANG": "en_US.UTF-8",
             "NO_COLOR": "1",
         ]
-        if let developerDir = ProcessInfo.processInfo.environment["DEVELOPER_DIR"] {
+        if let developerDir = parentEnvironment["DEVELOPER_DIR"] {
             env["DEVELOPER_DIR"] = developerDir
         }
         return env
@@ -55,10 +60,20 @@ nonisolated struct ChallengeRunner: ChallengeRunning {
         URL.cachesDirectory.appending(path: "KontrolCode/Workspaces", directoryHint: .isDirectory)
     }
 
-    @concurrent
+    /// Compartida por todas las instancias: protege cada directorio de trabajo.
+    private static let workspaceQueue = KeyedSerialQueue()
+
     func run(challenge: Challenge, code: String) async -> RunReport {
-        let start = ContinuousClock.now
         let workspace = ChallengeWorkspace(root: workspaceRoot, challengeID: challenge.id)
+        let key = workspace.directory.standardizedFileURL.path(percentEncoded: false)
+        return await Self.workspaceQueue.run(key: key) {
+            await self.runExclusively(challenge: challenge, code: code, workspace: workspace)
+        }
+    }
+
+    @concurrent
+    private func runExclusively(challenge: Challenge, code: String, workspace: ChallengeWorkspace) async -> RunReport {
+        let start = ContinuousClock.now
         let sanitizer = OutputSanitizer(workspace: workspace.directory, homeDirectory: homeDirectory)
 
         func report(_ outcome: RunOutcome, tests: [TestCaseResult] = [], diagnostics: [CompilerDiagnostic] = [],

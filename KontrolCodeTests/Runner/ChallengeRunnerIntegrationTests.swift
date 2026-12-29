@@ -6,8 +6,8 @@ import Testing
 /// cada solución de referencia debe pasar y cada plantilla debe compilar pero fallar.
 @Suite("Ejecutor con el toolchain real", .tags(.integration), .timeLimit(.minutes(15)))
 struct ChallengeRunnerIntegrationTests {
-    static let catalog: ChallengeCatalog? = try? ChallengeCatalogLoader.load(from: .main)
-    static let workspaceRoot = FileManager.default.temporaryDirectory
+    nonisolated static let catalog: ChallengeCatalog? = try? ChallengeCatalogLoader.load(from: .main)
+    nonisolated static let workspaceRoot = FileManager.default.temporaryDirectory
         .appending(path: "KontrolCodeIntegration-\(UUID().uuidString)", directoryHint: .isDirectory)
 
     /// Tiempo de tests holgado: las compilaciones en paralelo compiten por la CPU.

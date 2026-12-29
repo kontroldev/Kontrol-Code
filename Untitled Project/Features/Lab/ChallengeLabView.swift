@@ -90,6 +90,16 @@ struct ChallengeLabView: View {
             }
             Spacer()
             Button {
+                store.revealNextHint(for: challenge)
+            } label: {
+                Label("Pista (\(revealedHints)/\(challenge.hints.count))", systemImage: "lightbulb")
+            }
+            .disabled(revealedHints >= challenge.hints.count || !hasLoaded)
+            .help(revealedHints >= challenge.hints.count ? "Ya has visto todas las pistas" : "Muestra la siguiente pista")
+            .accessibilityLabel("Mostrar pista, \(revealedHints) de \(challenge.hints.count) vistas")
+            .accessibilityIdentifier("hintButton")
+
+            Button {
                 runTests()
             } label: {
                 Label("Ejecutar tests", systemImage: "play.fill")
@@ -119,32 +129,47 @@ struct ChallengeLabView: View {
 
     // MARK: - Enunciado
 
-    private var statementPanel: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Enunciado").font(.title2.bold())
-                MarkdownView(challenge.statement)
+    private var revealedHints: Int {
+        min(progress?.revealedHints ?? 0, challenge.hints.count)
+    }
 
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Objetivos").font(.headline)
-                    ForEach(challenge.objectives, id: \.self) { objective in
-                        Label(objective, systemImage: "target")
+    private var statementPanel: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Enunciado").font(.title2.bold())
+                    MarkdownView(challenge.statement)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Objetivos").font(.headline)
+                        ForEach(challenge.objectives, id: \.self) { objective in
+                            Label(objective, systemImage: "target")
+                        }
+                    }
+
+                    if revealedHints > 0 {
+                        hintsSection
                     }
                 }
-
-                hintsSection
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .onChange(of: revealedHints) { _, newValue in
+                // Lleva la vista a la pista recién revelada para que no quede fuera de pantalla.
+                withAnimation { proxy.scrollTo(HintAnchor(index: newValue - 1), anchor: .bottom) }
+            }
         }
         .background(.background.secondary, in: .rect(cornerRadius: 12))
     }
 
+    private struct HintAnchor: Hashable {
+        let index: Int
+    }
+
     private var hintsSection: some View {
-        let revealed = min(progress?.revealedHints ?? 0, challenge.hints.count)
-        return VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
             Text("Pistas").font(.headline)
-            ForEach(Array(challenge.hints.prefix(revealed).enumerated()), id: \.offset) { index, hint in
+            ForEach(Array(challenge.hints.prefix(revealedHints).enumerated()), id: \.offset) { index, hint in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(index == 0 ? "Pista conceptual" : "Pista \(index + 1)")
                         .font(.caption.weight(.semibold))
@@ -154,13 +179,9 @@ struct ChallengeLabView: View {
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(.tint.opacity(0.08), in: .rect(cornerRadius: 8))
+                .id(HintAnchor(index: index))
             }
-            if revealed < challenge.hints.count {
-                Button("Mostrar pista (\(revealed + 1) de \(challenge.hints.count))", systemImage: "lightbulb") {
-                    store.revealNextHint(for: challenge)
-                }
-                .accessibilityIdentifier("hintButton")
-            } else {
+            if revealedHints >= challenge.hints.count {
                 Text("Ya has visto todas las pistas. La solución completa no se muestra: ¡tú puedes!")
                     .font(.callout)
                     .foregroundStyle(.secondary)

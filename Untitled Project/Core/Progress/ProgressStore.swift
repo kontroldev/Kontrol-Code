@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 import SwiftData
 
 /// Acceso al progreso guardado. Centraliza las escrituras para que las vistas no
@@ -76,6 +77,13 @@ final class ProgressStore {
     }
 
     private func save() {
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            // No se registra el contenido del modelo: puede incluir el código del alumno.
+            Self.logger.error("No se pudo guardar el progreso: \(error.localizedDescription, privacy: .public)")
+        }
     }
+
+    private static let logger = Logger(subsystem: "com.kontroldev.KontrolCode", category: "Progress")
 }

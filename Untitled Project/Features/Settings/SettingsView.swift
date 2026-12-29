@@ -36,6 +36,7 @@ struct SettingsView: View {
 
                 toolchainCard
                 privacyCard
+                signatureFooter
             }
             .padding(24)
             .frame(maxWidth: 820, alignment: .leading)
@@ -123,7 +124,7 @@ struct SettingsView: View {
                     Text("Buscando el toolchain de Swift…")
                 }
             case .ready(let version):
-                Label("Swift \(version) listo para ejecutar tests", systemImage: "checkmark.seal.fill")
+                Label("Swift \(version.description) listo para ejecutar tests", systemImage: "checkmark.seal.fill")
                     .foregroundStyle(.green)
             case .unavailable(let reason):
                 Label(reason, systemImage: "exclamationmark.triangle.fill")
@@ -145,5 +146,29 @@ struct SettingsView: View {
                 showsDeleteConfirmation = true
             }
         }
+    }
+
+    /// Firma del autor y del estudio al pie de los Ajustes, igual que en el resto de apps del estudio.
+    private var signatureFooter: some View {
+        VStack(spacing: 10) {
+            Divider().opacity(0.55)
+            HStack(spacing: 8) {
+                Text("Hecho por Raul Gallego en")
+                Image(.kontrolStudioLogo)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 22, height: 30)
+                    .clipShape(.rect(cornerRadius: 4, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).stroke(.white.opacity(0.10)))
+                    .accessibilityHidden(true)
+                    .help("Kontrol App Studio")
+                Text("Kontrol App Studio")
+            }
+            .font(.caption.weight(.medium))
+            .foregroundStyle(.secondary)
+            .accessibilityElement(children: .combine)
+        }
+        .frame(maxWidth: .infinity, alignment: .center)
+        .padding(.top, 8)
     }
 }
