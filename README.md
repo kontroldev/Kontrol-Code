@@ -1,6 +1,7 @@
 <div align="center">
 
-# Kontrol Code
+<img width="2172" height="724" alt="Kontrol Code_ Aprende Swift, supera retos" src="https://github.com/user-attachments/assets/67756bde-9e92-4f6f-823f-a68431cd97e6" />
+
 
 **Aprende Swift. Practica. Mejora con cada reto.**
 
