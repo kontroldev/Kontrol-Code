@@ -25,7 +25,7 @@ No incluyas credenciales, datos personales ni material que no tengas permiso de 
 
 ## Formato `.challenge`
 
-Cada reto es un archivo de texto en `Untitled Project/Content/Challenges/es.lproj/` (español) y su
+Cada reto es un archivo de texto en `kontrol-code/Content/Challenges/es.lproj/` (español) y su
 traducción con el mismo nombre de archivo y el mismo `id` en `en.lproj/` (inglés). Tiene cinco secciones
 obligatorias, en este orden y sin contenido antes de la primera:
 

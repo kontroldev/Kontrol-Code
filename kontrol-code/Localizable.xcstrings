@@ -1615,13 +1615,13 @@
         }
       }
     },
-    "Swift idiomático" : {
-      "comment" : "Learning route name: idiomatic Swift",
+    "Swift intermedio" : {
+      "comment" : "Learning route name: intermediate Swift",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Idiomatic Swift"
+            "value" : "Intermediate Swift"
           }
         }
       }

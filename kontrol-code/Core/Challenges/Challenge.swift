@@ -12,7 +12,7 @@ nonisolated enum ChallengeRoute: String, Codable, CaseIterable, Sendable, Identi
     var title: LocalizedStringResource {
         switch self {
         case .fundamentos: LocalizedStringResource("Fundamentos", comment: "Learning route name: Swift fundamentals")
-        case .idiomatico: LocalizedStringResource("Swift idiomático", comment: "Learning route name: idiomatic Swift")
+        case .idiomatico: LocalizedStringResource("Swift intermedio", comment: "Learning route name: intermediate Swift")
         case .avanzado: LocalizedStringResource("Swift avanzado", comment: "Learning route name: advanced Swift")
         case .testing: LocalizedStringResource("Testing", comment: "Learning route name: software testing")
         }

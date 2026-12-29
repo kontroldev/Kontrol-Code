@@ -58,7 +58,7 @@ El catálogo actual contiene 20 retos, organizados en cuatro bloques:
 | Bloque | Contenido | Retos |
 | --- | --- | ---: |
 | Fundamentos | Tipos, condiciones, bucles, funciones, cadenas y colecciones. | 6 |
-| Swift idiomático | Optionals, errores, enums, structs, protocolos y extensiones. | 6 |
+| Swift intermedio | Optionals, errores, enums, structs, protocolos y extensiones. | 6 |
 | Swift avanzado | Genéricos, closures, async/await, actores, inmutabilidad y transformación de datos. | 6 |
 | Testing | Diseño de casos límite y pruebas parametrizadas. | 2 |
 | **Total** | | **20** |
@@ -91,7 +91,7 @@ Abre el proyecto de Xcode que esté presente en el repositorio:
 if [ -d "kontrol-code.xcodeproj" ]; then
   open kontrol-code.xcodeproj
 else
-  open "Untitled Project.xcodeproj"
+  open "kontrol-code.xcodeproj"
 fi
 ```
 
@@ -141,7 +141,7 @@ flowchart TD
 ### Estructura del proyecto
 
 ```text
-Untitled Project/
+kontrol-code/
 ├── App/                # Punto de entrada, estado y navegación
 ├── Assets.xcassets/     # Recursos visuales
 ├── Content/
@@ -170,7 +170,6 @@ Si prefieres utilizar Terminal, identifica primero el proyecto y sus esquemas:
 
 ```bash
 PROJECT="kontrol-code.xcodeproj"
-[ -d "$PROJECT" ] || PROJECT="Untitled Project.xcodeproj"
 xcodebuild -list -project "$PROJECT"
 ```
 
@@ -178,7 +177,7 @@ Con el esquema actual, el comando de referencia es:
 
 ```bash
 xcodebuild -project "$PROJECT" \
-  -scheme "Untitled Project" \
+  -scheme "kontrol-code" \
   -destination 'platform=macOS' \
   test
 ```
@@ -255,7 +254,7 @@ Todas las propuestas se revisarán antes de incorporarlas al repositorio oficial
 
 ### Añadir un reto de Swift
 
-Los retos se almacenan en archivos `.challenge` dentro de `Untitled Project/Content/Challenges/`:
+Los retos se almacenan en archivos `.challenge` dentro de `kontrol-code/Content/Challenges/`:
 
 - `es.lproj/`: versión en español.
 - `en.lproj/`: versión en inglés.
