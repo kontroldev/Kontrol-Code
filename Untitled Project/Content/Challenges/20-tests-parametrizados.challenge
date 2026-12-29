@@ -1,0 +1,112 @@
+::: meta
+{
+  "id": "testing-parametrizados",
+  "version": 1,
+  "number": 20,
+  "title": "Tests parametrizados",
+  "summary": "Implementa la regla de los años bisiestos y diseña los datos de un test parametrizado.",
+  "route": "testing",
+  "difficulty": "intermedio",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "objectives": [
+    "Entender @Test(arguments:)",
+    "Elegir datos que cubran cada rama de una regla",
+    "Implementar una regla con varias excepciones"
+  ],
+  "signature": "func isLeapYear(_ year: Int) -> Bool",
+  "estimatedMinutes": 20,
+  "hints": [
+    "La regla tiene tres niveles: divisible entre 4, salvo si es divisible entre 100, salvo si además es divisible entre 400.",
+    "Escribe la regla como year % 4 == 0 && (year % 100 != 0 || year % 400 == 0). Elige al menos un año para cada rama: 2024, 2023, 1900 y 2000 son buenos ejemplos."
+  ],
+  "rubric": [
+    "La regla cubre las tres excepciones",
+    "Los datos incluyen al menos un año por rama",
+    "Las expectativas de los datos son correctas"
+  ]
+}
+::: statement
+Un **test parametrizado** ejecuta el mismo test con muchos datos. El reto lo comprobará con un test como este:
+
+```swift
+@Test(arguments: leapYearCases)
+func leapYear(testCase: LeapYearCase) {
+    #expect(isLeapYear(testCase.year) == testCase.isLeap)
+}
+```
+
+Tienes que hacer dos cosas:
+
+1. Implementar `isLeapYear(_:)`. Un año es bisiesto si es divisible entre 4, **excepto** si es divisible entre 100, **salvo** que también lo sea entre 400.
+2. Completar `leapYearCases` con al menos un año de **cada rama** de la regla:
+   - divisible entre 400 (bisiesto);
+   - divisible entre 100 pero no entre 400 (no bisiesto);
+   - divisible entre 4 pero no entre 100 (bisiesto);
+   - no divisible entre 4 (no bisiesto).
+::: starter
+struct LeapYearCase {
+    let year: Int
+    let isLeap: Bool
+}
+
+func isLeapYear(_ year: Int) -> Bool {
+    // Escribe aquí tu solución.
+    year % 4 == 0
+}
+
+let leapYearCases: [LeapYearCase] = [
+    LeapYearCase(year: 2024, isLeap: true),
+    // Añade aquí un caso por cada rama de la regla.
+]
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Tu implementación cumple tus propios casos", arguments: leapYearCases)
+func leapYear(testCase: LeapYearCase) {
+    #expect(isLeapYear(testCase.year) == testCase.isLeap)
+}
+
+@Test("Tu implementación cumple la regla oficial", arguments: [
+    (2000, true), (2400, true), (1900, false), (2100, false),
+    (2024, true), (1996, true), (2023, false), (2019, false),
+])
+func officialRule(year: Int, expected: Bool) {
+    #expect(isLeapYear(year) == expected)
+}
+
+private func reference(_ year: Int) -> Bool {
+    year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+}
+
+@Test("Las expectativas de tus casos son correctas")
+func casesAreCorrect() {
+    for testCase in leapYearCases {
+        #expect(testCase.isLeap == reference(testCase.year), "Año \(testCase.year)")
+    }
+}
+
+@Test("Tus casos cubren cada rama de la regla")
+func coversAllBranches() {
+    let years = leapYearCases.map(\.year)
+    #expect(years.contains { $0 % 400 == 0 }, "Falta un año divisible entre 400")
+    #expect(years.contains { $0 % 100 == 0 && $0 % 400 != 0 }, "Falta un año divisible entre 100 pero no entre 400")
+    #expect(years.contains { $0 % 4 == 0 && $0 % 100 != 0 }, "Falta un año divisible entre 4 pero no entre 100")
+    #expect(years.contains { $0 % 4 != 0 }, "Falta un año no divisible entre 4")
+}
+::: solution
+struct LeapYearCase {
+    let year: Int
+    let isLeap: Bool
+}
+
+func isLeapYear(_ year: Int) -> Bool {
+    year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+}
+
+let leapYearCases: [LeapYearCase] = [
+    LeapYearCase(year: 2024, isLeap: true),
+    LeapYearCase(year: 2000, isLeap: true),
+    LeapYearCase(year: 1900, isLeap: false),
+    LeapYearCase(year: 2023, isLeap: false),
+]

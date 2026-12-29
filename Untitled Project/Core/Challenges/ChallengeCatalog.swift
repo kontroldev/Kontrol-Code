@@ -1,0 +1,88 @@
+import Foundation
+
+/// Errores de coherencia del catálogo completo.
+nonisolated enum ChallengeCatalogError: Error, Equatable, Sendable, CustomStringConvertible {
+    case empty
+    case duplicateID(String)
+    case duplicateNumber(Int)
+    case nonContiguousNumbers(expected: Int, found: Int)
+    case invalidFile(name: String, reason: String)
+
+    var description: String {
+        switch self {
+        case .empty: "El catálogo no contiene retos."
+        case .duplicateID(let id): "Identificador de reto repetido: \(id)."
+        case .duplicateNumber(let number): "Número de reto repetido: \(number)."
+        case .nonContiguousNumbers(let expected, let found):
+            "La numeración de retos debe ser consecutiva: se esperaba \(expected) y se encontró \(found)."
+        case .invalidFile(let name, let reason): "\(name): \(reason)"
+        }
+    }
+}
+
+/// Catálogo inmutable y ordenado de retos.
+nonisolated struct ChallengeCatalog: Sendable {
+    /// Retos ordenados por `number`.
+    let challenges: [Challenge]
+
+    init(challenges: [Challenge]) throws(ChallengeCatalogError) {
+        guard !challenges.isEmpty else { throw .empty }
+        var ids = Set<String>()
+        var numbers = Set<Int>()
+        for challenge in challenges {
+            guard ids.insert(challenge.id).inserted else { throw .duplicateID(challenge.id) }
+            guard numbers.insert(challenge.number).inserted else { throw .duplicateNumber(challenge.number) }
+        }
+        let sorted = challenges.sorted { $0.number < $1.number }
+        for (index, challenge) in sorted.enumerated() where challenge.number != index + 1 {
+            throw .nonContiguousNumbers(expected: index + 1, found: challenge.number)
+        }
+        self.challenges = sorted
+    }
+
+    var count: Int { challenges.count }
+
+    func challenge(id: String) -> Challenge? {
+        challenges.first { $0.id == id }
+    }
+
+    func challenges(in route: ChallengeRoute) -> [Challenge] {
+        challenges.filter { $0.route == route }
+    }
+
+    /// Reto siguiente en el orden del catálogo, o `nil` si es el último.
+    func challenge(after id: String) -> Challenge? {
+        guard let index = challenges.firstIndex(where: { $0.id == id }),
+              challenges.indices.contains(index + 1) else { return nil }
+        return challenges[index + 1]
+    }
+}
+
+/// Carga los archivos `.challenge` incluidos como recursos de la app.
+nonisolated enum ChallengeCatalogLoader {
+    static let fileExtension = "challenge"
+
+    static func load(from bundle: Bundle = .main) throws(ChallengeCatalogError) -> ChallengeCatalog {
+        let urls = bundle.urls(forResourcesWithExtension: fileExtension, subdirectory: nil) ?? []
+        return try load(urls: urls)
+    }
+
+    static func load(urls: [URL]) throws(ChallengeCatalogError) -> ChallengeCatalog {
+        var challenges: [Challenge] = []
+        for url in urls.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
+            let name = url.lastPathComponent
+            let text: String
+            do {
+                text = try String(contentsOf: url, encoding: .utf8)
+            } catch {
+                throw .invalidFile(name: name, reason: "no se pudo leer (\(error.localizedDescription))")
+            }
+            do {
+                challenges.append(try ChallengeFileParser.parse(text))
+            } catch {
+                throw .invalidFile(name: name, reason: error.description)
+            }
+        }
+        return try ChallengeCatalog(challenges: challenges)
+    }
+}

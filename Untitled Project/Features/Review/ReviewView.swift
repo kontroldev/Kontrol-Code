@@ -1,0 +1,179 @@
+import SwiftUI
+
+/// Clave de preferencias para el consentimiento del mentor.
+enum MentorPreferences {
+    static let enabledKey = "mentor.appleIntelligence.enabled"
+}
+
+/// Revisión inteligente (boceto 03). Separa los resultados verificables (tests locales)
+/// de las sugerencias del mentor, que son orientativas.
+struct ReviewView: View {
+    let challenge: Challenge
+
+    @Environment(AppModel.self) private var model
+    @AppStorage(MentorPreferences.enabledKey) private var mentorEnabled = false
+    @State private var state: MentorState = .idle
+
+    enum MentorState: Equatable {
+        case idle
+        case loading
+        case loaded(MentorReview)
+        case failed(String)
+    }
+
+    private var lastRun: (report: RunReport, code: String)? { model.lastRun(for: challenge.id) }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Revisión de tu solución").font(.largeTitle.bold())
+                    Text("\(challenge.title) · Swift").foregroundStyle(.secondary)
+                }
+
+                HStack(alignment: .top, spacing: 12) {
+                    testsCard
+                    mentorSummaryCard
+                }
+
+                mentorDetails
+
+                HStack {
+                    Button("Volver al editor", systemImage: "chevron.left") {
+                        if !model.path.isEmpty { model.path.removeLast() }
+                    }
+                    if let next = model.catalog?.challenge(after: challenge.id) {
+                        Button {
+                            model.path = [.challenge(next.id)]
+                        } label: {
+                            Label("Siguiente reto", systemImage: "arrow.right")
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+                }
+
+                Text("La IA aconseja. Los tests determinan el resultado funcional.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(24)
+            .frame(maxWidth: 900, alignment: .leading)
+        }
+        .navigationTitle("Revisión")
+        .task(id: mentorEnabled) {
+            await requestReviewIfPossible()
+        }
+    }
+
+    // MARK: - Tarjetas
+
+    private var testsCard: some View {
+        Card {
+            CardLabel(text: "Resultado de tests locales")
+            if let report = lastRun?.report {
+                Text(report.headline)
+                    .font(.title2.bold())
+                    .foregroundStyle(report.outcome == .passed ? .green : .primary)
+                Text("Verificado en tu Mac").foregroundStyle(.secondary)
+            } else {
+                Text("Sin ejecución").font(.title2.bold())
+                Text("Ejecuta los tests antes de pedir revisión.").foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var mentorSummaryCard: some View {
+        Card {
+            CardLabel(text: "Evaluación del mentor")
+            switch state {
+            case .loaded(let review):
+                Text(review.verdict).font(.title2.bold())
+                Text("\(review.providerName) · Valoración orientativa").foregroundStyle(.secondary)
+            case .loading:
+                HStack {
+                    ProgressView().controlSize(.small)
+                    Text("Analizando tu código en el Mac…")
+                }
+            case .failed:
+                Text("No disponible").font(.title2.bold())
+                Text("Puedes seguir practicando sin IA.").foregroundStyle(.secondary)
+            case .idle:
+                Text(mentorEnabled ? "Preparando…" : "Mentor desactivado").font(.title2.bold())
+                Text("Actívalo en Ajustes cuando quieras.").foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var mentorDetails: some View {
+        switch state {
+        case .loaded(let review):
+            Card {
+                Text("Lo que has hecho bien").font(.headline)
+                ForEach(review.strengths, id: \.self) { strength in
+                    Label(strength, systemImage: "checkmark")
+                }
+            }
+            Card {
+                Text("Una oportunidad de mejora").font(.headline).foregroundStyle(.tint)
+                Text(review.improvement)
+                Text("Caso límite: \(review.edgeCase)")
+                Text("Pregunta para reflexionar: \(review.reflectionQuestion)")
+                    .foregroundStyle(.secondary)
+            }
+        case .failed(let reason):
+            Card {
+                Label(reason, systemImage: "exclamationmark.triangle")
+                rubricChecklist
+            }
+        case .idle where !mentorEnabled:
+            Card {
+                Text("Revisa tu código con la rúbrica").font(.headline)
+                rubricChecklist
+                Button("Configurar mentor", systemImage: "gearshape") {
+                    model.selection = .settings
+                }
+            }
+        case .idle, .loading:
+            EmptyView()
+        }
+    }
+
+    /// Alternativa sin IA: la rúbrica del reto como lista de autoevaluación.
+    private var rubricChecklist: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(challenge.rubric, id: \.self) { item in
+                Label(item, systemImage: "square")
+            }
+        }
+    }
+
+    // MARK: - Mentor
+
+    private func requestReviewIfPossible() async {
+        guard mentorEnabled else {
+            state = .idle
+            return
+        }
+        guard let lastRun else {
+            state = .failed("Ejecuta los tests antes de pedir revisión.")
+            return
+        }
+        if case .unavailable(let reason) = model.mentor.availability() {
+            state = .failed(reason)
+            return
+        }
+        state = .loading
+        let request = MentorRequestBuilder.make(challenge: challenge, code: lastRun.code, report: lastRun.report)
+        do {
+            let review = try await model.mentor.review(request)
+            state = .loaded(review)
+        } catch let error as MentorError {
+            state = .failed(error.description)
+        } catch is CancellationError {
+            state = .idle
+        } catch {
+            state = .failed(error.localizedDescription)
+        }
+    }
+}
