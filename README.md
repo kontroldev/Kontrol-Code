@@ -78,6 +78,22 @@ Cada reto incluye un enunciado, objetivos, código inicial, pistas, criterios de
 - Una toolchain de Swift 6.0 o posterior para ejecutar los retos.
 - Apple Intelligence es opcional: el mentor requiere un Mac compatible, Apple Intelligence activado y el modelo disponible en el dispositivo.
 
+### Instalar la app desde una release
+
+Cuando exista una release cuya distribución esté autorizada y validada, podrá descargarse desde la página de [releases](https://github.com/kontroldev/kontrol-code/releases):
+
+1. Descarga el archivo `KontrolCode-<versión>-macOS.zip` y verifica su integridad con el archivo `.sha256` correspondiente:
+
+   ```bash
+   shasum -a 256 -c KontrolCode-<versión>-macOS.zip.sha256
+   ```
+
+2. Descomprime el zip y mueve `KontrolCode.app` a la carpeta **Aplicaciones**.
+3. Instala Xcode o las Command Line Tools (`xcode-select --install`). Sin una toolchain de Swift la app no puede compilar ni ejecutar los retos.
+
+> [!IMPORTANT]
+> La alpha no está firmada con Developer ID ni notarizada por Apple. Si macOS no permite abrir una copia, utiliza el proyecto de Xcode mientras se completa la validación. La existencia de una release no sustituye la auditoría de procedencia del catálogo ni confirma su autorización para redistribuirse.
+
 ### Clonar y abrir el proyecto
 
 ```bash
