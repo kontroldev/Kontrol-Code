@@ -1,0 +1,139 @@
+::: meta
+{
+  "id": "avanzado-genericos",
+  "version": 1,
+  "number": 13,
+  "title": "Generics",
+  "summary": "Implement a generic stack and a duplicate finder for any Hashable type.",
+  "route": "swift-avanzado",
+  "difficulty": "avanzado",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Declare generic types",
+    "Constrain generics with protocols (Hashable)",
+    "Use Set for efficient lookups"
+  ],
+  "signature": "func firstDuplicate<T: Hashable>(in values: [T]) -> T?",
+  "estimatedMinutes": 20,
+  "hints": [
+    "Stack<Element> works the same for Int as for String: store the elements in an [Element] array and use the end of the array as the top.",
+    "For firstDuplicate, go through the array keeping what you've already seen in a Set<T>. insert(_:) returns a tuple whose inserted field is false if the value was already there."
+  ],
+  "rubric": [
+    "pop and peek return nil on an empty stack without crashing",
+    "firstDuplicate is O(n) thanks to Set",
+    "Doesn't constrain Element more than necessary"
+  ]
+}
+::: statement
+Complete:
+
+1. `Stack<Element>`: a LIFO stack with `push(_:)`, `pop()`, `peek()`, `isEmpty`, and `count`. `pop()` and `peek()` return `nil` if the stack is empty.
+2. `firstDuplicate(in:)`: returns the **first element that appears a second time** while going through the array, or `nil` if there are no repeats.
+
+### Example
+
+```
+var stack = Stack<Int>()
+stack.push(1); stack.push(2)
+stack.pop()                          // 2
+firstDuplicate(in: [3, 1, 4, 1, 3])  // 1  (1 repeats before 3 does)
+```
+::: starter
+struct Stack<Element> {
+    private var storage: [Element] = []
+
+    mutating func push(_ element: Element) {
+        // Write your solution here.
+    }
+
+    mutating func pop() -> Element? {
+        // Write your solution here.
+        nil
+    }
+
+    func peek() -> Element? {
+        // Write your solution here.
+        nil
+    }
+
+    var isEmpty: Bool { true }
+    var count: Int { 0 }
+}
+
+func firstDuplicate<T: Hashable>(in values: [T]) -> T? {
+    // Write your solution here.
+    nil
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("The stack returns elements in reverse order")
+func lifoOrder() {
+    var stack = Stack<Int>()
+    stack.push(1)
+    stack.push(2)
+    stack.push(3)
+    #expect(stack.count == 3)
+    #expect(stack.pop() == 3)
+    #expect(stack.pop() == 2)
+    #expect(stack.peek() == 1)
+    #expect(stack.count == 1)
+}
+
+@Test("An empty stack returns nil without crashing")
+func emptyStack() {
+    var stack = Stack<String>()
+    #expect(stack.isEmpty)
+    #expect(stack.pop() == nil)
+    #expect(stack.peek() == nil)
+}
+
+@Test("peek doesn't remove the element")
+func peekDoesNotRemove() {
+    var stack = Stack<String>()
+    stack.push("swift")
+    #expect(stack.peek() == "swift")
+    #expect(stack.peek() == "swift")
+    #expect(!stack.isEmpty)
+}
+
+@Test("Finds the first repeated element")
+func firstRepeated() {
+    #expect(firstDuplicate(in: [3, 1, 4, 1, 3]) == 1)
+    #expect(firstDuplicate(in: ["a", "b", "a"]) == "a")
+}
+
+@Test("Returns nil if there are no repeats")
+func noDuplicates() {
+    #expect(firstDuplicate(in: [1, 2, 3]) == nil)
+    #expect(firstDuplicate(in: [Int]()) == nil)
+}
+::: solution
+struct Stack<Element> {
+    private var storage: [Element] = []
+
+    mutating func push(_ element: Element) {
+        storage.append(element)
+    }
+
+    mutating func pop() -> Element? {
+        storage.popLast()
+    }
+
+    func peek() -> Element? {
+        storage.last
+    }
+
+    var isEmpty: Bool { storage.isEmpty }
+    var count: Int { storage.count }
+}
+
+func firstDuplicate<T: Hashable>(in values: [T]) -> T? {
+    var seen = Set<T>()
+    for value in values where !seen.insert(value).inserted {
+        return value
+    }
+    return nil
+}

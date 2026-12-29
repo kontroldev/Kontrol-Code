@@ -1,0 +1,96 @@
+::: meta
+{
+  "id": "idiomatico-errores",
+  "version": 1,
+  "number": 8,
+  "title": "Errores",
+  "summary": "Valida contraseñas lanzando errores tipados y descriptivos.",
+  "route": "swift-intermedio",
+  "difficulty": "intermedio",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Definir errores con un enum",
+    "Lanzar errores tipados con throws(Tipo)",
+    "Respetar el orden de las validaciones"
+  ],
+  "signature": "func validatePassword(_ password: String) throws(PasswordError)",
+  "estimatedMinutes": 15,
+  "hints": [
+    "Una función que lanza errores termina en cuanto ejecuta throw. Por eso el orden de las comprobaciones decide qué error ve el usuario.",
+    "Comprueba primero password.count, después password.contains(where: \\.isNumber) y por último password.contains(where: \\.isUppercase)."
+  ],
+  "rubric": [
+    "Usa throws tipado en lugar de devolver Bool o String",
+    "Las comprobaciones siguen el orden pedido",
+    "No lanza errores con contraseñas válidas"
+  ]
+}
+::: statement
+Implementa `validatePassword(_:)`. Debe **lanzar** un `PasswordError` si la contraseña no cumple las reglas y no hacer nada si es válida.
+
+Comprueba en este orden y lanza el **primer** error que encuentres:
+
+1. Menos de 8 caracteres → `.tooShort`
+2. No contiene ningún dígito → `.missingDigit`
+3. No contiene ninguna mayúscula → `.missingUppercase`
+
+El enum `PasswordError` ya está declarado en la plantilla. No cambies sus casos.
+
+### Ejemplo
+
+```
+try validatePassword("abc")        // lanza .tooShort
+try validatePassword("abcdefgh")   // lanza .missingDigit
+try validatePassword("Abcdefg1")   // correcto
+```
+::: starter
+enum PasswordError: Error, Equatable {
+    case tooShort
+    case missingDigit
+    case missingUppercase
+}
+
+func validatePassword(_ password: String) throws(PasswordError) {
+    // Escribe aquí tu solución.
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Rechaza contraseñas cortas")
+func tooShort() {
+    #expect(throws: PasswordError.tooShort) { try validatePassword("Ab1") }
+    #expect(throws: PasswordError.tooShort) { try validatePassword("") }
+}
+
+@Test("Exige al menos un dígito")
+func missingDigit() {
+    #expect(throws: PasswordError.missingDigit) { try validatePassword("Abcdefgh") }
+}
+
+@Test("Exige al menos una mayúscula")
+func missingUppercase() {
+    #expect(throws: PasswordError.missingUppercase) { try validatePassword("abcdefg1") }
+}
+
+@Test("Informa primero del error de longitud")
+func validationOrder() {
+    #expect(throws: PasswordError.tooShort) { try validatePassword("abc") }
+}
+
+@Test("Acepta contraseñas válidas, incluida la de longitud mínima", arguments: ["Abcdefg1", "Sw1ftConCafé"])
+func validPasswords(password: String) {
+    #expect(throws: Never.self) { try validatePassword(password) }
+}
+::: solution
+enum PasswordError: Error, Equatable {
+    case tooShort
+    case missingDigit
+    case missingUppercase
+}
+
+func validatePassword(_ password: String) throws(PasswordError) {
+    guard password.count >= 8 else { throw .tooShort }
+    guard password.contains(where: \.isNumber) else { throw .missingDigit }
+    guard password.contains(where: \.isUppercase) else { throw .missingUppercase }
+}

@@ -1,0 +1,105 @@
+::: meta
+{
+  "id": "idiomatico-extensiones",
+  "version": 1,
+  "number": 12,
+  "title": "Extensions",
+  "summary": "Add capabilities to Int and String without modifying the original types.",
+  "route": "swift-intermedio",
+  "difficulty": "intermedio",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Extend standard library types",
+    "Write computed properties in extensions",
+    "Handle edge cases such as 0, 1, and negative numbers"
+  ],
+  "signature": "extension Int { var isPrime: Bool }",
+  "estimatedMinutes": 15,
+  "hints": [
+    "Inside an extension, self is the value it's called on: in 7.isPrime, self is 7.",
+    "For isPrime, it's enough to try divisors starting at 2 while divisor * divisor <= self. For initials, split on spaces with split(separator: \" \") and take .first of each word."
+  ],
+  "rubric": [
+    "Numbers less than 2 aren't prime",
+    "isPrime doesn't try unnecessary divisors",
+    "initials ignores repeated spaces and returns uppercase letters"
+  ]
+}
+::: statement
+Implement two extensions:
+
+- `Int.isPrime`: `true` if the number is prime. Numbers less than 2 are **not** prime.
+- `String.initials`: the first letter of each word, uppercased and with no separators. Ignore repeated spaces.
+
+### Example
+
+```
+7.isPrime                    // true
+1.isPrime                    // false
+"ada   lovelace".initials    // "AL"
+```
+::: starter
+extension Int {
+    var isPrime: Bool {
+        // Write your solution here.
+        false
+    }
+}
+
+extension String {
+    var initials: String {
+        // Write your solution here.
+        ""
+    }
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Recognizes prime numbers", arguments: [2, 3, 5, 13, 97, 7919])
+func primes(number: Int) {
+    #expect(number.isPrime)
+}
+
+@Test("Rejects numbers that aren't prime", arguments: [-7, 0, 1, 4, 9, 25, 7917])
+func nonPrimes(number: Int) {
+    #expect(!number.isPrime)
+}
+
+@Test("Gets the initials in uppercase")
+func initials() {
+    #expect("Ada Lovelace".initials == "AL")
+    #expect("grace brewster murray hopper".initials == "GBMH")
+}
+
+@Test("Ignores repeated, leading, and trailing spaces")
+func extraSpaces() {
+    #expect("  ada   lovelace ".initials == "AL")
+}
+
+@Test("Empty text has no initials")
+func emptyInitials() {
+    #expect("".initials == "")
+    #expect("   ".initials == "")
+}
+::: solution
+extension Int {
+    var isPrime: Bool {
+        guard self >= 2 else { return false }
+        var divisor = 2
+        while divisor * divisor <= self {
+            if self % divisor == 0 { return false }
+            divisor += 1
+        }
+        return true
+    }
+}
+
+extension String {
+    var initials: String {
+        split(separator: " ")
+            .compactMap(\.first)
+            .map { $0.uppercased() }
+            .joined()
+    }
+}

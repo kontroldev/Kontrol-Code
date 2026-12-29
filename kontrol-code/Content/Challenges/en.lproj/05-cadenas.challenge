@@ -1,0 +1,87 @@
+::: meta
+{
+  "id": "fundamentos-cadenas",
+  "version": 1,
+  "number": 5,
+  "title": "Strings",
+  "summary": "Detect palindromes while ignoring case, spaces, punctuation, and accents.",
+  "route": "fundamentos",
+  "difficulty": "principiante",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Iterate over the Characters of a String",
+    "Normalize text (case and accents)",
+    "Compare a sequence with its reverse"
+  ],
+  "signature": "func isPalindrome(_ text: String) -> Bool",
+  "estimatedMinutes": 15,
+  "hints": [
+    "Before comparing, normalize the text: remove anything that isn't a letter or a number and make everything lowercase.",
+    "To remove accents, import Foundation and use text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil). Then filter with Character.isLetter or isNumber and compare with reversed()."
+  ],
+  "rubric": [
+    "Normalizes before comparing",
+    "Works with accents and punctuation",
+    "Treats empty text as a palindrome"
+  ]
+}
+::: statement
+Write `isPalindrome(_:)`, which tells whether a text reads the same forward and backward **considering only letters and numbers**, ignoring case, accents, spaces, and punctuation.
+
+Text with no letters or numbers (including empty text) counts as a palindrome.
+
+### Example
+
+```
+isPalindrome("Never odd or even")             // true
+isPalindrome("Was it a car or a cat I saw?")  // true
+isPalindrome("Élu par cette crapule")         // true (accents are ignored)
+isPalindrome("Swift")                         // false
+```
+::: starter
+import Foundation
+
+func isPalindrome(_ text: String) -> Bool {
+    // Write your solution here.
+    return false
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Recognizes palindromes with spaces and capital letters")
+func spacesAndCase() {
+    #expect(isPalindrome("Never odd or even"))
+}
+
+@Test("Ignores accents and punctuation")
+func accentsAndPunctuation() {
+    #expect(isPalindrome("Was it a car or a cat I saw?"))
+    #expect(isPalindrome("Élu par cette crapule"))
+}
+
+@Test("Rejects texts that aren't palindromes", arguments: ["Swift", "ab", "Kontrol"])
+func notPalindromes(text: String) {
+    #expect(!isPalindrome(text))
+}
+
+@Test("Accepts empty text and a single letter", arguments: ["", "a", "  ?! "])
+func trivialCases(text: String) {
+    #expect(isPalindrome(text))
+}
+
+@Test("Takes numbers into account")
+func numbers() {
+    #expect(isPalindrome("12321"))
+    #expect(!isPalindrome("123"))
+}
+::: solution
+import Foundation
+
+func isPalindrome(_ text: String) -> Bool {
+    let normalized = text
+        .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+        .lowercased()
+        .filter { $0.isLetter || $0.isNumber }
+    return normalized.elementsEqual(normalized.reversed())
+}

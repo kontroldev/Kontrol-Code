@@ -1,0 +1,82 @@
+::: meta
+{
+  "id": "idiomatico-optionals",
+  "version": 1,
+  "number": 7,
+  "title": "Optionals",
+  "summary": "Turn text into a valid network port, or return nil.",
+  "route": "swift-intermedio",
+  "difficulty": "intermedio",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Unwrap with guard let",
+    "Chain conversions that can fail",
+    "Return nil instead of magic values"
+  ],
+  "signature": "func parsePort(_ text: String?) -> Int?",
+  "estimatedMinutes": 12,
+  "hints": [
+    "There are three places where a value can be missing: the input is nil, the text isn't a number, or the number is out of range.",
+    "Use guard let for the input, Int(_:) on the text trimmed with trimmingCharacters(in: .whitespaces), and check (1...65535).contains(number)."
+  ],
+  "rubric": [
+    "Doesn't use force unwrapping (!)",
+    "Returns nil in every invalid case",
+    "Accepts spaces around the number"
+  ]
+}
+::: statement
+Implement `parsePort(_:)`. It takes **optional** text and returns the port number if it's valid, or `nil` if it isn't.
+
+A port is valid if:
+
+- the input isn't `nil`;
+- the text, without leading or trailing spaces, is an integer;
+- the integer is between `1` and `65535`, inclusive.
+
+### Example
+
+```
+parsePort(" 8080 ")  // 8080
+parsePort("0")       // nil
+parsePort(nil)       // nil
+```
+::: starter
+import Foundation
+
+func parsePort(_ text: String?) -> Int? {
+    // Write your solution here.
+    return 0
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Accepts valid ports", arguments: [("80", 80), (" 8080 ", 8080), ("1", 1), ("65535", 65535)])
+func validPorts(text: String, expected: Int) {
+    #expect(parsePort(text) == expected)
+}
+
+@Test("Rejects out-of-range values", arguments: ["0", "-1", "65536", "99999999999999999999"])
+func outOfRange(text: String) {
+    #expect(parsePort(text) == nil)
+}
+
+@Test("Rejects text that isn't a number", arguments: ["", "   ", "http", "80a", "8 0"])
+func notNumbers(text: String) {
+    #expect(parsePort(text) == nil)
+}
+
+@Test("Returns nil when the input is nil")
+func nilInput() {
+    #expect(parsePort(nil) == nil)
+}
+::: solution
+import Foundation
+
+func parsePort(_ text: String?) -> Int? {
+    guard let text,
+          let number = Int(text.trimmingCharacters(in: .whitespaces)),
+          (1...65_535).contains(number) else { return nil }
+    return number
+}

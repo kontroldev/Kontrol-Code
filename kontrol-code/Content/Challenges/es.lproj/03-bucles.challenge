@@ -1,0 +1,74 @@
+::: meta
+{
+  "id": "fundamentos-bucles",
+  "version": 1,
+  "number": 3,
+  "title": "Bucles",
+  "summary": "Suma los múltiplos de 3 o de 5 por debajo de un límite.",
+  "route": "fundamentos",
+  "difficulty": "principiante",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Recorrer un rango con for-in",
+    "Usar el operador módulo",
+    "Cubrir límites cero y negativos"
+  ],
+  "signature": "func sumOfMultiples(below limit: Int) -> Int",
+  "estimatedMinutes": 10,
+  "hints": [
+    "Un número es múltiplo de 3 si número % 3 == 0. Recorre todos los números menores que el límite.",
+    "El rango 1..<limit falla si limit es menor que 1. Comprueba ese caso antes de crear el rango, o usa stride(from:to:by:)."
+  ],
+  "rubric": [
+    "No cuenta dos veces los múltiplos de 15",
+    "No falla con límites 0, 1 o negativos",
+    "El bucle es legible y sin trabajo innecesario"
+  ]
+}
+::: statement
+Implementa `sumOfMultiples(below:)`: devuelve la suma de todos los números naturales **menores** que `limit` que sean múltiplos de 3 **o** de 5.
+
+Si no hay ninguno (por ejemplo, con un límite de 0 o negativo), devuelve `0`.
+
+### Ejemplo
+
+```
+sumOfMultiples(below: 10)  // 23  (3 + 5 + 6 + 9)
+sumOfMultiples(below: 0)   // 0
+```
+::: starter
+func sumOfMultiples(below limit: Int) -> Int {
+    // Escribe aquí tu solución.
+    return -1
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Suma los múltiplos menores que 10")
+func belowTen() {
+    #expect(sumOfMultiples(below: 10) == 23)
+}
+
+@Test("No cuenta dos veces los múltiplos de 15")
+func noDoubleCounting() {
+    #expect(sumOfMultiples(below: 16) == 60)
+}
+
+@Test("Excluye el propio límite")
+func excludesLimit() {
+    #expect(sumOfMultiples(below: 6) == 8)
+}
+
+@Test("Devuelve 0 con límites sin múltiplos", arguments: [-5, 0, 1, 3])
+func emptyRanges(limit: Int) {
+    #expect(sumOfMultiples(below: limit) == 0)
+}
+::: solution
+func sumOfMultiples(below limit: Int) -> Int {
+    var total = 0
+    for number in stride(from: 1, to: limit, by: 1) where number % 3 == 0 || number % 5 == 0 {
+        total += number
+    }
+    return total
+}

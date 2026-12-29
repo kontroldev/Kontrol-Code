@@ -58,7 +58,7 @@ El catálogo actual contiene 20 retos, organizados en cuatro bloques:
 | Bloque | Contenido | Retos |
 | --- | --- | ---: |
 | Fundamentos | Tipos, condiciones, bucles, funciones, cadenas y colecciones. | 6 |
-| Swift idiomático | Optionals, errores, enums, structs, protocolos y extensiones. | 6 |
+| Swift intermedio | Optionals, errores, enums, structs, protocolos y extensiones. | 6 |
 | Swift avanzado | Genéricos, closures, async/await, actores, inmutabilidad y transformación de datos. | 6 |
 | Testing | Diseño de casos límite y pruebas parametrizadas. | 2 |
 | **Total** | | **20** |
@@ -85,21 +85,15 @@ git clone https://github.com/kontroldev/kontrol-code.git
 cd kontrol-code
 ```
 
-Abre el proyecto de Xcode que esté presente en el repositorio:
+Abre el proyecto en Xcode:
 
 ```bash
-if [ -d "kontrol-code.xcodeproj" ]; then
-  open kontrol-code.xcodeproj
-else
-  open "Untitled Project.xcodeproj"
-fi
+open kontrol-code.xcodeproj
 ```
-
-El nombre anterior del proyecto puede aparecer en revisiones publicadas antes del cambio de nombre.
 
 En Xcode:
 
-1. Selecciona el esquema de la aplicación y el destino **My Mac**.
+1. Selecciona el esquema **kontrol-code** y el destino **My Mac**.
 2. Si Xcode solicita configurar la firma, utiliza tu propio equipo de desarrollo o una configuración de firma local compatible. No necesitas el equipo de firma de Kontrol App Studio.
 3. Pulsa **⌘R** para compilar y ejecutar.
 4. Si el ejecutor no localiza Swift, comprueba la instalación de Xcode y de la toolchain.
@@ -141,44 +135,39 @@ flowchart TD
 ### Estructura del proyecto
 
 ```text
-Untitled Project/
-├── App/                # Punto de entrada, estado y navegación
-├── Assets.xcassets/     # Recursos visuales
+kontrol-code.xcodeproj/   # Proyecto de Xcode
+kontrol-code/             # Código de la aplicación
+├── App/                  # Punto de entrada, estado y navegación
+├── Assets.xcassets/      # Icono, logotipo y colores
 ├── Content/
-│   └── Challenges/     # Retos en español e inglés
+│   └── Challenges/       # Retos (es.lproj y en.lproj)
 ├── Core/
-│   ├── Challenges/    # Catálogo y validación de retos
-│   ├── Markdown/      # Procesamiento de contenido
-│   ├── Mentor/        # Mentor educativo
-│   ├── Progress/      # Persistencia y reglas de progreso
-│   └── Runner/        # Compilación y ejecución local
-└── Features/          # Pantallas y componentes
+│   ├── Challenges/       # Catálogo y validación de retos
+│   ├── Markdown/         # Procesamiento de contenido
+│   ├── Mentor/           # Mentor educativo
+│   ├── Progress/         # Persistencia y reglas de progreso
+│   └── Runner/           # Compilación y ejecución local
+├── Features/             # Pantallas y componentes
+└── Localizable.xcstrings # Textos de la interfaz en español e inglés
 
-KontrolCodeTests/      # Pruebas unitarias y de integración
-KontrolCodeUITests/    # Pruebas de interfaz
-docs/                # Documentación de seguridad y procedencia
-.github/             # Normas de colaboración en GitHub
+KontrolCodeTests/         # Pruebas unitarias y de integración
+KontrolCodeUITests/       # Pruebas de interfaz
+Recursos/                 # Imágenes del proyecto
+docs/                     # Documentación de seguridad y procedencia
+.github/                  # Normas de colaboración en GitHub
 ```
 
 ## Testing y calidad
 
 El proyecto ya incluye suites con Swift Testing y pruebas de interfaz con XCTest. La validación abarca el catálogo, el parser de retos, la ejecución de soluciones, los diagnósticos del compilador, el progreso y el mentor.
 
-Para ejecutar las pruebas desde Xcode, selecciona el esquema de la aplicación y pulsa **⌘U**.
+Para ejecutar las pruebas desde Xcode, selecciona el esquema **kontrol-code** y pulsa **⌘U**.
 
-Si prefieres utilizar Terminal, identifica primero el proyecto y sus esquemas:
-
-```bash
-PROJECT="kontrol-code.xcodeproj"
-[ -d "$PROJECT" ] || PROJECT="Untitled Project.xcodeproj"
-xcodebuild -list -project "$PROJECT"
-```
-
-Con el esquema actual, el comando de referencia es:
+Si prefieres utilizar Terminal:
 
 ```bash
-xcodebuild -project "$PROJECT" \
-  -scheme "Untitled Project" \
+xcodebuild -project kontrol-code.xcodeproj \
+  -scheme "kontrol-code" \
   -destination 'platform=macOS' \
   test
 ```
@@ -255,7 +244,7 @@ Todas las propuestas se revisarán antes de incorporarlas al repositorio oficial
 
 ### Añadir un reto de Swift
 
-Los retos se almacenan en archivos `.challenge` dentro de `Untitled Project/Content/Challenges/`:
+Los retos se almacenan en archivos `.challenge` dentro de `kontrol-code/Content/Challenges/`:
 
 - `es.lproj/`: versión en español.
 - `en.lproj/`: versión en inglés.

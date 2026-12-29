@@ -1,0 +1,115 @@
+::: meta
+{
+  "id": "avanzado-async-await",
+  "version": 1,
+  "number": 15,
+  "title": "async/await",
+  "summary": "Carga varios recursos en paralelo con un TaskGroup conservando el orden.",
+  "route": "swift-avanzado",
+  "difficulty": "avanzado",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Lanzar trabajo concurrente con withThrowingTaskGroup",
+    "Conservar el orden de los resultados",
+    "Propagar errores de las tareas hijas"
+  ],
+  "signature": "func loadAll(ids: [Int], loader: @escaping @Sendable (Int) async throws -> String) async throws -> [String]",
+  "estimatedMinutes": 25,
+  "hints": [
+    "Un bucle con await uno detrás de otro funciona, pero no es concurrente. Un TaskGroup lanza todas las cargas a la vez.",
+    "Los resultados de un grupo llegan en el orden en que terminan. Devuelve desde cada tarea la tupla (índice, valor) y colócalos en un array por índice al final."
+  ],
+  "rubric": [
+    "Las cargas se ejecutan de forma concurrente",
+    "El resultado respeta el orden de ids",
+    "Un error en cualquier carga se propaga al llamador"
+  ]
+}
+::: statement
+Implementa `loadAll(ids:loader:)`. Debe llamar a `loader` para **cada** identificador de forma **concurrente** y devolver los resultados **en el mismo orden** que `ids`.
+
+- Si `ids` está vacío, devuelve `[]`.
+- Si alguna carga lanza un error, `loadAll` debe lanzar ese error.
+
+### Ejemplo
+
+```
+let names = try await loadAll(ids: [3, 1, 2]) { id in "usuario-\(id)" }
+// ["usuario-3", "usuario-1", "usuario-2"]
+```
+
+Los tests usan retrasos distintos para que las cargas terminen desordenadas.
+::: starter
+func loadAll(
+    ids: [Int],
+    loader: @escaping @Sendable (Int) async throws -> String
+) async throws -> [String] {
+    // Escribe aquí tu solución.
+    return []
+}
+::: tests
+import Testing
+@testable import Solution
+
+struct LoadError: Error, Equatable {}
+
+actor ConcurrencyProbe {
+    private var running = 0
+    private(set) var maxRunning = 0
+
+    func enter() { running += 1; maxRunning = max(maxRunning, running) }
+    func leave() { running -= 1 }
+}
+
+@Test("Conserva el orden de los identificadores")
+func keepsOrder() async throws {
+    let result = try await loadAll(ids: [3, 1, 2]) { id in
+        try await Task.sleep(for: .milliseconds(id * 20))
+        return "usuario-\(id)"
+    }
+    #expect(result == ["usuario-3", "usuario-1", "usuario-2"])
+}
+
+@Test("Devuelve un array vacío si no hay identificadores")
+func emptyIDs() async throws {
+    let result = try await loadAll(ids: []) { _ in "nunca" }
+    #expect(result.isEmpty)
+}
+
+@Test("Propaga los errores del cargador")
+func propagatesErrors() async {
+    await #expect(throws: LoadError.self) {
+        _ = try await loadAll(ids: [1, 2, 3]) { id in
+            if id == 2 { throw LoadError() }
+            return "ok"
+        }
+    }
+}
+
+@Test("Ejecuta las cargas de forma concurrente")
+func runsConcurrently() async throws {
+    let probe = ConcurrencyProbe()
+    _ = try await loadAll(ids: Array(1...4)) { id in
+        await probe.enter()
+        try await Task.sleep(for: .milliseconds(100))
+        await probe.leave()
+        return "\(id)"
+    }
+    #expect(await probe.maxRunning > 1)
+}
+::: solution
+func loadAll(
+    ids: [Int],
+    loader: @escaping @Sendable (Int) async throws -> String
+) async throws -> [String] {
+    try await withThrowingTaskGroup(of: (Int, String).self) { group in
+        for (index, id) in ids.enumerated() {
+            group.addTask { (index, try await loader(id)) }
+        }
+        var results = [String?](repeating: nil, count: ids.count)
+        for try await (index, value) in group {
+            results[index] = value
+        }
+        return results.compactMap { $0 }
+    }
+}
