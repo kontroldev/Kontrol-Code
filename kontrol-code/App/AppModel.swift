@@ -1,47 +1,6 @@
 import Foundation
 import Observation
 
-/// Secciones de la barra lateral.
-enum SidebarItem: String, Hashable, CaseIterable, Identifiable {
-    case home
-    case challenges
-    case progress
-    case settings
-
-    var id: String { rawValue }
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .home: LocalizedStringResource("Inicio", comment: "Sidebar item and screen title: home screen")
-        case .challenges: LocalizedStringResource("Retos", comment: "Sidebar item and screen title: list of coding challenges")
-        case .progress: LocalizedStringResource("Mi progreso", comment: "Sidebar item and screen title: the learner's progress")
-        case .settings: LocalizedStringResource("Ajustes", comment: "Sidebar item and screen title: app settings")
-        }
-    }
-
-    var systemImage: String {
-        switch self {
-        case .home: "house"
-        case .challenges: "list.bullet.rectangle"
-        case .progress: "chart.bar"
-        case .settings: "gearshape"
-        }
-    }
-}
-
-/// Destinos de navegación dentro de una sección.
-enum Route: Hashable {
-    case challenge(String)
-    case review(String)
-}
-
-/// Estado del toolchain mostrado en la interfaz.
-enum ToolchainStatus: Equatable {
-    case checking
-    case ready(SwiftVersion)
-    case unavailable(String)
-}
-
 /// Estado global de la app: catálogo, servicios y navegación.
 @MainActor
 @Observable
@@ -49,6 +8,8 @@ final class AppModel {
     private(set) var catalog: ChallengeCatalog?
     private(set) var catalogError: String?
     private(set) var toolchainStatus: ToolchainStatus = .checking
+    /// `true` si el almacén de progreso no se pudo abrir y se usa uno en memoria.
+    let isProgressStorageTemporary: Bool
 
     var selection: SidebarItem? = .home {
         didSet { if oldValue != selection { path = [] } }
@@ -60,15 +21,30 @@ final class AppModel {
     private(set) var runningChallengeID: String?
 
     let runner: any ChallengeRunning
-    let mentor: any MentorProvider
+    /// Claves de los proveedores externos (Llavero en la app real).
+    let credentials: any CredentialStore
+    /// Inicio de sesión con GitHub; vive aquí para que no dependa del ciclo de vida de las vistas.
+    let githubLogin: GitHubLoginController
+    /// Mentor fijo para tests: si existe, sustituye a cualquier proveedor.
+    private let mentorOverride: (any MentorProvider)?
+
+    /// Comprobación del toolchain en curso; evita lanzar varias a la vez.
+    @ObservationIgnored private var toolchainCheck: Task<Void, Never>?
+    /// Guardados diferidos pendientes (p. ej. el código del editor), por clave.
+    @ObservationIgnored private var pendingSaves: [String: () -> Void] = [:]
 
     init(
         runner: any ChallengeRunning = ChallengeRunner(workspaceRoot: ChallengeRunner.defaultWorkspaceRoot()),
-        mentor: any MentorProvider = AppleIntelligenceMentor(),
+        mentor: (any MentorProvider)? = nil,
+        credentials: any CredentialStore = KeychainCredentialStore(),
+        isProgressStorageTemporary: Bool = false,
         catalogLoader: () throws -> ChallengeCatalog = { try ChallengeCatalogLoader.load() }
     ) {
         self.runner = runner
-        self.mentor = mentor
+        self.mentorOverride = mentor
+        self.credentials = credentials
+        self.githubLogin = GitHubLoginController(credentials: credentials)
+        self.isProgressStorageTemporary = isProgressStorageTemporary
         do {
             catalog = try catalogLoader()
         } catch let error as ChallengeCatalogError {
@@ -93,6 +69,13 @@ final class AppModel {
 
     var isRunning: Bool { runningChallengeID != nil }
 
+    /// Mentor de un proveedor, con el modelo configurado en Ajustes.
+    func mentor(for kind: MentorProviderKind) -> any MentorProvider {
+        if let mentorOverride { return mentorOverride }
+        guard kind.isRemote else { return AppleIntelligenceMentor() }
+        return RemoteMentor(kind: kind, model: MentorPreferences.model(for: kind), credentials: credentials)
+    }
+
     /// Ejecuta los tests de un reto. Solo se permite una ejecución a la vez.
     func run(_ challenge: Challenge, code: String) async -> RunReport? {
         guard runningChallengeID == nil else { return nil }
@@ -106,7 +89,20 @@ final class AppModel {
         return report
     }
 
+    /// Busca el toolchain. Si ya hay una comprobación en marcha, espera a esa en lugar de
+    /// lanzar otra (evita que dos resultados compitan por `toolchainStatus`).
     func checkToolchain() async {
+        if let toolchainCheck {
+            await toolchainCheck.value
+            return
+        }
+        let task = Task { await performToolchainCheck() }
+        toolchainCheck = task
+        await task.value
+        toolchainCheck = nil
+    }
+
+    private func performToolchainCheck() async {
         toolchainStatus = .checking
         do {
             let locator = ToolchainLocator(
@@ -120,5 +116,23 @@ final class AppModel {
         } catch {
             toolchainStatus = .unavailable(error.localizedDescription)
         }
+    }
+
+    // MARK: - Guardados pendientes
+
+    /// Registra un guardado que debe ejecutarse si la app termina antes de que se haga solo.
+    func setPendingSave(for key: String, _ save: @escaping () -> Void) {
+        pendingSaves[key] = save
+    }
+
+    func removePendingSave(for key: String) {
+        pendingSaves[key] = nil
+    }
+
+    /// Ejecuta todos los guardados pendientes. Se llama al terminar la app.
+    func flushPendingSaves() {
+        let saves = pendingSaves.values
+        pendingSaves.removeAll()
+        saves.forEach { $0() }
     }
 }

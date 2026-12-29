@@ -2,19 +2,32 @@ import Foundation
 import Testing
 @testable import KontrolCode
 
+/// Paquetes temporales de esta suite; se borran al terminar (trait `.removingDirectory`).
+/// Vive fuera del tipo porque el atributo `@Suite` no puede referirse a la propia suite.
+nonisolated let integrationWorkspaceRoot = FileManager.default.temporaryDirectory
+    .appending(path: "KontrolCodeIntegration-\(UUID().uuidString)", directoryHint: .isDirectory)
+
 /// Ejecuta el compilador real. Validan a la vez el ejecutor y el contenido:
 /// cada solución de referencia debe pasar y cada plantilla debe compilar pero fallar.
-@Suite("Ejecutor con el toolchain real", .tags(.integration), .timeLimit(.minutes(15)))
+@Suite("Ejecutor con el toolchain real", .tags(.integration), .timeLimit(.minutes(15)),
+       .removingDirectory(integrationWorkspaceRoot))
 struct ChallengeRunnerIntegrationTests {
     nonisolated static let catalog: ChallengeCatalog? = try? ChallengeCatalogLoader.load(from: .main)
-    nonisolated static let workspaceRoot = FileManager.default.temporaryDirectory
-        .appending(path: "KontrolCodeIntegration-\(UUID().uuidString)", directoryHint: .isDirectory)
+    nonisolated static var workspaceRoot: URL { integrationWorkspaceRoot }
 
     /// Tiempo de tests holgado: las compilaciones en paralelo compiten por la CPU.
     let runner = ChallengeRunner(workspaceRoot: Self.workspaceRoot, testTimeout: .seconds(60))
 
     private func challenge(_ id: String) throws -> Challenge {
         try #require(Self.catalog?.challenge(id: id))
+    }
+
+    /// Los tests parametrizados de abajo se quedarían sin casos (y en verde) si el catálogo no
+    /// cargara; este test hace visible ese fallo.
+    @Test("El catálogo incluido se carga para los tests parametrizados")
+    func catalogLoads() throws {
+        let catalog = try #require(Self.catalog, "No se pudo cargar el catálogo de retos incluido en la app")
+        #expect(catalog.count == 20)
     }
 
     @Test("La solución de referencia supera todos los tests", arguments: catalog?.challenges ?? [])

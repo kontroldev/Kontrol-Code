@@ -43,6 +43,8 @@ nonisolated enum RunOutcome: Sendable, Equatable {
     case compilationFailed
     case crashed
     case timedOut
+    /// El código escribió demasiada salida (p. ej. un `print` dentro de un bucle infinito).
+    case outputLimitExceeded
     case toolchainUnavailable(String)
     case infrastructureError(String)
 }
@@ -60,7 +62,10 @@ nonisolated struct RunReport: Sendable, Equatable {
 
     /// Texto corto como "3 / 3 OK" o "1 / 3".
     var scoreText: String {
-        outcome == .passed ? "\(passedCount) / \(totalCount) OK" : "\(passedCount) / \(totalCount)"
+        outcome == .passed
+            ? String(localized: "\(passedCount) / \(totalCount) OK",
+                     comment: "Score when every test passes. The first variable is passing tests; the second is the total.")
+            : "\(passedCount) / \(totalCount)"
     }
 
     var headline: String {
@@ -77,6 +82,8 @@ nonisolated struct RunReport: Sendable, Equatable {
             String(localized: "La ejecución se detuvo por un error en tiempo de ejecución", comment: "Run result headline when the program crashed")
         case .timedOut:
             String(localized: "Se superó el tiempo máximo de ejecución", comment: "Run result headline when the tests took too long")
+        case .outputLimitExceeded:
+            String(localized: "La ejecución se detuvo por escribir demasiada salida", comment: "Run result headline when the program printed too much output")
         case .toolchainUnavailable:
             String(localized: "No se encontró un toolchain de Swift compatible", comment: "Run result headline when no usable Swift toolchain is installed")
         case .infrastructureError:

@@ -2,7 +2,7 @@ import Foundation
 
 /// Bloque de Markdown soportado en los enunciados. `Text` de SwiftUI solo interpreta
 /// Markdown en línea, así que los bloques (títulos, código, tablas, listas) se separan aquí.
-nonisolated enum MarkdownBlock: Equatable, Sendable {
+nonisolated enum MarkdownBlock: Hashable, Sendable {
     case heading(level: Int, text: String)
     case paragraph(String)
     case code(String)

@@ -5,10 +5,13 @@ nonisolated struct ProcessResult: Sendable, Equatable {
     var exitCode: Int32
     var output: String
     var timedOut: Bool
+    /// `true` si el proceso se detuvo por escribir más salida de la permitida.
+    var outputLimitExceeded = false
 }
 
 nonisolated enum ProcessExecutionError: Error, Equatable, Sendable {
     case spawnFailed(errno: Int32)
+    case waitFailed(errno: Int32)
     case outputUnavailable
 }
 
@@ -25,13 +28,19 @@ nonisolated protocol ProcessExecuting: Sendable {
 
 /// Ejecuta procesos con `posix_spawn`:
 /// - El hijo se coloca en su propio grupo de procesos para poder terminar todo el árbol
-///   (SwiftPM lanza subprocesos) si se supera el tiempo o se cancela la tarea.
+///   (SwiftPM lanza subprocesos) si se supera el tiempo o se cancela la tarea. El grupo se
+///   registra en `ProcessGroupRegistry` para matarlo también si la app se cierra.
 /// - Solo hereda los descriptores estándar (`POSIX_SPAWN_CLOEXEC_DEFAULT`).
 /// - La salida estándar y de error se escriben en un archivo para evitar bloqueos de tubería.
+///   El tamaño de ese archivo se vigila: si supera `maxOutputFileBytes` (p. ej. un `print`
+///   dentro de un bucle infinito), se detiene el proceso para no llenar el disco.
 nonisolated struct POSIXProcessExecutor: ProcessExecuting {
     /// Tamaño máximo de salida que se conserva (los errores relevantes están al principio).
     var maxOutputBytes = 256 * 1024
+    /// Tamaño máximo que puede alcanzar el archivo de salida antes de detener el proceso.
+    var maxOutputFileBytes: Int64 = 16 * 1024 * 1024
     var pollInterval: Duration = .milliseconds(40)
+    var registry: ProcessGroupRegistry = .shared
 
     @concurrent
     func run(
@@ -41,8 +50,11 @@ nonisolated struct POSIXProcessExecutor: ProcessExecuting {
         environment: [String: String],
         timeout: Duration
     ) async throws -> ProcessResult {
+        try Task.checkCancellation()
+
         let outputURL = FileManager.default.temporaryDirectory
             .appending(path: "kontrol-\(UUID().uuidString).log")
+        let outputPath = outputURL.path(percentEncoded: false)
         defer { try? FileManager.default.removeItem(at: outputURL) }
 
         let pid = try spawn(
@@ -50,34 +62,67 @@ nonisolated struct POSIXProcessExecutor: ProcessExecuting {
             arguments: arguments,
             workingDirectory: workingDirectory,
             environment: environment,
-            outputPath: outputURL.path(percentEncoded: false)
+            outputPath: outputPath
         )
+        registry.insert(pid)
+        defer { registry.remove(pid) }
 
         let clock = ContinuousClock()
         let deadline = clock.now.advanced(by: timeout)
-        var status: Int32 = 0
         var timedOut = false
+        var outputLimitExceeded = false
+        var waitError: Int32?
 
+        // Se espera a que el proceso principal termine *sin recogerlo* (`WNOWAIT`): mientras
+        // siga como zombi, su PID (y por tanto el identificador del grupo) no se puede
+        // reutilizar, así que el `kill(-pid, …)` posterior nunca alcanza a un proceso ajeno.
         while true {
-            let result = waitpid(pid, &status, WNOHANG)
-            if result == pid { break }
-            if result == -1 && errno != EINTR { break }
-            if clock.now >= deadline || Task.isCancelled {
-                timedOut = !Task.isCancelled
-                kill(-pid, SIGKILL)
-                _ = waitpid(pid, &status, 0)
+            var info = siginfo_t()
+            let result = waitid(P_PID, id_t(pid), &info, WEXITED | WNOHANG | WNOWAIT)
+            if result == 0 && info.si_pid == pid { break }
+            if result == -1 && errno != EINTR {
+                waitError = errno
+                break
+            }
+            if Task.isCancelled { break }
+            if clock.now >= deadline {
+                timedOut = true
+                break
+            }
+            if Self.fileSize(atPath: outputPath) > maxOutputFileBytes {
+                outputLimitExceeded = true
                 break
             }
             try? await Task.sleep(for: pollInterval)
         }
-        // Termina cualquier proceso huérfano que siga en el grupo.
+
+        // Termina el árbol completo (incluidos huérfanos que sigan en el grupo) y recoge al hijo.
         kill(-pid, SIGKILL)
+        var status: Int32 = 0
+        while waitpid(pid, &status, 0) == -1 && errno == EINTR {}
 
         if Task.isCancelled { throw CancellationError() }
+        if let waitError { throw ProcessExecutionError.waitFailed(errno: waitError) }
 
-        let data = (try? Data(contentsOf: outputURL)) ?? Data()
-        let output = String(decoding: data.prefix(maxOutputBytes), as: UTF8.self)
-        return ProcessResult(exitCode: Self.exitCode(from: status), output: output, timedOut: timedOut)
+        let data = Self.readPrefix(of: outputURL, maxBytes: maxOutputBytes)
+        return ProcessResult(
+            exitCode: Self.exitCode(from: status),
+            output: String(decoding: data, as: UTF8.self),
+            timedOut: timedOut,
+            outputLimitExceeded: outputLimitExceeded
+        )
+    }
+
+    /// Lee como mucho `maxBytes` del principio de un archivo, sin cargarlo entero en memoria.
+    static func readPrefix(of url: URL, maxBytes: Int) -> Data {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return Data() }
+        defer { try? handle.close() }
+        return (try? handle.read(upToCount: maxBytes)) ?? Data()
+    }
+
+    static func fileSize(atPath path: String) -> Int64 {
+        var info = stat()
+        return stat(path, &info) == 0 ? Int64(info.st_size) : 0
     }
 
     /// Traduce el estado de `waitpid`: código de salida o 128 + número de señal.

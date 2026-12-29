@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import Testing
 @testable import KontrolCode
 
@@ -77,11 +78,10 @@ enum Fixtures {
 }
 
 /// Ejecutor falso que devuelve respuestas predefinidas según el ejecutable y los argumentos.
-nonisolated final class FakeProcessExecutor: ProcessExecuting, @unchecked Sendable {
+nonisolated final class FakeProcessExecutor: ProcessExecuting, Sendable {
     typealias Handler = @Sendable (URL, [String]) -> ProcessResult
 
-    private let lock = NSLock()
-    private var _calls: [(URL, [String])] = []
+    private let recordedCalls = Mutex<[(URL, [String])]>([])
     private let handler: Handler
 
     init(handler: @escaping Handler) {
@@ -89,12 +89,31 @@ nonisolated final class FakeProcessExecutor: ProcessExecuting, @unchecked Sendab
     }
 
     var calls: [(URL, [String])] {
-        lock.withLock { _calls }
+        recordedCalls.withLock { $0 }
     }
 
     func run(executable: URL, arguments: [String], workingDirectory: URL,
              environment: [String: String], timeout: Duration) async throws -> ProcessResult {
-        lock.withLock { _calls.append((executable, arguments)) }
+        recordedCalls.withLock { $0.append((executable, arguments)) }
         return handler(executable, arguments)
+    }
+}
+
+/// Borra un directorio cuando termina la suite a la que se aplica.
+nonisolated struct RemoveDirectoryTrait: SuiteTrait, TestScoping {
+    let url: URL
+
+    @concurrent
+    func provideScope(for test: Test, testCase: Test.Case?,
+                      performing function: @concurrent @Sendable () async throws -> Void) async throws {
+        defer { try? FileManager.default.removeItem(at: url) }
+        try await function()
+    }
+}
+
+extension Trait where Self == RemoveDirectoryTrait {
+    /// Elimina `url` al acabar la suite (p. ej. los paquetes temporales de los tests de integración).
+    static func removingDirectory(_ url: URL) -> Self {
+        RemoveDirectoryTrait(url: url)
     }
 }

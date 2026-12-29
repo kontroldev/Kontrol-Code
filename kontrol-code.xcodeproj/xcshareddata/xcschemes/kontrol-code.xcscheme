@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2700"
+   LastUpgradeVersion = "2730"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -22,9 +22,6 @@
          </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
-   <!-- Los diagnósticos de los tests viven en kontrol-code.xctestplan, que desactiva el
-        Thread Performance Checker: XCUIAutomation solo funciona en el hilo principal y
-        sus esperas internas generan avisos falsos de "UI unresponsiveness". -->
    <TestAction
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"

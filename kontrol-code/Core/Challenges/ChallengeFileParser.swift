@@ -11,12 +11,24 @@ nonisolated enum ChallengeParseError: Error, Equatable, Sendable, CustomStringCo
 
     var description: String {
         switch self {
-        case .missingSection(let name): "Falta la sección '\(name)'."
-        case .duplicateSection(let name): "La sección '\(name)' está repetida."
-        case .unknownSection(let name): "Sección desconocida '\(name)'."
-        case .contentBeforeFirstSection: "Hay contenido antes de la primera sección."
-        case .invalidMetadata(let detail): "Metadatos no válidos: \(detail)"
-        case .invalidContent(let detail): "Contenido no válido: \(detail)"
+        case .missingSection(let name):
+            String(localized: "Falta la sección '\(name)'.",
+                   comment: "Challenge file error. The variable is a section name such as 'tests'; keep it unchanged.")
+        case .duplicateSection(let name):
+            String(localized: "La sección '\(name)' está repetida.",
+                   comment: "Challenge file error. The variable is a section name; keep it unchanged.")
+        case .unknownSection(let name):
+            String(localized: "Sección desconocida '\(name)'.",
+                   comment: "Challenge file error. The variable is a section name; keep it unchanged.")
+        case .contentBeforeFirstSection:
+            String(localized: "Hay contenido antes de la primera sección.",
+                   comment: "Challenge file error: text appears before the first '::: section' marker")
+        case .invalidMetadata(let detail):
+            String(localized: "Metadatos no válidos: \(detail)",
+                   comment: "Challenge file error. The variable describes the problem in the metadata.")
+        case .invalidContent(let detail):
+            String(localized: "Contenido no válido: \(detail)",
+                   comment: "Challenge file error. The variable describes the problem in the content.")
         }
     }
 }
@@ -54,6 +66,7 @@ nonisolated enum ChallengeFileParser {
             throw .invalidMetadata(String(describing: error))
         }
 
+        let statement = sections["statement", default: ""]
         let challenge = Challenge(
             id: metadata.id,
             version: metadata.version,
@@ -68,7 +81,8 @@ nonisolated enum ChallengeFileParser {
             estimatedMinutes: metadata.estimatedMinutes,
             hints: metadata.hints,
             rubric: metadata.rubric,
-            statement: sections["statement", default: ""],
+            statement: statement,
+            statementBlocks: MarkdownBlockParser.parse(statement),
             starterCode: sections["starter", default: ""],
             testCode: sections["tests", default: ""],
             referenceSolution: sections["solution", default: ""]
@@ -123,44 +137,44 @@ nonisolated enum ChallengeValidator {
     static func validate(_ challenge: Challenge) throws(ChallengeParseError) {
         let idPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/
         guard challenge.id.wholeMatch(of: idPattern) != nil else {
-            throw .invalidMetadata("el identificador '\(challenge.id)' debe usar minúsculas, números y guiones")
+            throw .invalidMetadata(String(localized: "el identificador '\(challenge.id)' debe usar minúsculas, números y guiones", comment: "Validation detail, lowercase. The variable is the challenge identifier."))
         }
-        guard challenge.version >= 1 else { throw .invalidMetadata("la versión debe ser ≥ 1") }
-        guard challenge.number >= 1 else { throw .invalidMetadata("el número debe ser ≥ 1") }
-        guard challenge.estimatedMinutes > 0 else { throw .invalidMetadata("la duración estimada debe ser > 0") }
+        guard challenge.version >= 1 else { throw .invalidMetadata(String(localized: "la versión debe ser ≥ 1", comment: "Validation detail, lowercase: the challenge version must be at least 1")) }
+        guard challenge.number >= 1 else { throw .invalidMetadata(String(localized: "el número debe ser ≥ 1", comment: "Validation detail, lowercase: the challenge number must be at least 1")) }
+        guard challenge.estimatedMinutes > 0 else { throw .invalidMetadata(String(localized: "la duración estimada debe ser > 0", comment: "Validation detail, lowercase: the estimated duration must be positive")) }
         try requireText(challenge.title, "title")
         try requireText(challenge.summary, "summary")
         try requireText(challenge.signature, "signature")
         try requireText(challenge.origin.author, "origin.author")
         try requireText(challenge.origin.license, "origin.license")
-        guard !challenge.objectives.isEmpty else { throw .invalidMetadata("faltan objetivos") }
-        guard !challenge.rubric.isEmpty else { throw .invalidMetadata("falta la rúbrica") }
+        guard !challenge.objectives.isEmpty else { throw .invalidMetadata(String(localized: "faltan objetivos", comment: "Validation detail, lowercase: the challenge has no learning objectives")) }
+        guard !challenge.rubric.isEmpty else { throw .invalidMetadata(String(localized: "falta la rúbrica", comment: "Validation detail, lowercase: the challenge has no review rubric")) }
         guard challenge.hints.count >= 2 else {
-            throw .invalidMetadata("se necesitan al menos 2 pistas (conceptual y de estrategia)")
+            throw .invalidMetadata(String(localized: "se necesitan al menos 2 pistas (conceptual y de estrategia)", comment: "Validation detail, lowercase: at least two hints are required"))
         }
         if challenge.origin.kind == .adaptation, challenge.origin.sourceURL == nil {
-            throw .invalidMetadata("las adaptaciones deben indicar sourceURL")
+            throw .invalidMetadata(String(localized: "las adaptaciones deben indicar sourceURL", comment: "Validation detail, lowercase. 'sourceURL' is a field name; keep it unchanged."))
         }
 
         for (value, field) in [(challenge.statement, "statement"), (challenge.starterCode, "starter"),
                                (challenge.referenceSolution, "solution")]
         where value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            throw .invalidContent("la sección '\(field)' está vacía")
+            throw .invalidContent(String(localized: "la sección '\(field)' está vacía", comment: "Validation detail, lowercase. The variable is a section name; keep it unchanged."))
         }
         guard challenge.testCode.contains("import Testing") else {
-            throw .invalidContent("los tests deben usar Swift Testing (import Testing)")
+            throw .invalidContent(String(localized: "los tests deben usar Swift Testing (import Testing)", comment: "Validation detail, lowercase. Keep 'import Testing' unchanged."))
         }
         guard challenge.testCode.contains("@testable import Solution") else {
-            throw .invalidContent("los tests deben importar el módulo Solution")
+            throw .invalidContent(String(localized: "los tests deben importar el módulo Solution", comment: "Validation detail, lowercase. 'Solution' is a module name; keep it unchanged."))
         }
         guard challenge.testCode.contains("@Test") else {
-            throw .invalidContent("los tests deben contener al menos un @Test")
+            throw .invalidContent(String(localized: "los tests deben contener al menos un @Test", comment: "Validation detail, lowercase. Keep '@Test' unchanged."))
         }
     }
 
     private static func requireText(_ value: String, _ field: String) throws(ChallengeParseError) {
         if value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            throw .invalidMetadata("el campo '\(field)' está vacío")
+            throw .invalidMetadata(String(localized: "el campo '\(field)' está vacío", comment: "Validation detail, lowercase. The variable is a field name; keep it unchanged."))
         }
     }
 }

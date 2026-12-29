@@ -4,6 +4,12 @@ import SwiftUI
 struct MarkdownView: View {
     let blocks: [MarkdownBlock]
 
+    /// Usa bloques ya analizados (p. ej. `Challenge.statementBlocks`): es lo habitual,
+    /// porque evita repetir el análisis cada vez que se crea la vista.
+    init(blocks: [MarkdownBlock]) {
+        self.blocks = blocks
+    }
+
     init(_ markdown: String) {
         blocks = MarkdownBlockParser.parse(markdown)
     }

@@ -79,8 +79,14 @@
         }
       }
     },
+    "%@ rechazó la clave. Revísala en Ajustes (y sus permisos)." : {
+      "comment" : "Mentor error: the API key is invalid or lacks permissions. The variable is a company name."
+    },
+    "%@ rechazó revisar este código." : {
+      "comment" : "Mentor error: the provider's safety system declined the request. The variable is a company name."
+    },
     "%@: %@" : {
-      "comment" : "VoiceOver label for a test row. The first variable is the test status; the second is the test name.",
+      "comment" : "Catalog error for a specific file. The first variable is the file name; the second is the reason.\nVoiceOver label for a test row. The first variable is the test status; the second is the test name.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -92,6 +98,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld / %lld OK" : {
+      "comment" : "Score when every test passes. The first variable is passing tests; the second is the total.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld / %2$lld OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld / %2$lld OK"
           }
         }
       }
@@ -287,6 +310,9 @@
         }
       }
     },
+    "Al pedir una revisión se envían a %@ el enunciado, tu código y los resultados de los tests." : {
+
+    },
     "Algo detuvo el programa (por ejemplo, un índice fuera de rango o un desempaquetado forzado de nil)." : {
       "localizations" : {
         "en" : {
@@ -296,6 +322,9 @@
           }
         }
       }
+    },
+    "Añade tu clave de %@ en Ajustes para usar este mentor." : {
+      "comment" : "Mentor unavailable: the API key is missing. The variable is a company name (OpenAI, Anthropic, GitHub)."
     },
     "Analizando tu código en el Mac…" : {
       "localizations" : {
@@ -308,6 +337,7 @@
       }
     },
     "API propia (Claude, Gemini) o modelos locales como Ollama." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -411,6 +441,9 @@
         }
       }
     },
+    "Cancelar" : {
+
+    },
     "Caso límite: %@" : {
       "localizations" : {
         "en" : {
@@ -421,7 +454,11 @@
         }
       }
     },
+    "Cerrar sesión" : {
+
+    },
     "ChatGPT" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -430,6 +467,15 @@
           }
         }
       }
+    },
+    "Clave de API" : {
+      "comment" : "Placeholder for the API key field"
+    },
+    "Clave guardada en el Llavero" : {
+
+    },
+    "Código %@" : {
+
     },
     "COMPATIBLE" : {
       "comment" : "Uppercase badge: Apple Intelligence is supported on this Mac",
@@ -484,12 +530,29 @@
         }
       }
     },
+    "Conectado como @%@" : {
+
+    },
+    "CONFIGURADO" : {
+      "comment" : "Uppercase badge: an API key for this AI provider is saved"
+    },
     "Configurar mentor" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Set Up Mentor"
+          }
+        }
+      }
+    },
+    "Contenido no válido: %@" : {
+      "comment" : "Challenge file error. The variable describes the problem in the content.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Invalid content: %@"
           }
         }
       }
@@ -515,6 +578,9 @@
         }
       }
     },
+    "Copiar código y abrir GitHub" : {
+
+    },
     "Correcto" : {
       "comment" : "Test status for VoiceOver: passed",
       "localizations" : {
@@ -525,6 +591,9 @@
           }
         }
       }
+    },
+    "Crear token" : {
+      "comment" : "Link to GitHub to create a personal access token"
     },
     "Dificultad: %@" : {
       "comment" : "VoiceOver label for the difficulty badge. The variable is the difficulty level.",
@@ -544,6 +613,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Available"
+          }
+        }
+      }
+    },
+    "Editor de código" : {
+      "comment" : "VoiceOver label for the code editor",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Code editor"
           }
         }
       }
@@ -571,6 +651,7 @@
       }
     },
     "Ejecuta los tests antes de pedir revisión." : {
+      "comment" : "Mentor error: the learner must run the tests before asking for a review",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -601,6 +682,31 @@
         }
       }
     },
+    "el campo '%@' está vacío" : {
+      "comment" : "Validation detail, lowercase. The variable is a field name; keep it unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the “%@” field is empty"
+          }
+        }
+      }
+    },
+    "El catálogo no contiene retos." : {
+      "comment" : "Catalog error: no challenges were found in the app bundle",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The catalog doesn’t contain any challenges."
+          }
+        }
+      }
+    },
+    "El código ha caducado. Vuelve a iniciar sesión." : {
+      "comment" : "GitHub login error: the device code expired before the user authorized"
+    },
     "El código no compila" : {
       "comment" : "Run result headline when the learner's code does not compile",
       "localizations" : {
@@ -611,6 +717,20 @@
           }
         }
       }
+    },
+    "el identificador '%@' debe usar minúsculas, números y guiones" : {
+      "comment" : "Validation detail, lowercase. The variable is the challenge identifier.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the identifier “%@” must use only lowercase letters, numbers, and hyphens"
+          }
+        }
+      }
+    },
+    "El inicio de sesión se interrumpió. Inténtalo de nuevo." : {
+      "comment" : "GitHub login error: the login task was interrupted unexpectedly"
     },
     "El mentor es opcional. Los tests y tu progreso funcionan siempre sin IA." : {
       "localizations" : {
@@ -644,6 +764,17 @@
         }
       }
     },
+    "el número debe ser ≥ 1" : {
+      "comment" : "Validation detail, lowercase: the challenge number must be at least 1",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the number must be ≥ 1"
+          }
+        }
+      }
+    },
     "El reto no contiene tests ejecutables." : {
       "comment" : "Error detail: the challenge has no runnable tests",
       "localizations" : {
@@ -664,6 +795,9 @@
           }
         }
       }
+    },
+    "Eliminar clave" : {
+
     },
     "Empezar reto" : {
       "comment" : "Button to start a new challenge",
@@ -718,6 +852,9 @@
         }
       }
     },
+    "Enviando tu código a %@…" : {
+
+    },
     "Error desconocido" : {
       "comment" : "Fallback when the challenge catalog fails to load for an unknown reason",
       "localizations" : {
@@ -728,6 +865,9 @@
           }
         }
       }
+    },
+    "Esperando la autorización…" : {
+
     },
     "Este Mac no es compatible con Apple Intelligence." : {
       "comment" : "Mentor unavailable: this Mac does not support Apple Intelligence",
@@ -783,6 +923,39 @@
         }
       }
     },
+    "falta la rúbrica" : {
+      "comment" : "Validation detail, lowercase: the challenge has no review rubric",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the rubric is missing"
+          }
+        }
+      }
+    },
+    "Falta la sección '%@'." : {
+      "comment" : "Challenge file error. The variable is a section name such as 'tests'; keep it unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The “%@” section is missing."
+          }
+        }
+      }
+    },
+    "faltan objetivos" : {
+      "comment" : "Validation detail, lowercase: the challenge has no learning objectives",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the objectives are missing"
+          }
+        }
+      }
+    },
     "FASE POSTERIOR" : {
       "localizations" : {
         "en" : {
@@ -804,7 +977,14 @@
         }
       }
     },
+    "Gemini o modelos locales como Ollama." : {
+
+    },
+    "GitHub autorizó el acceso, pero no se pudo leer el token del Llavero. Consulta el registro de diagnóstico." : {
+      "comment" : "GitHub login error: the token was saved but could not be read back from the Keychain"
+    },
     "GitHub Copilot" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -813,6 +993,18 @@
           }
         }
       }
+    },
+    "GitHub devolvió un error: %@" : {
+      "comment" : "GitHub login error. The variable is the error code returned by GitHub."
+    },
+    "Guardando el acceso en el Llavero…" : {
+
+    },
+    "Guardar" : {
+
+    },
+    "Has alcanzado el límite de uso de %@. Inténtalo más tarde." : {
+      "comment" : "Mentor error: rate limit or quota reached. The variable is a company name."
     },
     "Has cambiado el código desde la última ejecución." : {
       "localizations" : {
@@ -824,12 +1016,26 @@
         }
       }
     },
+    "Has cancelado la autorización en GitHub." : {
+      "comment" : "GitHub login error: the user denied access"
+    },
     "Has superado todos los retos disponibles. Puedes repetirlos para probar otros enfoques." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "You’ve completed all available challenges. You can repeat them to try other approaches."
+          }
+        }
+      }
+    },
+    "Hay contenido antes de la primera sección." : {
+      "comment" : "Challenge file error: text appears before the first '::: section' marker",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "There’s content before the first section."
           }
         }
       }
@@ -844,6 +1050,20 @@
         }
       }
     },
+    "Identificador de reto repetido: %@." : {
+      "comment" : "Catalog error. The variable is a challenge identifier that appears twice.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Duplicate challenge identifier: %@."
+          }
+        }
+      }
+    },
+    "Iniciar sesión con GitHub" : {
+
+    },
     "Inicio" : {
       "comment" : "Sidebar item and screen title: home screen",
       "localizations" : {
@@ -856,6 +1076,7 @@
       }
     },
     "Inicio de sesión con tu cuenta. Pendiente de validar el acceso para apps open source." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -886,6 +1107,9 @@
           }
         }
       }
+    },
+    "Introduce este código en GitHub para autorizar a Kontrol Code:" : {
+
     },
     "Kontrol App Studio" : {
       "localizations" : {
@@ -924,6 +1148,31 @@
         }
       }
     },
+    "La app de GitHub no tiene activado el inicio de sesión por dispositivo." : {
+      "comment" : "GitHub login error: device flow is disabled in the GitHub App settings"
+    },
+    "la duración estimada debe ser > 0" : {
+      "comment" : "Validation detail, lowercase: the estimated duration must be positive",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the estimated duration must be > 0"
+          }
+        }
+      }
+    },
+    "La ejecución se detuvo por escribir demasiada salida" : {
+      "comment" : "Run result headline when the program printed too much output",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The run stopped because it printed too much output"
+          }
+        }
+      }
+    },
     "La ejecución se detuvo por un error en tiempo de ejecución" : {
       "comment" : "Run result headline when the program crashed",
       "localizations" : {
@@ -945,6 +1194,73 @@
         }
       }
     },
+    "La numeración de retos debe ser consecutiva: se esperaba %lld y se encontró %lld." : {
+      "comment" : "Catalog error. The first variable is the expected challenge number; the second is the one found.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Challenge numbers must be consecutive: expected %1$lld but found %2$lld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "La numeración de retos debe ser consecutiva: se esperaba %1$lld y se encontró %2$lld."
+          }
+        }
+      }
+    },
+    "La respuesta de %@ no tiene el formato esperado." : {
+      "comment" : "Mentor error: the provider returned an unexpected response. The variable is a company name."
+    },
+    "La respuesta se cortó antes de terminar. Inténtalo de nuevo." : {
+      "comment" : "Mentor error: the model response was truncated"
+    },
+    "La sección '%@' está repetida." : {
+      "comment" : "Challenge file error. The variable is a section name; keep it unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The “%@” section appears more than once."
+          }
+        }
+      }
+    },
+    "la sección '%@' está vacía" : {
+      "comment" : "Validation detail, lowercase. The variable is a section name; keep it unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the “%@” section is empty"
+          }
+        }
+      }
+    },
+    "la versión debe ser ≥ 1" : {
+      "comment" : "Validation detail, lowercase: the challenge version must be at least 1",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the version must be ≥ 1"
+          }
+        }
+      }
+    },
+    "las adaptaciones deben indicar sourceURL" : {
+      "comment" : "Validation detail, lowercase. 'sourceURL' is a field name; keep it unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "adaptations must include sourceURL"
+          }
+        }
+      }
+    },
     "Línea %lld" : {
       "comment" : "Compiler message location. The variable is the line number.",
       "localizations" : {
@@ -962,6 +1278,42 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "What You Did Well"
+          }
+        }
+      }
+    },
+    "Los modelos de GitHub incluidos con tu cuenta (también con Copilot). Inicia sesión con tu propia cuenta de GitHub: las revisiones usan tu cuota de GitHub Models. También puedes usar un token personal con el permiso «Models: read»." : {
+      "comment" : "Settings: description of the GitHub Models mentor provider. 'Models: read' is the literal name of a GitHub token permission."
+    },
+    "los tests deben contener al menos un @Test" : {
+      "comment" : "Validation detail, lowercase. Keep '@Test' unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the tests must contain at least one @Test"
+          }
+        }
+      }
+    },
+    "los tests deben importar el módulo Solution" : {
+      "comment" : "Validation detail, lowercase. 'Solution' is a module name; keep it unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the tests must import the Solution module"
+          }
+        }
+      }
+    },
+    "los tests deben usar Swift Testing (import Testing)" : {
+      "comment" : "Validation detail, lowercase. Keep 'import Testing' unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "the tests must use Swift Testing (import Testing)"
           }
         }
       }
@@ -1008,6 +1360,17 @@
         }
       }
     },
+    "Metadatos no válidos: %@" : {
+      "comment" : "Challenge file error. The variable describes the problem in the metadata.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Invalid metadata: %@"
+          }
+        }
+      }
+    },
     "Mi progreso" : {
       "comment" : "Sidebar item and screen title: the learner's progress",
       "localizations" : {
@@ -1018,6 +1381,9 @@
           }
         }
       }
+    },
+    "Modelo" : {
+
     },
     "Mostrar pista, %lld de %lld vistas" : {
       "comment" : "VoiceOver label for the hint button. The first variable is hints seen; the second is the total.",
@@ -1111,6 +1477,22 @@
         }
       }
     },
+    "No se pudo abrir tu progreso guardado. Puedes seguir practicando, pero los cambios de esta sesión no se guardarán." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Couldn’t open your saved progress. You can keep practicing, but changes from this session won’t be saved."
+          }
+        }
+      }
+    },
+    "No se pudo conectar con %@. Comprueba tu conexión a Internet." : {
+      "comment" : "Mentor error: network failure. The variable is a company name."
+    },
+    "No se pudo conectar con GitHub. Comprueba tu conexión a Internet." : {
+      "comment" : "GitHub login error: network failure"
+    },
     "No se pudo ejecutar el reto" : {
       "comment" : "Run result headline when the challenge could not be run for an internal reason",
       "localizations" : {
@@ -1118,6 +1500,20 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "The challenge couldn’t run"
+          }
+        }
+      }
+    },
+    "No se pudo guardar la clave en el Llavero: %@" : {
+      "comment" : "Error saving an API key to the macOS Keychain. The variable is the system error message."
+    },
+    "no se pudo leer (%@)" : {
+      "comment" : "Catalog error reason, lowercase. The variable is the system error message.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "couldn’t be read (%@)"
           }
         }
       }
@@ -1144,6 +1540,17 @@
         }
       }
     },
+    "Número de reto repetido: %lld." : {
+      "comment" : "Catalog error. The variable is a challenge number that appears twice.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Duplicate challenge number: %lld."
+          }
+        }
+      }
+    },
     "Objetivos" : {
       "localizations" : {
         "en" : {
@@ -1153,6 +1560,9 @@
           }
         }
       }
+    },
+    "Obtener clave" : {
+      "comment" : "Link to the provider's website to create an API key"
     },
     "Omitido" : {
       "comment" : "Test status for VoiceOver: skipped",
@@ -1194,6 +1604,9 @@
           }
         }
       }
+    },
+    "Pidiendo un código a GitHub…" : {
+
     },
     "Pista (%lld/%lld)" : {
       "localizations" : {
@@ -1327,6 +1740,9 @@
         }
       }
     },
+    "Proveedor no válido." : {
+      "comment" : "Mentor unavailable: internal configuration error"
+    },
     "Puedes desactivar el mentor y seguir practicando sin IA." : {
       "localizations" : {
         "en" : {
@@ -1419,6 +1835,16 @@
         }
       }
     },
+    "Revisa si hay un `print` dentro de un bucle que no termina." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Check for a `print` inside a loop that never ends."
+          }
+        }
+      }
+    },
     "Revisa si hay un bucle infinito o una espera que nunca termina." : {
       "localizations" : {
         "en" : {
@@ -1470,6 +1896,9 @@
         }
       }
     },
+    "Revocar acceso en GitHub" : {
+
+    },
     "Ruta" : {
       "localizations" : {
         "en" : {
@@ -1490,12 +1919,26 @@
         }
       }
     },
+    "Se ejecuta en tu Mac." : {
+      "comment" : "Settings: Apple Intelligence description"
+    },
     "Se eliminarán tu código guardado, intentos y retos completados de este Mac. No se puede deshacer." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Your saved code, attempts, and completed challenges will be deleted from this Mac. You can’t undo this action."
+          }
+        }
+      }
+    },
+    "se necesitan al menos 2 pistas (conceptual y de estrategia)" : {
+      "comment" : "Validation detail, lowercase: at least two hints are required",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "at least two hints are required (conceptual and strategy)"
           }
         }
       }
@@ -1507,6 +1950,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "The run exceeded the time limit"
+          }
+        }
+      }
+    },
+    "Sección desconocida '%@'." : {
+      "comment" : "Challenge file error. The variable is a section name; keep it unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unknown section “%@”."
           }
         }
       }
@@ -1531,6 +1985,9 @@
           }
         }
       }
+    },
+    "SIN CLAVE" : {
+      "comment" : "Uppercase badge: no API key saved for this AI provider"
     },
     "Sin ejecución" : {
       "localizations" : {
@@ -1669,6 +2126,9 @@
         }
       }
     },
+    "Token personal de GitHub" : {
+      "comment" : "Placeholder for the GitHub personal access token field"
+    },
     "TU PROGRESO" : {
       "comment" : "Uppercase card title: your progress",
       "localizations" : {
@@ -1710,6 +2170,12 @@
         }
       }
     },
+    "Usa tu clave de API de Anthropic. El uso se factura en tu cuenta de Claude Console, que es distinta de la suscripción a Claude." : {
+      "comment" : "Settings: description of the Anthropic (Claude) mentor provider"
+    },
+    "Usa tu clave de API de OpenAI. El uso se factura en tu cuenta de la plataforma de OpenAI, que es distinta de la suscripción a ChatGPT." : {
+      "comment" : "Settings: description of the OpenAI mentor provider"
+    },
     "Usar como mentor" : {
       "localizations" : {
         "en" : {
@@ -1719,6 +2185,9 @@
           }
         }
       }
+    },
+    "Usar un token personal" : {
+
     },
     "Verificado en tu Mac" : {
       "localizations" : {
@@ -1731,6 +2200,7 @@
       }
     },
     "Vinculación mediante inicio de sesión oficial." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

@@ -55,6 +55,62 @@ struct POSIXProcessExecutorTests {
         #expect(!FileManager.default.fileExists(atPath: marker.path(percentEncoded: false)))
     }
 
+    @Test("Detiene un proceso que escribe demasiada salida", .timeLimit(.minutes(1)))
+    func stopsOutputFlood() async throws {
+        let limited = POSIXProcessExecutor(maxOutputBytes: 1_024, maxOutputFileBytes: 256 * 1_024)
+        let result = try await limited.run(
+            executable: URL(filePath: "/usr/bin/yes"), arguments: [],
+            workingDirectory: FileManager.default.temporaryDirectory, environment: [:],
+            timeout: .seconds(30))
+        #expect(result.outputLimitExceeded)
+        #expect(!result.timedOut)
+        #expect(result.output.utf8.count <= 1_024)
+    }
+
+    @Test("La cancelación detiene el proceso y lanza CancellationError", .timeLimit(.minutes(1)))
+    func cancellationStopsProcess() async {
+        let start = ContinuousClock.now
+        let task = Task {
+            try await executor.run(
+                executable: shell, arguments: ["-c", "sleep 30"],
+                workingDirectory: FileManager.default.temporaryDirectory, environment: [:],
+                timeout: .seconds(60))
+        }
+        try? await Task.sleep(for: .milliseconds(200))
+        task.cancel()
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(ContinuousClock.now - start < .seconds(10))
+    }
+
+    @Test("No deja grupos de procesos registrados al terminar")
+    func unregistersProcessGroup() async throws {
+        let registry = ProcessGroupRegistry()
+        let tracked = POSIXProcessExecutor(registry: registry)
+        _ = try await tracked.run(
+            executable: shell, arguments: ["-c", "exit 0"],
+            workingDirectory: FileManager.default.temporaryDirectory, environment: [:], timeout: .seconds(10))
+        #expect(registry.activeGroups.isEmpty)
+    }
+
+    @Test("Al cerrar la app se matan los procesos en marcha", .timeLimit(.minutes(1)))
+    func terminateAllKillsRunningGroups() async throws {
+        let registry = ProcessGroupRegistry()
+        let tracked = POSIXProcessExecutor(registry: registry)
+        let task = Task {
+            try await tracked.run(
+                executable: shell, arguments: ["-c", "sleep 30"],
+                workingDirectory: FileManager.default.temporaryDirectory, environment: [:],
+                timeout: .seconds(60))
+        }
+        while registry.activeGroups.isEmpty {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        registry.terminateAll()
+        let result = try await task.value
+        #expect(result.exitCode == 128 + SIGKILL)
+        #expect(!result.timedOut)
+    }
+
     @Test("Falla con un ejecutable inexistente")
     func missingExecutable() async {
         await #expect(throws: ProcessExecutionError.self) {

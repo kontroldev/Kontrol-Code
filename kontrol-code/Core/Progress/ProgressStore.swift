@@ -13,9 +13,7 @@ final class ProgressStore {
     }
 
     func progress(for challengeID: String) -> ChallengeProgress? {
-        var descriptor = FetchDescriptor<ChallengeProgress>(predicate: #Predicate { $0.challengeID == challengeID })
-        descriptor.fetchLimit = 1
-        return try? context.fetch(descriptor).first
+        try? fetchProgress(for: challengeID)
     }
 
     func allProgress() -> [ChallengeProgress] {
@@ -23,9 +21,20 @@ final class ProgressStore {
     }
 
     /// Devuelve el progreso del reto, creándolo con el código inicial si no existe.
+    ///
+    /// Si la consulta falla devuelve `nil` y **no** inserta nada: con `#Unique`, insertar un
+    /// registro nuevo sustituiría al existente y se perdería el código guardado del alumno.
     @discardableResult
-    func startIfNeeded(_ challenge: Challenge, now: Date = .now) -> ChallengeProgress {
-        if let existing = progress(for: challenge.id) { return existing }
+    func startIfNeeded(_ challenge: Challenge, now: Date = .now) -> ChallengeProgress? {
+        let existing: ChallengeProgress?
+        do {
+            existing = try fetchProgress(for: challenge.id)
+        } catch {
+            Self.logger.error("No se pudo leer el progreso: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+        if let existing { return existing }
+
         let progress = ChallengeProgress(
             challengeID: challenge.id,
             contentVersion: challenge.version,
@@ -38,8 +47,7 @@ final class ProgressStore {
     }
 
     func saveCode(_ code: String, for challenge: Challenge) {
-        let progress = startIfNeeded(challenge)
-        guard progress.code != code else { return }
+        guard let progress = startIfNeeded(challenge), progress.code != code else { return }
         progress.code = code
         save()
     }
@@ -49,8 +57,8 @@ final class ProgressStore {
     }
 
     func record(_ report: RunReport, for challenge: Challenge, now: Date = .now) {
-        let progress = startIfNeeded(challenge)
-        guard ProgressRules.countsAsAttempt(report.outcome) else { return }
+        guard let progress = startIfNeeded(challenge),
+              ProgressRules.countsAsAttempt(report.outcome) else { return }
         progress.attempts += 1
         progress.lastRunAt = now
         let newStatus = ProgressRules.status(after: report.outcome, current: progress.status)
@@ -62,7 +70,7 @@ final class ProgressStore {
     }
 
     func revealNextHint(for challenge: Challenge) {
-        let progress = startIfNeeded(challenge)
+        guard let progress = startIfNeeded(challenge) else { return }
         progress.revealedHints = ProgressRules.revealNextHint(
             revealed: progress.revealedHints,
             available: challenge.hints.count
@@ -72,8 +80,18 @@ final class ProgressStore {
 
     /// Borra todo el progreso local (Ajustes → Privacidad).
     func deleteAll() {
-        try? context.delete(model: ChallengeProgress.self)
+        do {
+            try context.delete(model: ChallengeProgress.self)
+        } catch {
+            Self.logger.error("No se pudo borrar el progreso: \(error.localizedDescription, privacy: .public)")
+        }
         save()
+    }
+
+    private func fetchProgress(for challengeID: String) throws -> ChallengeProgress? {
+        var descriptor = FetchDescriptor<ChallengeProgress>(predicate: #Predicate { $0.challengeID == challengeID })
+        descriptor.fetchLimit = 1
+        return try context.fetch(descriptor).first
     }
 
     private func save() {
@@ -85,5 +103,5 @@ final class ProgressStore {
         }
     }
 
-    private static let logger = Logger(subsystem: "com.kontroldev.KontrolCode", category: "Progress")
+    nonisolated static let logger = Logger(subsystem: "com.kontroldev.KontrolCode", category: "Progress")
 }

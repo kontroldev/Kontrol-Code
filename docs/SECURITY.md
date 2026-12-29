@@ -14,7 +14,8 @@ del sistema. Se distribuye fuera de la App Store (GitHub) con *Hardened Runtime*
 | Riesgo | Medida |
 | --- | --- |
 | Bucles infinitos o bloqueos | Límite de tiempo (compilación 240 s, tests 15 s) |
-| Procesos huérfanos | Cada ejecución crea su propio grupo de procesos (`POSIX_SPAWN_SETPGROUP`) y, al agotar el tiempo, se envía `SIGKILL` a todo el grupo |
+| Procesos huérfanos | Cada ejecución crea su propio grupo de procesos (`POSIX_SPAWN_SETPGROUP`) y, al agotar el tiempo o cancelarse, se envía `SIGKILL` a todo el grupo. Los grupos activos se registran y se matan también al cerrar la app (`applicationWillTerminate`) |
+| Salida descontrolada (p. ej. `print` en un bucle infinito) | Se vigila el tamaño del archivo de salida y se detiene el proceso si supera 16 MB; solo se leen los primeros 256 KB de la salida y 4 MB del flujo de eventos |
 | Fuga de credenciales por variables de entorno | Entorno mínimo: `PATH`, `HOME`, `TMPDIR`, `LANG`, `NO_COLOR` y `DEVELOPER_DIR` si existe |
 | Descriptores heredados | `POSIX_SPAWN_CLOEXEC_DEFAULT` |
 | Ejecuciones simultáneas del mismo reto | Cola serie por directorio de trabajo |

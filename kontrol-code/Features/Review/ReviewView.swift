@@ -1,10 +1,5 @@
 import SwiftUI
 
-/// Clave de preferencias para el consentimiento del mentor.
-enum MentorPreferences {
-    static let enabledKey = "mentor.appleIntelligence.enabled"
-}
-
 /// Revisión inteligente (boceto 03). Separa los resultados verificables (tests locales)
 /// de las sugerencias del mentor, que son orientativas.
 struct ReviewView: View {
@@ -12,7 +7,18 @@ struct ReviewView: View {
 
     @Environment(AppModel.self) private var model
     @AppStorage(MentorPreferences.enabledKey) private var mentorEnabled = false
+    @AppStorage(MentorPreferences.providerKey) private var providerRawValue = MentorProviderKind.appleIntelligence.rawValue
     @State private var state: MentorState = .idle
+
+    private var provider: MentorProviderKind {
+        MentorProviderKind(rawValue: providerRawValue) ?? .appleIntelligence
+    }
+
+    /// Identifica la petición: si cambia el consentimiento o el proveedor, se repite.
+    private struct ReviewTrigger: Equatable {
+        var enabled: Bool
+        var provider: MentorProviderKind
+    }
 
     enum MentorState: Equatable {
         case idle
@@ -60,7 +66,7 @@ struct ReviewView: View {
             .frame(maxWidth: 900, alignment: .leading)
         }
         .navigationTitle("Revisión")
-        .task(id: mentorEnabled) {
+        .task(id: ReviewTrigger(enabled: mentorEnabled, provider: provider)) {
             await requestReviewIfPossible()
         }
     }
@@ -71,9 +77,8 @@ struct ReviewView: View {
         Card {
             CardLabel(text: LocalizedStringResource("RESULTADO DE TESTS LOCALES", comment: "Uppercase card title: result of the tests run on this Mac"))
             if let report = lastRun?.report {
-                Text(report.headline)
+                OutcomeHeadline(report: report)
                     .font(.title2.bold())
-                    .foregroundStyle(report.outcome == .passed ? .green : .primary)
                 Text("Verificado en tu Mac").foregroundStyle(.secondary)
             } else {
                 Text("Sin ejecución").font(.title2.bold())
@@ -92,7 +97,11 @@ struct ReviewView: View {
             case .loading:
                 HStack {
                     ProgressView().controlSize(.small)
-                    Text("Analizando tu código en el Mac…")
+                    if provider.isRemote {
+                        Text("Enviando tu código a \(provider.vendorName)…")
+                    } else {
+                        Text("Analizando tu código en el Mac…")
+                    }
                 }
             case .failed:
                 Text("No disponible").font(.title2.bold())
@@ -159,23 +168,30 @@ struct ReviewView: View {
             return
         }
         guard let lastRun else {
-            state = .failed(String(localized: "Ejecuta los tests antes de pedir revisión."))
+            state = .failed(String(localized: "Ejecuta los tests antes de pedir revisión.",
+                                   comment: "Mentor error: the learner must run the tests before asking for a review"))
             return
         }
-        if case .unavailable(let reason) = model.mentor.availability() {
+        let mentor = model.mentor(for: provider)
+        if case .unavailable(let reason) = mentor.availability() {
             state = .failed(reason)
             return
         }
         state = .loading
         let request = MentorRequestBuilder.make(challenge: challenge, code: lastRun.code, report: lastRun.report)
         do {
-            let review = try await model.mentor.review(request)
+            let review = try await mentor.review(request)
+            // Una tarea cancelada (p. ej. al desactivar el mentor) no debe pisar el estado
+            // que ya ha fijado la tarea nueva.
+            guard !Task.isCancelled else { return }
             state = .loaded(review)
-        } catch let error as MentorError {
-            state = .failed(error.description)
         } catch is CancellationError {
-            state = .idle
+            return
+        } catch let error as MentorError {
+            guard !Task.isCancelled else { return }
+            state = .failed(error.description)
         } catch {
+            guard !Task.isCancelled else { return }
             state = .failed(error.localizedDescription)
         }
     }

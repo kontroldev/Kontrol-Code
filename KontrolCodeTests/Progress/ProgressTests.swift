@@ -13,7 +13,7 @@ struct ProgressRulesTests {
     }
 
     @Test("Un fallo posterior no quita el reto completado", arguments: [
-        RunOutcome.testsFailed, .compilationFailed, .crashed, .timedOut,
+        RunOutcome.testsFailed, .compilationFailed, .crashed, .timedOut, .outputLimitExceeded,
     ])
     func completionIsSticky(outcome: RunOutcome) {
         #expect(ProgressRules.status(after: outcome, current: .completed) == .completed)
@@ -111,10 +111,10 @@ struct ProgressStoreTests {
     }
 
     @Test("Empieza un reto con el código inicial una sola vez")
-    func startIfNeeded() {
-        let first = store.startIfNeeded(challenge)
+    func startIfNeeded() throws {
+        let first = try #require(store.startIfNeeded(challenge))
         first.code = "modificado"
-        let second = store.startIfNeeded(challenge)
+        let second = try #require(store.startIfNeeded(challenge))
         #expect(second.code == "modificado")
         #expect(store.allProgress().count == 1)
         #expect(first.status == .inProgress)
@@ -167,5 +167,15 @@ struct ProgressStoreTests {
         store.startIfNeeded(challenge)
         store.deleteAll()
         #expect(store.allProgress().isEmpty)
+    }
+}
+
+@Suite("Esquema de progreso")
+struct ProgressSchemaTests {
+    @Test("El contenedor se crea con el esquema versionado")
+    func createsVersionedContainer() {
+        let result = ProgressContainerFactory.make(inMemory: true)
+        #expect(!result.isTemporary)
+        #expect(result.container.schema.entities.map(\.name) == ["ChallengeProgress"])
     }
 }

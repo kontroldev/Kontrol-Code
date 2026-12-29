@@ -8,7 +8,7 @@ import SwiftUI
 /// insertar sangría de 4 espacios. No se añade una dependencia externa para el MVP.
 struct CodeEditor: NSViewRepresentable {
     @Binding var text: String
-    var accessibilityLabel = "Editor de código"
+    var accessibilityLabel = String(localized: "Editor de código", comment: "VoiceOver label for the code editor")
 
     func makeCoordinator() -> Coordinator {
         Coordinator(text: $text)

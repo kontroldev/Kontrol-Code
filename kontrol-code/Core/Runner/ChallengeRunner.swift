@@ -10,9 +10,11 @@ nonisolated protocol ChallengeRunning: Sendable {
 nonisolated enum RunClassifier {
     static func outcome(build: ProcessResult, test: ProcessResult?, parsed: ParsedTestRun?) -> RunOutcome {
         if build.timedOut { return .timedOut }
+        if build.outputLimitExceeded { return .outputLimitExceeded }
         if build.exitCode != 0 { return .compilationFailed }
         guard let test, let parsed else { return .infrastructureError(String(localized: "No se ejecutaron los tests.", comment: "Error detail: the tests did not run")) }
         if test.timedOut { return .timedOut }
+        if test.outputLimitExceeded { return .outputLimitExceeded }
         if parsed.tests.contains(where: { $0.status == .failed }) && parsed.runCompleted {
             return .testsFailed
         }
@@ -60,6 +62,9 @@ nonisolated struct ChallengeRunner: ChallengeRunning {
         URL.cachesDirectory.appending(path: "KontrolCode/Workspaces", directoryHint: .isDirectory)
     }
 
+    /// Tamaño máximo del flujo de eventos de Swift Testing que se interpreta.
+    static let maxEventsBytes = 4 * 1024 * 1024
+
     /// Compartida por todas las instancias: protege cada directorio de trabajo.
     private static let workspaceQueue = KeyedSerialQueue()
 
@@ -103,7 +108,7 @@ nonisolated struct ChallengeRunner: ChallengeRunning {
                 environment: environment,
                 timeout: buildTimeout
             )
-            if build.exitCode != 0 || build.timedOut {
+            if build.exitCode != 0 || build.timedOut || build.outputLimitExceeded {
                 let diagnostics = DiagnosticsParser.parse(build.output).map {
                     var diagnostic = $0
                     diagnostic.message = sanitizer.sanitize(diagnostic.message)
@@ -124,7 +129,9 @@ nonisolated struct ChallengeRunner: ChallengeRunning {
                 environment: environment,
                 timeout: testTimeout
             )
-            let events = (try? String(contentsOf: workspace.eventsFile, encoding: .utf8)) ?? ""
+            // Lectura acotada: el flujo de eventos también lo genera el código del alumno.
+            let eventsData = POSIXProcessExecutor.readPrefix(of: workspace.eventsFile, maxBytes: Self.maxEventsBytes)
+            let events = String(decoding: eventsData, as: UTF8.self)
             let parsed = TestEventStreamParser.parse(events, sanitizer: sanitizer)
             let outcome = RunClassifier.outcome(build: build, test: test, parsed: parsed)
             return report(outcome, tests: parsed.tests, log: outcome == .passed ? "" : test.output)

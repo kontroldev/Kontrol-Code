@@ -10,12 +10,21 @@ nonisolated enum ChallengeCatalogError: Error, Equatable, Sendable, CustomString
 
     var description: String {
         switch self {
-        case .empty: "El catálogo no contiene retos."
-        case .duplicateID(let id): "Identificador de reto repetido: \(id)."
-        case .duplicateNumber(let number): "Número de reto repetido: \(number)."
+        case .empty:
+            String(localized: "El catálogo no contiene retos.",
+                   comment: "Catalog error: no challenges were found in the app bundle")
+        case .duplicateID(let id):
+            String(localized: "Identificador de reto repetido: \(id).",
+                   comment: "Catalog error. The variable is a challenge identifier that appears twice.")
+        case .duplicateNumber(let number):
+            String(localized: "Número de reto repetido: \(number).",
+                   comment: "Catalog error. The variable is a challenge number that appears twice.")
         case .nonContiguousNumbers(let expected, let found):
-            "La numeración de retos debe ser consecutiva: se esperaba \(expected) y se encontró \(found)."
-        case .invalidFile(let name, let reason): "\(name): \(reason)"
+            String(localized: "La numeración de retos debe ser consecutiva: se esperaba \(expected) y se encontró \(found).",
+                   comment: "Catalog error. The first variable is the expected challenge number; the second is the one found.")
+        case .invalidFile(let name, let reason):
+            String(localized: "\(name): \(reason)",
+                   comment: "Catalog error for a specific file. The first variable is the file name; the second is the reason.")
         }
     }
 }
@@ -82,7 +91,8 @@ nonisolated enum ChallengeCatalogLoader {
             do {
                 text = try String(contentsOf: url, encoding: .utf8)
             } catch {
-                throw .invalidFile(name: name, reason: "no se pudo leer (\(error.localizedDescription))")
+                throw .invalidFile(name: name, reason: String(localized: "no se pudo leer (\(error.localizedDescription))",
+                                                              comment: "Catalog error reason, lowercase. The variable is the system error message."))
             }
             do {
                 challenges.append(try ChallengeFileParser.parse(text))

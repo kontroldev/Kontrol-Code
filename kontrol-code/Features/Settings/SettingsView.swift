@@ -1,3 +1,4 @@
+import OSLog
 import SwiftData
 import SwiftUI
 
@@ -6,7 +7,28 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var modelContext
     @AppStorage(MentorPreferences.enabledKey) private var mentorEnabled = false
+    @AppStorage(MentorPreferences.providerKey) private var providerRawValue = MentorProviderKind.appleIntelligence.rawValue
     @State private var showsDeleteConfirmation = false
+    /// Se guarda en estado y se refresca al volver a la app: la disponibilidad puede cambiar
+    /// mientras está abierta (p. ej. al activar Apple Intelligence o al guardar una clave).
+    @State private var availabilities: [MentorProviderKind: MentorAvailability] = [:]
+    @Environment(\.scenePhase) private var scenePhase
+
+    private var mentorAvailability: MentorAvailability? { availabilities[.appleIntelligence] }
+
+    /// Solo hay un mentor activo: activar uno lo elige; desactivarlo apaga el mentor.
+    private func selection(for kind: MentorProviderKind) -> Binding<Bool> {
+        Binding {
+            mentorEnabled && providerRawValue == kind.rawValue
+        } set: { isOn in
+            if isOn {
+                providerRawValue = kind.rawValue
+                mentorEnabled = true
+            } else if providerRawValue == kind.rawValue {
+                mentorEnabled = false
+            }
+        }
+    }
 
     var body: some View {
         ScrollView {
@@ -18,20 +40,20 @@ struct SettingsView: View {
                 }
 
                 appleIntelligenceCard
-                laterProviderCard(
-                    title: "ChatGPT",
-                    symbol: "bubble.left.and.text.bubble.right",
-                    detail: "Inicio de sesión con tu cuenta. Pendiente de validar el acceso para apps open source."
-                )
-                laterProviderCard(
-                    title: "GitHub Copilot",
-                    symbol: "chevron.left.forwardslash.chevron.right",
-                    detail: "Vinculación mediante inicio de sesión oficial."
-                )
+                ForEach(MentorProviderKind.allCases.filter(\.isRemote)) { kind in
+                    RemoteMentorCard(
+                        kind: kind,
+                        availability: availabilities[kind],
+                        isSelected: selection(for: kind),
+                        credentials: model.credentials,
+                        githubLoginController: kind == .githubModels ? model.githubLogin : nil,
+                        onCredentialsChanged: refreshMentorAvailability
+                    )
+                }
                 laterProviderCard(
                     title: "Otros proveedores / IA local",
                     symbol: "cpu",
-                    detail: "API propia (Claude, Gemini) o modelos locales como Ollama."
+                    detail: "Gemini o modelos locales como Ollama."
                 )
 
                 toolchainCard
@@ -42,6 +64,12 @@ struct SettingsView: View {
             .frame(maxWidth: 820, alignment: .leading)
         }
         .navigationTitle("Ajustes")
+        .onAppear { refreshMentorAvailability() }
+        // Un login con GitHub puede terminar aunque Ajustes no estuviera visible.
+        .onChange(of: model.githubLogin.completedLogins) { refreshMentorAvailability() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { refreshMentorAvailability() }
+        }
         .confirmationDialog("¿Borrar todo el progreso?", isPresented: $showsDeleteConfirmation) {
             Button("Borrar progreso", role: .destructive) {
                 ProgressStore(context: modelContext).deleteAll()
@@ -66,11 +94,11 @@ struct SettingsView: View {
                     }
                     Text("Se ejecuta en tu Mac: tu código no sale del dispositivo y no necesitas cuenta.")
                         .foregroundStyle(.secondary)
-                    Toggle("Usar como mentor", isOn: $mentorEnabled)
+                    Toggle("Usar como mentor", isOn: selection(for: .appleIntelligence))
                         .toggleStyle(.switch)
-                        .disabled(!isMentorAvailable && !mentorEnabled)
+                        .disabled(!isMentorAvailable && !selection(for: .appleIntelligence).wrappedValue)
                         .accessibilityIdentifier("mentorToggle")
-                    if case .unavailable(let reason) = model.mentor.availability() {
+                    if case .unavailable(let reason) = mentorAvailability {
                         Text(reason).font(.callout).foregroundStyle(.secondary)
                     }
                 }
@@ -79,7 +107,15 @@ struct SettingsView: View {
     }
 
     private var isMentorAvailable: Bool {
-        model.mentor.availability() == .available
+        mentorAvailability == .available
+    }
+
+    private func refreshMentorAvailability() {
+        availabilities = Dictionary(uniqueKeysWithValues: MentorProviderKind.allCases.map {
+            ($0, model.mentor(for: $0).availability())
+        })
+        let github = availabilities[.githubModels] == .available
+        MentorDiagnostics.mentor.info("availability refrescada githubModels=\(github ? "available" : "unavailable", privacy: .public)")
     }
 
     private var availabilityBadge: some View {
@@ -89,8 +125,8 @@ struct SettingsView: View {
             .font(.caption2.weight(.bold))
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
-            .foregroundStyle(isMentorAvailable ? .green : .secondary)
-            .background((isMentorAvailable ? Color.green : Color.secondary).opacity(0.15), in: .capsule)
+            .foregroundStyle(isMentorAvailable ? .primary : .secondary)
+            .background((isMentorAvailable ? Color.green : Color.secondary).opacity(0.2), in: .capsule)
     }
 
     private func laterProviderCard(title: LocalizedStringResource, symbol: String, detail: LocalizedStringResource) -> some View {
@@ -126,11 +162,17 @@ struct SettingsView: View {
                     Text("Buscando el toolchain de Swift…")
                 }
             case .ready(let version):
-                Label("Swift \(version.description) listo para ejecutar tests", systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(.green)
+                Label {
+                    Text("Swift \(version.description) listo para ejecutar tests")
+                } icon: {
+                    Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
+                }
             case .unavailable(let reason):
-                Label(reason, systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                Label {
+                    Text(reason)
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                }
             }
             Button("Comprobar de nuevo", systemImage: "arrow.clockwise") {
                 Task { await model.checkToolchain() }
@@ -142,8 +184,11 @@ struct SettingsView: View {
         Card {
             Text("Privacidad y control").font(.headline)
             Text("Los tests se ejecutan en tu Mac. Solo el enunciado, tu código y los resultados de los tests se envían al mentor, y únicamente cuando pides una revisión.")
-            Text("Puedes desactivar el mentor y seguir practicando sin IA.")
-                .foregroundStyle(.green)
+            Label {
+                Text("Puedes desactivar el mentor y seguir practicando sin IA.")
+            } icon: {
+                Image(systemName: "checkmark.shield.fill").foregroundStyle(.green)
+            }
             Button("Borrar progreso local…", systemImage: "trash", role: .destructive) {
                 showsDeleteConfirmation = true
             }

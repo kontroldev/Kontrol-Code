@@ -3,19 +3,26 @@ import SwiftUI
 
 @main
 struct KontrolCodeApp: App {
+    @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @State private var model: AppModel
     private let container: ModelContainer
 
     init() {
         let isUITesting = ProcessInfo.processInfo.arguments.contains(LaunchArguments.uiTesting)
-        container = Self.makeContainer(inMemory: isUITesting)
+        let progressStore = ProgressContainerFactory.make(inMemory: isUITesting)
+        container = progressStore.container
         #if DEBUG
         if isUITesting {
-            _model = State(initialValue: AppModel(runner: UITestingRunner(), mentor: UITestingMentor()))
+            _model = State(initialValue: AppModel(
+                runner: UITestingRunner(),
+                mentor: UITestingMentor(),
+                credentials: InMemoryCredentialStore(),
+                isProgressStorageTemporary: progressStore.isTemporary
+            ))
             return
         }
         #endif
-        _model = State(initialValue: AppModel())
+        _model = State(initialValue: AppModel(isProgressStorageTemporary: progressStore.isTemporary))
     }
 
     var body: some Scene {
@@ -23,30 +30,11 @@ struct KontrolCodeApp: App {
             RootView()
                 .environment(model)
                 .frame(minWidth: 980, minHeight: 640)
+                .onAppear { appDelegate.model = model }
         }
         .modelContainer(container)
         .commands {
             SidebarCommands()
         }
     }
-
-    private static func makeContainer(inMemory: Bool) -> ModelContainer {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: inMemory)
-        do {
-            return try ModelContainer(for: ChallengeProgress.self, configurations: configuration)
-        } catch {
-            // Si el almacén está dañado, la app sigue funcionando en memoria en lugar de cerrarse.
-            let fallback = ModelConfiguration(isStoredInMemoryOnly: true)
-            do {
-                return try ModelContainer(for: ChallengeProgress.self, configurations: fallback)
-            } catch {
-                fatalError("No se pudo crear el almacén de progreso: \(error)")
-            }
-        }
-    }
-}
-
-enum LaunchArguments {
-    /// Arranca con datos en memoria y servicios simulados para los tests de interfaz.
-    static let uiTesting = "-uiTesting"
 }

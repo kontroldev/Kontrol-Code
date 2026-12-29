@@ -12,7 +12,7 @@ nonisolated enum ProgressRules {
     /// Solo cuentan como intentos las ejecuciones que llegan a evaluar el código del alumno.
     static func countsAsAttempt(_ outcome: RunOutcome) -> Bool {
         switch outcome {
-        case .passed, .testsFailed, .compilationFailed, .crashed, .timedOut: true
+        case .passed, .testsFailed, .compilationFailed, .crashed, .timedOut, .outputLimitExceeded: true
         case .toolchainUnavailable, .infrastructureError: false
         }
     }

@@ -16,7 +16,13 @@ actor KeyedSerialQueue {
         }
         let tail = Task { _ = await task.value }
         tails[key] = tail
-        let result = await task.value
+        // La operación corre en una tarea no estructurada: hay que reenviarle la cancelación
+        // de quien llama para que el ejecutor pueda detener el proceso.
+        let result = await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
         // Libera la entrada si nadie más se ha encolado detrás.
         if tails[key] == tail { tails[key] = nil }
         return result

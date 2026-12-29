@@ -28,7 +28,7 @@ struct ChallengeLabView: View {
         VStack(alignment: .leading, spacing: 12) {
             header
             HSplitView {
-                statementPanel
+                ChallengeStatementPanel(challenge: challenge, revealedHints: revealedHints)
                     .frame(minWidth: 260, idealWidth: 340)
                 VSplitView {
                     editorPanel
@@ -46,9 +46,14 @@ struct ChallengeLabView: View {
         .padding(20)
         .navigationTitle(challenge.title)
         .task {
-            guard !hasLoaded else { return }
-            code = store.startIfNeeded(challenge).code
-            hasLoaded = true
+            if !hasLoaded {
+                code = store.startIfNeeded(challenge)?.code ?? challenge.starterCode
+                hasLoaded = true
+            }
+            // Si la app se cierra dentro del margen del guardado diferido, se guarda igualmente.
+            model.setPendingSave(for: challenge.id) { [store, challenge] in
+                store.saveCode(code, for: challenge)
+            }
         }
         .task(id: code) {
             // Guardado diferido: evita escribir en disco con cada pulsación.
@@ -58,7 +63,9 @@ struct ChallengeLabView: View {
             store.saveCode(code, for: challenge)
         }
         .onDisappear {
-            if hasLoaded { store.saveCode(code, for: challenge) }
+            guard hasLoaded else { return }
+            model.removePendingSave(for: challenge.id)
+            store.saveCode(code, for: challenge)
         }
         .confirmationDialog(
             "¿Restablecer el código inicial?",
@@ -133,68 +140,8 @@ struct ChallengeLabView: View {
         return lastRun.code == code && ProgressRules.countsAsAttempt(lastRun.report.outcome)
     }
 
-    // MARK: - Enunciado
-
     private var revealedHints: Int {
         min(progress?.revealedHints ?? 0, challenge.hints.count)
-    }
-
-    private var statementPanel: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Enunciado").font(.title2.bold())
-                    MarkdownView(challenge.statement)
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Objetivos").font(.headline)
-                        ForEach(challenge.objectives, id: \.self) { objective in
-                            Label(objective, systemImage: "target")
-                        }
-                    }
-
-                    if revealedHints > 0 {
-                        hintsSection
-                    }
-                }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .onChange(of: revealedHints) { _, newValue in
-                // Lleva la vista a la pista recién revelada para que no quede fuera de pantalla.
-                withAnimation { proxy.scrollTo(HintAnchor(index: newValue - 1), anchor: .bottom) }
-            }
-        }
-        .background(.background.secondary, in: .rect(cornerRadius: 12))
-    }
-
-    private struct HintAnchor: Hashable {
-        let index: Int
-    }
-
-    private var hintsSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Pistas").font(.headline)
-            ForEach(Array(challenge.hints.prefix(revealedHints).enumerated()), id: \.offset) { index, hint in
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(index == 0
-                         ? LocalizedStringResource("Pista conceptual", comment: "Title of the first, conceptual hint")
-                         : LocalizedStringResource("Pista \(index + 1)", comment: "Title of a later hint. The variable is the hint number."))
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.tint)
-                    Text(hint).fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.tint.opacity(0.08), in: .rect(cornerRadius: 8))
-                .id(HintAnchor(index: index))
-            }
-            if revealedHints >= challenge.hints.count {
-                Text("Ya has visto todas las pistas. La solución completa no se muestra: ¡tú puedes!")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            }
-        }
     }
 
     // MARK: - Editor

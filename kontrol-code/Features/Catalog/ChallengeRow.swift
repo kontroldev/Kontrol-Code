@@ -10,7 +10,7 @@ struct ChallengeRow: View {
             Text(challenge.number.formatted(.number.precision(.integerLength(2))))
                 .font(.callout.monospacedDigit())
                 .foregroundStyle(.secondary)
-                .frame(width: 24, alignment: .leading)
+                .frame(minWidth: 24, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
                 Text(challenge.title).font(.body.weight(.semibold))
                 Text(challenge.summary)
@@ -21,9 +21,9 @@ struct ChallengeRow: View {
             Spacer(minLength: 12)
             Text(challenge.difficulty.title)
                 .foregroundStyle(.secondary)
-                .frame(width: 100, alignment: .leading)
+                .frame(minWidth: 100, alignment: .leading)
             StatusLabel(status: status)
-                .frame(width: 120, alignment: .leading)
+                .frame(minWidth: 120, alignment: .leading)
         }
         .padding(.vertical, 4)
         .contentShape(.rect)

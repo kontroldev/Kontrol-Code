@@ -18,7 +18,7 @@ Una aplicación educativa nativa para macOS, creada para ayudar a la comunidad a
 
 Un proyecto de [Kontrol App Studio](https://github.com/kontroldev).
 
-[Características](#características) · [Primeros pasos](#primeros-pasos) · [Tecnologías](#tecnologías) · [Cómo contribuir](#cómo-contribuir) · [Licencia](#licencia)
+[Características](#características) · [Primeros pasos](#primeros-pasos) · [Mentor con IA](#mentor-con-ia) · [Tecnologías](#tecnologías) · [Cómo contribuir](#cómo-contribuir) · [Licencia](#licencia)
 
 </div>
 
@@ -47,7 +47,8 @@ La implementación actual incluye:
 - **Pruebas automatizadas:** comprueba el comportamiento de tus soluciones, identifica errores y revisa los resultados mediante Swift Testing.
 - **Pistas progresivas:** recibe orientación sin descubrir directamente la solución.
 - **Seguimiento del progreso:** guarda localmente tu código, tus intentos y los retos completados con SwiftData.
-- **Mentor opcional con Apple Intelligence:** recibe sugerencias y preguntas para reflexionar mediante Foundation Models, en Macs compatibles.
+- **Mentor opcional con Apple Intelligence:** recibe sugerencias y preguntas para reflexionar mediante Foundation Models, en Macs compatibles, sin que tu código salga del dispositivo.
+- **Mentores externos opcionales:** ChatGPT (OpenAI), Claude (Anthropic) o GitHub Models, usando tu propia clave de API o token. Las claves se guardan en el Llavero de macOS. Consulta [Mentor con IA](#mentor-con-ia).
 - **Español e inglés:** catálogo disponible en ambos idiomas.
 - **Sin cuentas ni servidor obligatorio:** el aprendizaje básico no depende de una conexión a servicios externos.
 
@@ -77,6 +78,7 @@ Cada reto incluye un enunciado, objetivos, código inicial, pistas, criterios de
 - Git.
 - Una toolchain de Swift 6.0 o posterior para ejecutar los retos.
 - Apple Intelligence es opcional: el mentor requiere un Mac compatible, Apple Intelligence activado y el modelo disponible en el dispositivo.
+- Los mentores externos también son opcionales: necesitan conexión a Internet y una clave de API de OpenAI o Anthropic, o un token personal de GitHub con el permiso `Models: read`.
 
 ### Instalar la app desde una release
 
@@ -116,6 +118,47 @@ En Xcode:
 
 La alpha ejecuta código local sin aislamiento completo. Utiliza únicamente código y retos en cuya procedencia confíes; consulta primero el [modelo de seguridad](docs/SECURITY.md).
 
+## Mentor con IA
+
+El mentor es **opcional y está desactivado por defecto**. Los tests y el progreso funcionan siempre sin IA: el mentor aconseja, pero el resultado funcional lo deciden los tests.
+
+Desde **Ajustes → Elige tu mentor** puedes activar uno de estos proveedores (solo uno a la vez):
+
+| Proveedor | Dónde se ejecuta | Qué necesitas | Modelo por defecto |
+| --- | --- | --- | --- |
+| Apple Intelligence | En tu Mac | Un Mac compatible con Apple Intelligence activado | Modelo del sistema |
+| ChatGPT (OpenAI) | API de OpenAI | [Clave de API de OpenAI](https://platform.openai.com/api-keys) | `gpt-5` |
+| Claude (Anthropic) | API de Anthropic | [Clave de API de Anthropic](https://platform.claude.com/settings/keys) | `claude-opus-5-5` |
+| GitHub Models | API de GitHub Models | Tu cuenta de GitHub (**Iniciar sesión con GitHub**) o un [token personal](https://github.com/settings/personal-access-tokens/new) con el permiso `Models: read` | `openai/gpt-4.1` |
+
+- **Tus claves, tu cuenta:** la app no incluye claves propias ni pasa por ningún servidor intermedio. Las peticiones van directamente desde tu Mac al proveedor y el uso se factura en tu cuenta. Las claves de API de OpenAI y Anthropic son distintas de las suscripciones a ChatGPT y Claude.
+- **Iniciar sesión con GitHub:** la app muestra un código, lo introduces en github.com y GitHub autoriza a Kontrol Code solo con el permiso de lectura de modelos (`Models: read`). No se usa contraseña ni servidor propio. Al cerrar sesión se borra el token del Mac; para revocarlo también en GitHub, usa [Applications → Authorized GitHub Apps](https://github.com/settings/apps/authorizations).
+- **Llavero de macOS:** las claves se guardan en el Llavero, nunca en preferencias ni en ficheros, y puedes borrarlas desde Ajustes.
+- **Mismos datos para todos:** a cualquier proveedor se le envían solo el enunciado, tu código (recortado a 6000 caracteres), el resumen de los tests y la rúbrica, sin rutas personales, y únicamente cuando abres la revisión.
+- **Modelo configurable:** puedes cambiar el modelo de cada proveedor externo en Ajustes.
+- **GitHub Copilot:** Copilot no ofrece una API pública de chat para apps de terceros. Por eso la integración usa GitHub Models, la API oficial de modelos de GitHub, accesible con tu cuenta de GitHub.
+
+Consulta la [política de privacidad](PRIVACY.md) para más detalles.
+
+### Elegir el modelo
+
+Cada proveedor externo tiene un campo **Modelo** en su tarjeta de Ajustes. El texto se envía tal cual a la API, sin validarlo: si no existe, la revisión falla con un error HTTP. Si lo dejas vacío se usa el modelo por defecto de la tabla anterior. En GitHub Models el identificador tiene la forma `publicador/modelo` (por ejemplo `openai/gpt-4.1-mini` o `meta/llama-3.3-70b-instruct`); la lista vigente está en el [catálogo de GitHub Models](https://github.com/marketplace/models).
+
+### Añadir otro proveedor de IA
+
+Cualquier servicio con una API de chat compatible con OpenAI (`/chat/completions`) o con la de Anthropic (`/v1/messages`) se añade sin tocar el resto de la app. Los pasos son:
+
+1. **Nuevo caso en `MentorProviderKind`** (`Core/Mentor/MentorProviderKind.swift`). Añade el `case` y completa todos los `switch` del fichero: `displayName`, `vendorName`, `remoteAPI`, `endpoint`, `defaultModel` y `credentialHelpURL`. El compilador señala los que falten. Para una API compatible con OpenAI usa `.chatCompletions`; para una como la de Anthropic, `.anthropicMessages`.
+2. **Cabeceras especiales (opcional).** Si el proveedor las exige, añádelas en `RemoteMentor.makeURLRequest` (`Core/Mentor/RemoteMentor.swift`), como ya se hace con `X-GitHub-Api-Version` para GitHub Models. La autenticación por defecto es `Authorization: Bearer <clave>` en `.chatCompletions` y `x-api-key` en `.anthropicMessages`.
+3. **Tarjeta de Ajustes.** En `Features/Settings/RemoteMentorCard.swift` añade el icono (`symbol`) y la descripción (`detail`). La tarjeta aparece sola en **Ajustes → Elige tu mentor** porque `SettingsView` recorre `MentorProviderKind.allCases`.
+4. **Textos.** Añade las cadenas nuevas a `Localizable.xcstrings` en español e inglés.
+5. **Tests.** Añade un caso en `KontrolCodeTests/Mentor/RemoteMentorTests.swift` que compruebe la URL, las cabeceras y el cuerpo de la petición. Los tests usan `HTTPTransport` y `InMemoryCredentialStore`, así que no necesitan red ni Llavero.
+6. **Documentación.** Añade el proveedor a la tabla de arriba y a [PRIVACY.md](PRIVACY.md), porque esos datos salen del Mac hacia un tercero.
+
+La clave se guarda en el Llavero con el nombre del caso (`rawValue`) como cuenta, sin cambios adicionales. Un login propio (como el de GitHub) es opcional y requiere un controlador aparte, siguiendo `GitHubLoginController`.
+
+Si el servicio no ofrece ninguna de esas dos APIs, hay que añadir un nuevo valor a `RemoteAPI` y su rama en `makeURLRequest` y en `parseReview`.
+
 ## Tecnologías
 
 Kontrol Code apuesta por el ecosistema nativo de Apple, sin dependencias externas de terceros en el proyecto Xcode actual.
@@ -127,6 +170,8 @@ Kontrol Code apuesta por el ecosistema nativo de Apple, sin dependencias externa
 | [AppKit](https://developer.apple.com/documentation/appkit) | Editor de código e integración con el sistema. |
 | [SwiftData](https://developer.apple.com/xcode/swiftdata/) | Persistencia local del código y el progreso. |
 | [Foundation Models](https://developer.apple.com/documentation/foundationmodels) | Mentor educativo con el modelo de Apple Intelligence en el dispositivo. |
+| [URLSession](https://developer.apple.com/documentation/foundation/urlsession) | Conexión con los mentores externos (OpenAI, Anthropic y GitHub Models), sin SDK de terceros. |
+| [Keychain Services](https://developer.apple.com/documentation/security/keychain-services) | Almacenamiento seguro de las claves de API de los mentores externos. |
 | [Swift Testing](https://developer.apple.com/xcode/swift-testing/) | Pruebas unitarias, del catálogo y de las soluciones. |
 | [Swift Package Manager](https://www.swift.org/documentation/package-manager/) | Creación y ejecución de los paquetes temporales de validación. |
 | [XCTest](https://developer.apple.com/documentation/xctest) | Pruebas de interfaz de usuario. |
@@ -146,6 +191,7 @@ flowchart TD
     F --> G["Resultados y diagnóstico"]
     G --> A
     G -. "Mentor opcional" .-> H["Apple Intelligence · Foundation Models"]
+    G -. "Mentor opcional (tu clave)" .-> I["OpenAI · Anthropic · GitHub Models"]
 ```
 
 ### Estructura del proyecto
@@ -160,7 +206,7 @@ kontrol-code/             # Código de la aplicación
 ├── Core/
 │   ├── Challenges/       # Catálogo y validación de retos
 │   ├── Markdown/         # Procesamiento de contenido
-│   ├── Mentor/           # Mentor educativo
+│   ├── Mentor/           # Mentor educativo (Apple Intelligence y proveedores externos)
 │   ├── Progress/         # Persistencia y reglas de progreso
 │   └── Runner/           # Compilación y ejecución local
 ├── Features/             # Pantallas y componentes

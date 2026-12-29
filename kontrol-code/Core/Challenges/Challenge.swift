@@ -85,6 +85,9 @@ nonisolated struct Challenge: Identifiable, Sendable, Hashable {
     var hints: [String]
     var rubric: [String]
     var statement: String
+    /// Enunciado ya dividido en bloques de Markdown. Se calcula una vez al cargar el reto
+    /// para no volver a analizarlo cada vez que se redibuja el laboratorio.
+    var statementBlocks: [MarkdownBlock]
     var starterCode: String
     var testCode: String
     var referenceSolution: String

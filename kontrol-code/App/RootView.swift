@@ -35,6 +35,11 @@ struct RootView: View {
                         destination(for: route)
                     }
             }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if model.isProgressStorageTemporary {
+                    TemporaryStorageBanner()
+                }
+            }
         }
         .task {
             await model.checkToolchain()

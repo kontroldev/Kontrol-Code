@@ -187,6 +187,13 @@ struct RunClassifierTests {
         }
     }
 
+    @Test("Demasiada salida al compilar o al ejecutar")
+    func outputLimit() {
+        let flooded = ProcessResult(exitCode: 137, output: "", timedOut: false, outputLimitExceeded: true)
+        #expect(RunClassifier.outcome(build: flooded, test: nil, parsed: nil) == .outputLimitExceeded)
+        #expect(RunClassifier.outcome(build: ok, test: flooded, parsed: parsed([.notFinished], completed: false)) == .outputLimitExceeded)
+    }
+
     @Test("Tests omitidos no cuentan como superados")
     func skippedIsNotPassed() {
         #expect(RunClassifier.outcome(build: ok, test: ok, parsed: parsed([.passed, .skipped])) == .testsFailed)
