@@ -7,7 +7,7 @@
   "summary": "Group sales by product and build a stable ranking.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
   "objectives": [
     "Group with Dictionary(_:uniquingKeysWith:)",
     "Sort by more than one criterion",

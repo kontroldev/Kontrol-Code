@@ -7,7 +7,7 @@
   "summary": "Validate passwords by throwing typed, descriptive errors.",
   "route": "swift-idiomatico",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
   "objectives": [
     "Define errors with an enum",
     "Throw typed errors with throws(Type)",

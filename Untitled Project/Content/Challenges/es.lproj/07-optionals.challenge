@@ -7,7 +7,7 @@
   "summary": "Convierte texto en un puerto de red válido o devuelve nil.",
   "route": "swift-idiomatico",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
   "objectives": [
     "Desempaquetar con guard let",
     "Encadenar conversiones que pueden fallar",

@@ -12,6 +12,7 @@ Una aplicación nativa para macOS dedicada al aprendizaje práctico de Swift.
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-007AFF?logo=swift&logoColor=white)
 ![Swift Testing](https://img.shields.io/badge/Swift%20Testing-34C759?logo=swift&logoColor=white)
 ![Status](https://img.shields.io/badge/Estado-En%20desarrollo-orange)
+[![Licencia](https://img.shields.io/badge/Licencia-PolyForm%20Noncommercial-blue)](LICENSE)
 
 Un proyecto de [Kontrol App Studio](https://github.com/kontroldev).
 
@@ -137,24 +138,30 @@ La aplicación está concebida para mantener el progreso en el dispositivo y evi
 
 El código de los ejercicios deberá ejecutarse en un entorno aislado, con límites de tiempo y sin acceso innecesario a archivos personales o a la red. Esta capacidad debe validarse antes de distribuir la aplicación.
 
+**Aviso para la versión alpha:** la ejecución local de código no está aislada del sistema de archivos ni de la red. No ejecutes código de procedencia desconocida; consulta el [modelo de seguridad y sus limitaciones](docs/SECURITY.md).
+
 Los servicios de mentoría serán opcionales. Cualquier envío de código o resultados a un proveedor externo requerirá una acción informada del usuario. La disponibilidad de cada integración dependerá de las condiciones del proveedor.
 
 ## Contribuciones
 
-Kontrol Code se plantea como un proyecto gratuito y de código abierto una vez completadas las primeras validaciones.
+Kontrol Code es un proyecto colaborativo de código fuente disponible (*source available*) para fines no comerciales, sujeto a la licencia del repositorio. La apertura a la comunidad está condicionada a las comprobaciones previas de seguridad y distribución.
 
-En el futuro, las contribuciones podrán incluir:
+Las contribuciones pueden incluir:
 
 - Nuevos retos de programación y casos de prueba.
 - Mejoras de accesibilidad y experiencia de usuario.
 - Correcciones de errores y mejoras de rendimiento.
 - Documentación y traducciones.
 
-Las instrucciones para contribuir se publicarán cuando el repositorio se abra a la comunidad.
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el formato de los retos, las pruebas requeridas y el proceso de revisión mediante pull requests.
 
 ## Licencia
 
-La licencia del proyecto se decidirá antes de su publicación como código abierto. Los componentes y materiales de terceros mantendrán sus propias condiciones y avisos de licencia.
+El código y los retos originales de Kontrol Code se ofrecen bajo la [PolyForm Noncommercial License 1.0.0](LICENSE), para los usos permitidos por esa licencia. Puedes estudiar, clonar, modificar y distribuir versiones con fines permitidos por ella. La explotación comercial que no esté autorizada por sus términos requiere permiso adicional del titular de los derechos.
+
+El proyecto es *source available*, no software de código abierto en el sentido de la OSI. El nombre, logotipo e identidad visual de Kontrol Code y Kontrol App Studio no se licencian para identificar productos derivados ni insinuar afiliación. Consulta [NOTICE](NOTICE).
+
+Los componentes y materiales de terceros conservan sus licencias y avisos. Esta política no revoca derechos que ya se hayan concedido válidamente bajo otras licencias.
 
 ## Autor
 

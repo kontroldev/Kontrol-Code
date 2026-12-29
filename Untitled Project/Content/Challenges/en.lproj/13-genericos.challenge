@@ -7,7 +7,7 @@
   "summary": "Implement a generic stack and a duplicate finder for any Hashable type.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
   "objectives": [
     "Declare generic types",
     "Constrain generics with protocols (Hashable)",

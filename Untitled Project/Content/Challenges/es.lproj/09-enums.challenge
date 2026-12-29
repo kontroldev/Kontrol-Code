@@ -7,7 +7,7 @@
   "summary": "Modela un semáforo con un enum que conoce su siguiente estado.",
   "route": "swift-idiomatico",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
   "objectives": [
     "Añadir propiedades calculadas a un enum",
     "Usar switch exhaustivo sin default",

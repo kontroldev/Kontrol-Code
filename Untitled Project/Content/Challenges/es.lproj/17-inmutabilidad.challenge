@@ -7,7 +7,7 @@
   "summary": "Modifica una configuración inmutable devolviendo copias nuevas.",
   "route": "swift-avanzado",
   "difficulty": "avanzado",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
   "objectives": [
     "Diseñar tipos con propiedades let",
     "Devolver copias modificadas en lugar de mutar",

@@ -7,7 +7,7 @@
   "summary": "Turn text into a valid network port, or return nil.",
   "route": "swift-idiomatico",
   "difficulty": "intermedio",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
   "objectives": [
     "Unwrap with guard let",
     "Chain conversions that can fail",

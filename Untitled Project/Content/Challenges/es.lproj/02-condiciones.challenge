@@ -7,7 +7,7 @@
   "summary": "Clasifica una edad en etapas de la vida cuidando los valores frontera.",
   "route": "fundamentos",
   "difficulty": "principiante",
-  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "PolyForm-Noncommercial-1.0.0" },
   "objectives": [
     "Usar switch con rangos",
     "Tratar valores no válidos",
