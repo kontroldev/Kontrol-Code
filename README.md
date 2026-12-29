@@ -1,20 +1,23 @@
 <div align="center">
 
-<img width="2172" height="724" alt="Kontrol Code_ Aprende Swift, supera retos" src="https://github.com/user-attachments/assets/67756bde-9e92-4f6f-823f-a68431cd97e6" />
-
+<img width="2172" height="724" alt="Kontrol Code — Aprende Swift, supera retos" src="https://github.com/user-attachments/assets/67756bde-9e92-4f6f-823f-a68431cd97e6" />
 
 **Aprende Swift. Practica. Mejora con cada reto.**
 
-Una aplicación nativa para macOS dedicada al aprendizaje práctico de Swift.
+Una aplicación educativa nativa para macOS, creada para ayudar a la comunidad a aprender Swift a través de la práctica.
 
-![Platform](https://img.shields.io/badge/Platform-macOS-000000?logo=apple&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift-6%2B-F05138?logo=swift&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-macOS%2026%2B-000000?logo=apple&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-007AFF?logo=swift&logoColor=white)
+![SwiftData](https://img.shields.io/badge/SwiftData-0057D9?logo=swift&logoColor=white)
 ![Swift Testing](https://img.shields.io/badge/Swift%20Testing-34C759?logo=swift&logoColor=white)
-![Status](https://img.shields.io/badge/Estado-En%20desarrollo-orange)
+![Status](https://img.shields.io/badge/Estado-Alpha-orange)
 [![Licencia](https://img.shields.io/badge/Licencia-PolyForm%20Noncommercial-blue)](LICENSE)
+[![Contribuciones](https://img.shields.io/badge/Contribuciones-Bienvenidas-brightgreen)](CONTRIBUTING.md)
 
 Un proyecto de [Kontrol App Studio](https://github.com/kontroldev).
+
+[Características](#características) · [Primeros pasos](#primeros-pasos) · [Tecnologías](#tecnologías) · [Cómo contribuir](#cómo-contribuir) · [Licencia](#licencia)
 
 </div>
 
@@ -22,146 +25,264 @@ Un proyecto de [Kontrol App Studio](https://github.com/kontroldev).
 
 ## Sobre el proyecto
 
-Kontrol Code nace con el objetivo de convertir el aprendizaje de Swift en una práctica habitual, accesible y estructurada. Una aplicación pensada para quienes están empezando a programar, quieren consolidar sus conocimientos o desean profundizar en el lenguaje.
+Kontrol Code nace de mi propia experiencia aprendiendo Swift y de la convicción de que la mejor manera de aprender a programar es escribir código, experimentar, equivocarse y comprender por qué una solución funciona.
 
-La propuesta combina retos progresivos, un entorno de trabajo nativo para Mac y pruebas automatizadas que permiten comprobar el comportamiento del código y aprender de los errores.
+El objetivo es ofrecer a la comunidad un entorno de aprendizaje gratuito, accesible y estructurado, desde los fundamentos del lenguaje hasta conceptos más avanzados como la concurrencia y las pruebas automatizadas.
 
-El objetivo no es memorizar soluciones, sino entenderlas.
+**El objetivo no es memorizar soluciones, sino entenderlas.**
+
+Kontrol Code es un proyecto educativo y colaborativo de código fuente disponible (*source available*) para usos no comerciales. Está pensado tanto para quienes empiezan a programar como para desarrolladores que quieran reforzar sus conocimientos de Swift.
 
 > [!NOTE]
-> Kontrol Code se encuentra en una fase inicial de desarrollo y validación técnica. Las funcionalidades, tecnologías y requisitos descritos en este documento representan la dirección prevista del producto y pueden evolucionar antes de su lanzamiento.
+> El proyecto se encuentra en fase alpha. El código fuente es público y las contribuciones son bienvenidas, pero todavía se están validando la seguridad, la calidad y los derechos de distribución del catálogo. No es una versión final ni se anuncia una fecha de lanzamiento.
 
-## Funcionalidades previstas
+## Características
 
-- **Catálogo de retos:** ejercicios organizados por temática y dificultad.
-- **Editor de código:** un espacio integrado para escribir y revisar soluciones en Swift.
-- **Ejecución local:** compilación y validación de los ejercicios en el Mac, sujeta a la validación del motor de ejecución y su aislamiento.
-- **Pruebas automatizadas:** resultados reproducibles, casos límite y diagnóstico de errores.
-- **Pistas progresivas:** orientación para avanzar sin revelar directamente la solución.
-- **Seguimiento del progreso:** registro local de retos completados e intentos.
-- **Mentoría opcional:** explicaciones y sugerencias de mejora mediante proveedores compatibles, una vez validadas sus condiciones de acceso.
+La implementación actual incluye:
 
-El aprendizaje básico no requerirá una cuenta ni dependerá de un servicio de mentoría externo.
+- **20 retos de programación:** distribuidos por temática y dificultad.
+- **Editor de código integrado:** escribe y revisa tus soluciones en Swift directamente desde la aplicación.
+- **Ejecución local:** utiliza la toolchain de Swift instalada en el Mac para compilar y validar los ejercicios.
+- **Pruebas automatizadas:** comprueba el comportamiento de tus soluciones, identifica errores y revisa los resultados mediante Swift Testing.
+- **Pistas progresivas:** recibe orientación sin descubrir directamente la solución.
+- **Seguimiento del progreso:** guarda localmente tu código, tus intentos y los retos completados con SwiftData.
+- **Mentor opcional con Apple Intelligence:** recibe sugerencias y preguntas para reflexionar mediante Foundation Models, en Macs compatibles.
+- **Español e inglés:** catálogo disponible en ambos idiomas.
+- **Sin cuentas ni servidor obligatorio:** el aprendizaje básico no depende de una conexión a servicios externos.
 
 ## Ruta de aprendizaje
 
-El catálogo inicial contempla **20 retos** distribuidos en cuatro bloques:
+El catálogo actual contiene 20 retos, organizados en cuatro bloques:
 
-| Bloque | Contenido | Retos previstos |
+| Bloque | Contenido | Retos |
 | --- | --- | ---: |
 | Fundamentos | Tipos, condiciones, bucles, funciones, cadenas y colecciones. | 6 |
-| Swift idiomático | Optionals, gestión de errores, enumeraciones, estructuras, protocolos y extensiones. | 6 |
-| Swift avanzado | Genéricos, closures, concurrencia, actores, inmutabilidad y transformación de datos. | 6 |
+| Swift idiomático | Optionals, errores, enums, structs, protocolos y extensiones. | 6 |
+| Swift avanzado | Genéricos, closures, async/await, actores, inmutabilidad y transformación de datos. | 6 |
 | Testing | Diseño de casos límite y pruebas parametrizadas. | 2 |
+| **Total** | | **20** |
 
-Los ejercicios se plantearán con objetivos claros, niveles de dificultad, criterios de aceptación y pruebas de referencia. Los retos que procedan de proyectos comunitarios conservarán su atribución y las condiciones de sus respectivas licencias.
+Cada reto incluye un enunciado, objetivos, código inicial, pistas, criterios de evaluación, pruebas y una solución de referencia para validar el ejercicio.
 
-## Tecnologías
+> [!IMPORTANT]
+> La procedencia y las licencias de los retos existentes están pendientes de revisión. Consulta el [registro de procedencia](docs/CHALLENGE_SOURCES.md). La disponibilidad pública del repositorio no implica que todos los materiales estén autorizados para su redistribución.
 
-La base tecnológica prevista apuesta por el ecosistema nativo de Apple.
+## Primeros pasos
 
-| Tecnología | Propósito |
-| --- | --- |
-| [Swift](https://www.swift.org/) | Lenguaje principal del proyecto y de los ejercicios. |
-| [SwiftUI](https://developer.apple.com/xcode/swiftui/) | Interfaz nativa para macOS. |
-| [AppKit](https://developer.apple.com/documentation/appkit) | Integración con capacidades específicas de macOS cuando sea necesario. |
-| [SwiftData](https://developer.apple.com/xcode/swiftdata/) | Persistencia local del progreso, pendiente de validación técnica. |
-| [Swift Testing](https://developer.apple.com/xcode/swift-testing/) | Pruebas unitarias y validación del comportamiento de los ejercicios. |
-| [Swift Package Manager](https://www.swift.org/documentation/package-manager/) | Gestión de paquetes y soporte para el motor de validación. |
-| [XCTest](https://developer.apple.com/documentation/xctest) | Pruebas de interfaz e integración cuando corresponda. |
+### Requisitos
 
-## Arquitectura
-
-Kontrol Code seguirá un enfoque *local-first*, separando la experiencia de usuario, la ejecución del código y los servicios opcionales de mentoría.
-
-```mermaid
-flowchart TD
-    A["Aplicación macOS"] --> B["Catálogo de retos"]
-    A --> C["Editor de código"]
-    A --> D["Progreso local"]
-    C --> E["Motor de ejecución aislado"]
-    B --> E
-    E --> F["Compilación y pruebas"]
-    F --> G["Resultados y diagnóstico"]
-    G --> A
-    A -. "Solicitud voluntaria" .-> H["Mentoría opcional"]
-```
-
-*Diagrama conceptual. La implementación y el mecanismo de aislamiento se definirán tras las pruebas de viabilidad.*
-
-## Roadmap
-
-| Hito | Alcance previsto | Estado |
-| --- | --- | --- |
-| Product Discovery | Visión del producto, análisis de alternativas y riesgos. | Completado |
-| Validación técnica y definición | Compilador, aislamiento, pruebas de viabilidad, requisitos y prototipo. | Pendiente |
-| Alpha | Editor, catálogo local, motor de validación, progreso y primeros 10 retos. | Planificado |
-| Beta | 20 retos, mentoría opcional si resulta viable, accesibilidad y control de calidad. | Planificado |
-| Lanzamiento | Distribución, documentación y apertura del proyecto a la comunidad. | Planificado |
-
-No se ha anunciado una fecha de lanzamiento. La distribución pública dependerá de la validación técnica, de seguridad y de las licencias del contenido.
-
-## Requisitos y puesta en marcha
-
-Requisitos de desarrollo previstos:
-
-- Un Mac con una versión compatible de macOS.
-- Xcode con una toolchain compatible con Swift 6 o posterior.
+- Un Mac con macOS 26 o posterior, según la configuración actual del target de la aplicación.
+- Xcode con soporte para las APIs del proyecto y Swift 6. Se ha identificado Xcode 27.3 en el entorno de desarrollo; la versión mínima de Xcode aún no se ha validado.
 - Git.
+- Una toolchain de Swift 6.0 o posterior para ejecutar los retos.
+- Apple Intelligence es opcional: el mentor requiere un Mac compatible, Apple Intelligence activado y el modelo disponible en el dispositivo.
 
-La versión mínima de macOS, la versión concreta de Xcode y los comandos reproducibles de compilación se documentarán cuando esté disponible la primera versión del proyecto.
-
-Una vez publicado el código en este repositorio, podrás clonarlo con:
+### Clonar y abrir el proyecto
 
 ```bash
 git clone https://github.com/kontroldev/kontrol-code.git
 cd kontrol-code
 ```
 
-Las instrucciones definitivas para abrir, compilar y ejecutar la aplicación se añadirán junto con la primera versión verificable. Mientras el repositorio sea privado, será necesario disponer de acceso autorizado.
+Abre el proyecto de Xcode que esté presente en el repositorio:
+
+```bash
+if [ -d "kontrol-code.xcodeproj" ]; then
+  open kontrol-code.xcodeproj
+else
+  open "Untitled Project.xcodeproj"
+fi
+```
+
+El nombre anterior del proyecto puede aparecer en revisiones publicadas antes del cambio de nombre.
+
+En Xcode:
+
+1. Selecciona el esquema de la aplicación y el destino **My Mac**.
+2. Si Xcode solicita configurar la firma, utiliza tu propio equipo de desarrollo o una configuración de firma local compatible. No necesitas el equipo de firma de Kontrol App Studio.
+3. Pulsa **⌘R** para compilar y ejecutar.
+4. Si el ejecutor no localiza Swift, comprueba la instalación de Xcode y de la toolchain.
+
+La alpha ejecuta código local sin aislamiento completo. Utiliza únicamente código y retos en cuya procedencia confíes; consulta primero el [modelo de seguridad](docs/SECURITY.md).
+
+## Tecnologías
+
+Kontrol Code apuesta por el ecosistema nativo de Apple, sin dependencias externas de terceros en el proyecto Xcode actual.
+
+| Tecnología | Propósito |
+| --- | --- |
+| [Swift](https://www.swift.org/) | Lenguaje principal de la aplicación y los ejercicios. |
+| [SwiftUI](https://developer.apple.com/xcode/swiftui/) | Interfaz nativa para macOS. |
+| [AppKit](https://developer.apple.com/documentation/appkit) | Editor de código e integración con el sistema. |
+| [SwiftData](https://developer.apple.com/xcode/swiftdata/) | Persistencia local del código y el progreso. |
+| [Foundation Models](https://developer.apple.com/documentation/foundationmodels) | Mentor educativo con el modelo de Apple Intelligence en el dispositivo. |
+| [Swift Testing](https://developer.apple.com/xcode/swift-testing/) | Pruebas unitarias, del catálogo y de las soluciones. |
+| [Swift Package Manager](https://www.swift.org/documentation/package-manager/) | Creación y ejecución de los paquetes temporales de validación. |
+| [XCTest](https://developer.apple.com/documentation/xctest) | Pruebas de interfaz de usuario. |
+
+## Arquitectura
+
+La aplicación sigue un enfoque *local-first*, separando la interfaz, el catálogo, la persistencia, la ejecución de los retos y la mentoría.
+
+```mermaid
+flowchart TD
+    A["Kontrol Code · macOS"] --> B["Catálogo de retos"]
+    A --> C["Editor de código"]
+    A --> D["Progreso local · SwiftData"]
+    B --> E["Motor de ejecución local"]
+    C --> E
+    E --> F["Swift Package Manager + Swift Testing"]
+    F --> G["Resultados y diagnóstico"]
+    G --> A
+    G -. "Mentor opcional" .-> H["Apple Intelligence · Foundation Models"]
+```
+
+### Estructura del proyecto
+
+```text
+Untitled Project/
+├── App/                # Punto de entrada, estado y navegación
+├── Assets.xcassets/     # Recursos visuales
+├── Content/
+│   └── Challenges/     # Retos en español e inglés
+├── Core/
+│   ├── Challenges/    # Catálogo y validación de retos
+│   ├── Markdown/      # Procesamiento de contenido
+│   ├── Mentor/        # Mentor educativo
+│   ├── Progress/      # Persistencia y reglas de progreso
+│   └── Runner/        # Compilación y ejecución local
+└── Features/          # Pantallas y componentes
+
+KontrolCodeTests/      # Pruebas unitarias y de integración
+KontrolCodeUITests/    # Pruebas de interfaz
+docs/                # Documentación de seguridad y procedencia
+.github/             # Normas de colaboración en GitHub
+```
 
 ## Testing y calidad
 
-Las pruebas forman parte del proceso de desarrollo desde el inicio. La estrategia de calidad se basa en los siguientes principios:
+El proyecto ya incluye suites con Swift Testing y pruebas de interfaz con XCTest. La validación abarca el catálogo, el parser de retos, la ejecución de soluciones, los diagnósticos del compilador, el progreso y el mentor.
 
-- Verificar el comportamiento esperado a partir de los requisitos, incluidos casos normales, errores y casos límite.
-- Escribir pruebas independientes, deterministas y reproducibles.
-- Corregir la implementación cuando una prueba válida detecte un defecto, sin debilitar las comprobaciones para obtener un resultado satisfactorio.
-- Evitar regresiones y documentar los casos que todavía no estén cubiertos.
-- Registrar los resultados reales de compilación y ejecución de pruebas.
+Para ejecutar las pruebas desde Xcode, selecciona el esquema de la aplicación y pulsa **⌘U**.
 
-La configuración de los esquemas de Xcode y los comandos exactos de pruebas se incorporarán cuando existan en el repositorio.
+Si prefieres utilizar Terminal, identifica primero el proyecto y sus esquemas:
+
+```bash
+PROJECT="kontrol-code.xcodeproj"
+[ -d "$PROJECT" ] || PROJECT="Untitled Project.xcodeproj"
+xcodebuild -list -project "$PROJECT"
+```
+
+Con el esquema actual, el comando de referencia es:
+
+```bash
+xcodebuild -project "$PROJECT" \
+  -scheme "Untitled Project" \
+  -destination 'platform=macOS' \
+  test
+```
+
+Si tienes varias instalaciones de Xcode, asegúrate de seleccionar la correcta. Los comandos presuponen que la firma, la toolchain y el entorno de Xcode están configurados. La ejecución completa de la suite y sus resultados deberán verificarse antes de cada release.
+
+Las pruebas de integración comprueban que la solución de referencia supera los tests y que el código inicial no los supera todavía. No reduzcas o elimines comprobaciones válidas para conseguir resultados satisfactorios.
 
 ## Privacidad y seguridad
 
-La aplicación está concebida para mantener el progreso en el dispositivo y evitar un backend obligatorio.
+- El código y el progreso del alumno se almacenan localmente con SwiftData.
+- No se requiere cuenta ni se ha implementado un servidor propio ni analíticas.
+- El mentor de Apple Intelligence está desactivado por defecto y utiliza el modelo del dispositivo cuando está disponible.
+- El motor de ejecución aplica límites de tiempo y utiliza un entorno reducido para los procesos de compilación y pruebas.
 
-El código de los ejercicios deberá ejecutarse en un entorno aislado, con límites de tiempo y sin acceso innecesario a archivos personales o a la red. Esta capacidad debe validarse antes de distribuir la aplicación.
+> [!WARNING]
+> La alpha no utiliza App Sandbox. El código ejecutado puede acceder a la red y a archivos según los permisos del usuario. Los límites de tiempo y el Hardened Runtime no constituyen un aislamiento de seguridad. No ejecutes código desconocido ni distribuyas una release sin revisar estas limitaciones.
 
-**Aviso para la versión alpha:** la ejecución local de código no está aislada del sistema de archivos ni de la red. No ejecutes código de procedencia desconocida; consulta el [modelo de seguridad y sus limitaciones](docs/SECURITY.md).
+Más información: [PRIVACY.md](PRIVACY.md) · [Modelo de seguridad](docs/SECURITY.md).
 
-Los servicios de mentoría serán opcionales. Cualquier envío de código o resultados a un proveedor externo requerirá una acción informada del usuario. La disponibilidad de cada integración dependerá de las condiciones del proveedor.
+Si descubres una vulnerabilidad, comunícala de forma privada mediante un aviso de seguridad de GitHub, si está habilitado, o contacta con el mantenedor. No publiques detalles sensibles en un issue.
 
-## Contribuciones
+## Roadmap
 
-Kontrol Code es un proyecto colaborativo de código fuente disponible (*source available*) para fines no comerciales, sujeto a la licencia del repositorio. La apertura a la comunidad está condicionada a las comprobaciones previas de seguridad y distribución.
+| Hito | Alcance | Estado |
+| --- | --- | --- |
+| Base de la aplicación | App nativa, editor, catálogo, ejecución y progreso. | Implementado |
+| Ruta de aprendizaje | 20 retos en español e inglés. | Implementado; procedencia pendiente de revisión |
+| Mentor educativo | Integración opcional con Foundation Models. | Implementado |
+| Calidad y seguridad | Validación de pruebas, accesibilidad y aislamiento de ejecución. | En curso |
+| Crecimiento de la comunidad | Nuevos retos, documentación y mejoras de los colaboradores. | Abierto a propuestas |
 
-Las contribuciones pueden incluir:
+## Cómo contribuir
 
-- Nuevos retos de programación y casos de prueba.
-- Mejoras de accesibilidad y experiencia de usuario.
+**Kontrol Code también es un proyecto para aprender colaborando.**
+
+No necesitas ser un desarrollador experto para aportar algo útil. Si estás aprendiendo Swift, tu experiencia puede ayudar a otras personas que están empezando.
+
+### ¿Qué puedes aportar?
+
+- Nuevos retos de programación originales o con una licencia compatible y debidamente documentada.
+- Correcciones y mejoras de los retos existentes.
+- Casos de prueba adicionales.
 - Correcciones de errores y mejoras de rendimiento.
-- Documentación y traducciones.
+- Mejoras de accesibilidad y de la interfaz.
+- Traducciones al español o al inglés.
+- Documentación, ejemplos y sugerencias de funcionalidades.
 
-Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el formato de los retos, las pruebas requeridas y el proceso de revisión mediante pull requests.
+### Enviar una propuesta
+
+1. Si vas a realizar un cambio importante, abre primero un [issue](https://github.com/kontroldev/kontrol-code/issues) para explicar tu propuesta.
+2. Haz un **fork** desde la página principal del repositorio.
+3. Clona tu fork y crea una rama para trabajar en tu aportación:
+
+```bash
+git clone https://github.com/TU-USUARIO/kontrol-code.git
+cd kontrol-code
+git switch -c feature/mi-mejora
+```
+
+4. Realiza los cambios, ejecuta las pruebas correspondientes y revisa que no haya información privada ni contenidos de terceros sin autorización.
+5. Prepara y sube tus cambios:
+
+```bash
+git add .
+git commit -m "Describe la mejora"
+git push -u origin feature/mi-mejora
+```
+
+6. Desde tu fork en GitHub, abre una **Pull Request** hacia la rama `main` de `kontroldev/kontrol-code`. Explica qué has cambiado, por qué y qué pruebas has realizado.
+7. Espera la revisión del mantenedor y atiende cualquier comentario.
+
+Todas las propuestas se revisarán antes de incorporarlas al repositorio oficial. La decisión final de aceptar o rechazar una Pull Request corresponde a **Raúl Gallego (@kontroldev)**, mantenedor del proyecto. No se integran automáticamente.
+
+### Añadir un reto de Swift
+
+Los retos se almacenan en archivos `.challenge` dentro de `Untitled Project/Content/Challenges/`:
+
+- `es.lproj/`: versión en español.
+- `en.lproj/`: versión en inglés.
+
+Cada reto incluye metadatos, un enunciado, código inicial, pruebas y una solución de referencia. Los identificadores y nombres de archivo deben coincidir entre idiomas.
+
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el formato completo, las normas de autoría y las pruebas requeridas antes de enviar una propuesta. Al crear material nuevo, utiliza únicamente contenido sobre el que poseas los derechos necesarios y documenta cualquier fuente externa en [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
 
 ## Licencia
 
-El código propio de la aplicación Kontrol Code se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE), para los usos permitidos por esa licencia. Esta licencia no se extiende automáticamente al catálogo de retos, sus enunciados, código inicial, tests o soluciones de procedencia externa o pendiente de verificar. Puedes estudiar, clonar, modificar y distribuir versiones con fines permitidos por ella. La explotación comercial que no esté autorizada por sus términos requiere permiso adicional del titular de los derechos.
+El código propio de la aplicación Kontrol Code se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE).
 
-El proyecto es *source available*, no software de código abierto en el sentido de la OSI. El nombre, logotipo e identidad visual de Kontrol Code y Kontrol App Studio no se licencian para identificar productos derivados ni insinuar afiliación. Consulta [NOTICE](NOTICE).
+La intención del proyecto es que cualquier persona pueda aprender, estudiar el código y colaborar sin convertir la aplicación en un producto de explotación comercial no autorizada.
 
-Los componentes y materiales de terceros conservan sus licencias y avisos. El catálogo existente está pendiente de una auditoría de procedencia y permisos; las declaraciones de licencia de sus metadatos no se consideran verificadas. No se debe publicar ni distribuir el catálogo ni la alpha existente hasta resolver esta revisión. Consulta [el registro de procedencia](docs/CHALLENGE_SOURCES.md). Esta política no revoca derechos que ya se hayan concedido válidamente bajo otras licencias.
+| Puedes, conforme a la licencia | No puedes, salvo autorización o permiso aplicable |
+| --- | --- |
+| Descargar y estudiar el código propio. | Revender la aplicación con fines comerciales no autorizados. |
+| Clonar y modificar el código para los usos permitidos. | Explotar comercialmente el código fuera de los términos de la licencia. |
+| Proponer mejoras mediante Pull Requests. | Presentar una versión derivada como la aplicación oficial de Kontrol App Studio. |
+| Compartir versiones para usos permitidos, conservando los avisos exigidos. | Eliminar los avisos de licencia y atribución exigidos. |
+
+La licencia permite los usos contemplados en su texto, incluidas determinadas excepciones institucionales. Este resumen no sustituye a la licencia completa.
+
+Kontrol Code es un proyecto *source available*, no software libre ni código abierto según la definición de la Open Source Initiative, ya que restringe los usos comerciales que no estén autorizados.
+
+La licencia del software propio **no concede automáticamente derechos sobre los retos existentes de procedencia externa o pendiente de verificar**, sus enunciados, código inicial, tests, soluciones o traducciones. Los materiales de terceros conservan sus licencias aplicables. No debe redistribuirse el catálogo ni la alpha que lo incluye hasta verificar los permisos. Tampoco se revocan derechos concedidos válidamente con anterioridad.
+
+El nombre, logotipo e identidad visual de Kontrol Code y Kontrol App Studio no se licencian para identificar productos derivados ni insinuar afiliación. Consulta [NOTICE](NOTICE) y [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Autor
 
@@ -170,6 +291,8 @@ Los componentes y materiales de terceros conservan sus licencias y avisos. El ca
 Desarrollo de aplicaciones nativas para el ecosistema Apple.
 
 [GitHub — @kontroldev](https://github.com/kontroldev)
+
+Si Kontrol Code te ayuda a aprender Swift, compartir tu experiencia, comunicar un error, proponer un reto o darle una estrella al repositorio son buenas maneras de apoyar el proyecto.
 
 ---
 
