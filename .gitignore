@@ -1,0 +1,14 @@
+# Paquetes generados para las releases de GitHub (se suben como adjuntos, no al repo)
+dist/
+
+# Datos de usuario de Xcode
+xcuserdata/
+*.xcuserstate
+
+# Productos de compilación
+DerivedData/
+build/
+*.xcarchive
+
+# macOS
+.DS_Store

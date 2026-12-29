@@ -81,7 +81,8 @@ struct ChallengeLabView: View {
                 Text(challenge.title).font(.largeTitle.bold())
                 HStack(spacing: 8) {
                     DifficultyBadge(difficulty: challenge.difficulty)
-                    Text("\(challenge.route.title) · Reto \(challenge.number.formatted(.number.precision(.integerLength(2))))")
+                    Text("\(String(localized: challenge.route.title)) · Reto \(challenge.number.formatted(.number.precision(.integerLength(2))))",
+                         comment: "Lab header. The first variable is the learning route name; the second is the two-digit challenge number.")
                         .foregroundStyle(.secondary)
                     if let progress {
                         StatusLabel(status: progress.status).font(.callout)
@@ -95,8 +96,11 @@ struct ChallengeLabView: View {
                 Label("Pista (\(revealedHints)/\(challenge.hints.count))", systemImage: "lightbulb")
             }
             .disabled(revealedHints >= challenge.hints.count || !hasLoaded)
-            .help(revealedHints >= challenge.hints.count ? "Ya has visto todas las pistas" : "Muestra la siguiente pista")
-            .accessibilityLabel("Mostrar pista, \(revealedHints) de \(challenge.hints.count) vistas")
+            .help(revealedHints >= challenge.hints.count
+                  ? Text("Ya has visto todas las pistas", comment: "Tooltip on the hint button when no hints are left")
+                  : Text("Muestra la siguiente pista", comment: "Tooltip on the hint button"))
+            .accessibilityLabel(Text("Mostrar pista, \(revealedHints) de \(challenge.hints.count) vistas",
+                                     comment: "VoiceOver label for the hint button. The first variable is hints seen; the second is the total."))
             .accessibilityIdentifier("hintButton")
 
             Button {
@@ -116,7 +120,9 @@ struct ChallengeLabView: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(!canRequestReview)
-            .help(canRequestReview ? "Revisa tu solución" : "Ejecuta los tests con tu código actual para poder pedir revisión")
+            .help(canRequestReview
+                  ? Text("Revisa tu solución", comment: "Tooltip on the review button")
+                  : Text("Ejecuta los tests con tu código actual para poder pedir revisión", comment: "Tooltip on the disabled review button"))
             .accessibilityIdentifier("reviewButton")
         }
     }
@@ -171,7 +177,9 @@ struct ChallengeLabView: View {
             Text("Pistas").font(.headline)
             ForEach(Array(challenge.hints.prefix(revealedHints).enumerated()), id: \.offset) { index, hint in
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(index == 0 ? "Pista conceptual" : "Pista \(index + 1)")
+                    Text(index == 0
+                         ? LocalizedStringResource("Pista conceptual", comment: "Title of the first, conceptual hint")
+                         : LocalizedStringResource("Pista \(index + 1)", comment: "Title of a later hint. The variable is the hint number."))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.tint)
                     Text(hint).fixedSize(horizontal: false, vertical: true)
@@ -207,7 +215,8 @@ struct ChallengeLabView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             Divider()
-            CodeEditor(text: $code, accessibilityLabel: "Editor de código de \(challenge.title)")
+            CodeEditor(text: $code, accessibilityLabel: String(localized: "Editor de código de \(challenge.title)",
+                                                               comment: "VoiceOver label for the code editor. The variable is the challenge title."))
         }
         .clipShape(.rect(cornerRadius: 12))
         .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(.separator) }

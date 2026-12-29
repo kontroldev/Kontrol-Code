@@ -11,13 +11,13 @@ nonisolated enum RunClassifier {
     static func outcome(build: ProcessResult, test: ProcessResult?, parsed: ParsedTestRun?) -> RunOutcome {
         if build.timedOut { return .timedOut }
         if build.exitCode != 0 { return .compilationFailed }
-        guard let test, let parsed else { return .infrastructureError("No se ejecutaron los tests.") }
+        guard let test, let parsed else { return .infrastructureError(String(localized: "No se ejecutaron los tests.", comment: "Error detail: the tests did not run")) }
         if test.timedOut { return .timedOut }
         if parsed.tests.contains(where: { $0.status == .failed }) && parsed.runCompleted {
             return .testsFailed
         }
         if !parsed.runCompleted { return .crashed }
-        if parsed.tests.isEmpty { return .infrastructureError("El reto no contiene tests ejecutables.") }
+        if parsed.tests.isEmpty { return .infrastructureError(String(localized: "El reto no contiene tests ejecutables.", comment: "Error detail: the challenge has no runnable tests")) }
         if parsed.tests.allSatisfy({ $0.status == .passed }) { return .passed }
         return .testsFailed
     }
@@ -129,7 +129,7 @@ nonisolated struct ChallengeRunner: ChallengeRunning {
             let outcome = RunClassifier.outcome(build: build, test: test, parsed: parsed)
             return report(outcome, tests: parsed.tests, log: outcome == .passed ? "" : test.output)
         } catch is CancellationError {
-            return report(.infrastructureError("Ejecución cancelada."))
+            return report(.infrastructureError(String(localized: "Ejecución cancelada.", comment: "Error detail: the test run was cancelled")))
         } catch {
             return report(.infrastructureError(error.localizedDescription))
         }

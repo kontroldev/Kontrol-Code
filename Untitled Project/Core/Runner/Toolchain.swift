@@ -39,11 +39,14 @@ nonisolated enum ToolchainError: Error, Equatable, Sendable, CustomStringConvert
     var description: String {
         switch self {
         case .notFound:
-            "No se encontró Swift. Instala Xcode o las Command Line Tools (xcode-select --install)."
+            String(localized: "No se encontró Swift. Instala Xcode o las Command Line Tools (xcode-select --install).",
+                   comment: "Error shown when Swift is not installed. Keep the command in parentheses unchanged.")
         case .unreadableVersion:
-            "No se pudo leer la versión de Swift instalada."
+            String(localized: "No se pudo leer la versión de Swift instalada.",
+                   comment: "Error shown when the installed Swift version cannot be determined")
         case .unsupportedVersion(let version):
-            "Kontrol Code necesita Swift \(SwiftVersion.minimumSupported) o posterior; se encontró \(version)."
+            String(localized: "Kontrol Code necesita Swift \(SwiftVersion.minimumSupported.description) o posterior; se encontró \(version.description).",
+                   comment: "Error shown when Swift is too old. The first variable is the minimum supported version (e.g. 6.0.0); the second is the installed version.")
         }
     }
 }

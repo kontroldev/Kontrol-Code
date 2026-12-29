@@ -1,0 +1,78 @@
+::: meta
+{
+  "id": "fundamentos-condiciones",
+  "version": 1,
+  "number": 2,
+  "title": "Conditionals",
+  "summary": "Classify an age into a life stage, paying attention to the boundary values.",
+  "route": "fundamentos",
+  "difficulty": "principiante",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "objectives": [
+    "Use switch with ranges",
+    "Handle invalid values",
+    "Check the exact boundaries of each range"
+  ],
+  "signature": "func lifeStage(forAge age: Int) -> String",
+  "estimatedMinutes": 10,
+  "hints": [
+    "A switch in Swift can match closed ranges like 0...12 or one-sided ranges like 65...",
+    "Start with the invalid case (a negative age), then cover each range with no gaps or overlaps. Check 12, 13, 17, 18, 64, and 65."
+  ],
+  "rubric": [
+    "Ranges don't overlap or leave gaps",
+    "Treats negative ages as invalid",
+    "Prefers a switch with ranges over long if chains"
+  ]
+}
+::: statement
+Write `lifeStage(forAge:)`, which returns the life stage for an age in years:
+
+| Age | Result |
+|---|---|
+| less than 0 | `"invalid"` |
+| 0 to 12 | `"child"` |
+| 13 to 17 | `"teen"` |
+| 18 to 64 | `"adult"` |
+| 65 or older | `"senior"` |
+
+### Example
+
+```
+lifeStage(forAge: 13)  // "teen"
+lifeStage(forAge: -1)  // "invalid"
+```
+::: starter
+func lifeStage(forAge age: Int) -> String {
+    // Write your solution here.
+    return ""
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Classifies each stage, including the boundaries", arguments: [
+    (0, "child"), (12, "child"),
+    (13, "teen"), (17, "teen"),
+    (18, "adult"), (64, "adult"),
+    (65, "senior"), (120, "senior"),
+])
+func stages(age: Int, expected: String) {
+    #expect(lifeStage(forAge: age) == expected)
+}
+
+@Test("Negative ages are invalid")
+func negative() {
+    #expect(lifeStage(forAge: -1) == "invalid")
+    #expect(lifeStage(forAge: Int.min) == "invalid")
+}
+::: solution
+func lifeStage(forAge age: Int) -> String {
+    switch age {
+    case ..<0: "invalid"
+    case 0...12: "child"
+    case 13...17: "teen"
+    case 18...64: "adult"
+    default: "senior"
+    }
+}

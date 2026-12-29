@@ -7,11 +7,11 @@ nonisolated enum ProgressStatus: String, Codable, Sendable, CaseIterable {
     case inProgress
     case completed
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
-        case .available: "Disponible"
-        case .inProgress: "En curso"
-        case .completed: "Completado"
+        case .available: LocalizedStringResource("Disponible", comment: "Challenge status: not started yet")
+        case .inProgress: LocalizedStringResource("En curso", comment: "Challenge status: started but not completed")
+        case .completed: LocalizedStringResource("Completado", comment: "Challenge status: all tests passed")
         }
     }
 }

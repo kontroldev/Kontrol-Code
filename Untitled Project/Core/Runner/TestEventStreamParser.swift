@@ -75,7 +75,7 @@ nonisolated enum TestEventStreamParser {
                 let text = (payload.messages ?? [])
                     .map { sanitizer.sanitize($0.text) }
                     .joined(separator: "\n")
-                tests[id]?.issues.append(text.isEmpty ? "Fallo sin descripción" : text)
+                tests[id]?.issues.append(text.isEmpty ? String(localized: "Fallo sin descripción", comment: "Shown when a failing test reports no message") : text)
             case ("event", "runEnded"):
                 runCompleted = true
             default:

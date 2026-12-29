@@ -33,7 +33,9 @@ nonisolated enum MentorError: Error, Equatable, Sendable, CustomStringConvertibl
     var description: String {
         switch self {
         case .unavailable(let reason): reason
-        case .generationFailed(let detail): "El mentor no pudo generar la revisión: \(detail)"
+        case .generationFailed(let detail):
+            String(localized: "El mentor no pudo generar la revisión: \(detail)",
+                   comment: "Error shown when the AI mentor fails. The variable is the underlying system error message.")
         }
     }
 }

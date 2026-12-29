@@ -69,7 +69,7 @@ struct ReviewView: View {
 
     private var testsCard: some View {
         Card {
-            CardLabel(text: "Resultado de tests locales")
+            CardLabel(text: LocalizedStringResource("RESULTADO DE TESTS LOCALES", comment: "Uppercase card title: result of the tests run on this Mac"))
             if let report = lastRun?.report {
                 Text(report.headline)
                     .font(.title2.bold())
@@ -84,7 +84,7 @@ struct ReviewView: View {
 
     private var mentorSummaryCard: some View {
         Card {
-            CardLabel(text: "Evaluación del mentor")
+            CardLabel(text: LocalizedStringResource("EVALUACIÓN DEL MENTOR", comment: "Uppercase card title: the AI mentor's assessment"))
             switch state {
             case .loaded(let review):
                 Text(review.verdict).font(.title2.bold())
@@ -98,7 +98,10 @@ struct ReviewView: View {
                 Text("No disponible").font(.title2.bold())
                 Text("Puedes seguir practicando sin IA.").foregroundStyle(.secondary)
             case .idle:
-                Text(mentorEnabled ? "Preparando…" : "Mentor desactivado").font(.title2.bold())
+                Text(mentorEnabled
+                     ? LocalizedStringResource("Preparando…", comment: "Mentor card while the review is about to start")
+                     : LocalizedStringResource("Mentor desactivado", comment: "Mentor card when the AI mentor is turned off"))
+                    .font(.title2.bold())
                 Text("Actívalo en Ajustes cuando quieras.").foregroundStyle(.secondary)
             }
         }
@@ -156,7 +159,7 @@ struct ReviewView: View {
             return
         }
         guard let lastRun else {
-            state = .failed("Ejecuta los tests antes de pedir revisión.")
+            state = .failed(String(localized: "Ejecuta los tests antes de pedir revisión."))
             return
         }
         if case .unavailable(let reason) = model.mentor.availability() {

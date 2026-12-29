@@ -10,12 +10,12 @@ enum SidebarItem: String, Hashable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
-        case .home: "Inicio"
-        case .challenges: "Retos"
-        case .progress: "Mi progreso"
-        case .settings: "Ajustes"
+        case .home: LocalizedStringResource("Inicio", comment: "Sidebar item and screen title: home screen")
+        case .challenges: LocalizedStringResource("Retos", comment: "Sidebar item and screen title: list of coding challenges")
+        case .progress: LocalizedStringResource("Mi progreso", comment: "Sidebar item and screen title: the learner's progress")
+        case .settings: LocalizedStringResource("Ajustes", comment: "Sidebar item and screen title: app settings")
         }
     }
 

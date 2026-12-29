@@ -119,7 +119,8 @@ private struct TestRow: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(statusText): \(test.name)")
+        .accessibilityLabel(Text("\(String(localized: statusText)): \(test.name)",
+                                 comment: "VoiceOver label for a test row. The first variable is the test status; the second is the test name."))
     }
 
     private var symbol: String {
@@ -140,12 +141,12 @@ private struct TestRow: View {
         }
     }
 
-    private var statusText: String {
+    private var statusText: LocalizedStringResource {
         switch test.status {
-        case .passed: "Correcto"
-        case .failed: "Falla"
-        case .skipped: "Omitido"
-        case .notFinished: "No terminó"
+        case .passed: LocalizedStringResource("Correcto", comment: "Test status for VoiceOver: passed")
+        case .failed: LocalizedStringResource("Falla", comment: "Test status for VoiceOver: failed")
+        case .skipped: LocalizedStringResource("Omitido", comment: "Test status for VoiceOver: skipped")
+        case .notFinished: LocalizedStringResource("No terminó", comment: "Test status for VoiceOver: started but did not finish")
         }
     }
 }
@@ -166,11 +167,16 @@ private struct DiagnosticRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var location: String {
+    private var location: LocalizedStringResource {
         switch diagnostic.source {
-        case .solution: "Solution.swift · línea \(diagnostic.line)"
-        case .tests: "Tests del reto · línea \(diagnostic.line)"
-        case .other: "Línea \(diagnostic.line)"
+        case .solution:
+            LocalizedStringResource("Solution.swift · línea \(diagnostic.line)",
+                                    comment: "Compiler message location in the learner's file. The variable is the line number.")
+        case .tests:
+            LocalizedStringResource("Tests del reto · línea \(diagnostic.line)",
+                                    comment: "Compiler message location in the challenge's test file. The variable is the line number.")
+        case .other:
+            LocalizedStringResource("Línea \(diagnostic.line)", comment: "Compiler message location. The variable is the line number.")
         }
     }
 }

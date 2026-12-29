@@ -10,7 +10,8 @@ struct RootView: View {
             List(selection: $model.selection) {
                 Section("Aprendizaje") {
                     ForEach([SidebarItem.home, .challenges, .progress]) { item in
-                        Label(item.title, systemImage: item.systemImage).tag(item)
+                        Label { Text(item.title) } icon: { Image(systemName: item.systemImage) }
+                            .tag(item)
                     }
                 }
                 Section("Workspace") {
@@ -19,7 +20,7 @@ struct RootView: View {
                         .selectionDisabled()
                 }
                 Section {
-                    Label(SidebarItem.settings.title, systemImage: SidebarItem.settings.systemImage)
+                    Label { Text(SidebarItem.settings.title) } icon: { Image(systemName: SidebarItem.settings.systemImage) }
                         .tag(SidebarItem.settings)
                 }
             }
@@ -53,7 +54,7 @@ struct RootView: View {
             ContentUnavailableView(
                 "No se pudieron cargar los retos",
                 systemImage: "exclamationmark.triangle",
-                description: Text(model.catalogError ?? "Error desconocido")
+                description: model.catalogError.map { Text($0) } ?? Text("Error desconocido", comment: "Fallback when the challenge catalog fails to load for an unknown reason")
             )
         }
     }

@@ -12,7 +12,8 @@ final class KontrolCodeUITests: XCTestCase {
     @MainActor
     private func launchApp() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting"]
+        // Los textos que se comprueban están en español: se fija el idioma de la app.
+        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
         app.launch()
         return app
     }

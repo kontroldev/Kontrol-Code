@@ -1,0 +1,88 @@
+::: meta
+{
+  "id": "fundamentos-tipos-conversiones",
+  "version": 1,
+  "number": 1,
+  "title": "Types and Conversions",
+  "summary": "Convert temperatures between Double and Int without losing precision along the way.",
+  "route": "fundamentos",
+  "difficulty": "principiante",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "MIT" },
+  "objectives": [
+    "Do arithmetic with Double",
+    "Convert a Double to an Int by rounding",
+    "Reuse one function from another"
+  ],
+  "signature": "func celsiusToFahrenheit(_ celsius: Double) -> Double",
+  "estimatedMinutes": 10,
+  "hints": [
+    "The formula is °F = °C × 9 / 5 + 32. Make sure every operand is a Double.",
+    "For the integer version, first compute the Double with the first function, then round it with .rounded() before converting with Int(...)."
+  ],
+  "rubric": [
+    "Uses the correct formula with floating-point arithmetic",
+    "Rounds instead of truncating when converting to Int",
+    "Doesn't duplicate the formula: the second function reuses the first"
+  ]
+}
+::: statement
+Implement two functions:
+
+1. `celsiusToFahrenheit(_:)` takes degrees Celsius and returns degrees Fahrenheit as a `Double`.
+2. `roundedFahrenheit(_:)` returns the same value **rounded** to the nearest integer.
+
+### Example
+
+```
+celsiusToFahrenheit(100)  // 212.0
+roundedFahrenheit(36.6)   // 98   (97.88 rounded)
+```
+
+Converting a `Double` to an `Int` with `Int(value)` **truncates** the decimals. Think about how to round first.
+::: starter
+func celsiusToFahrenheit(_ celsius: Double) -> Double {
+    // Write your solution here.
+    return 0
+}
+
+func roundedFahrenheit(_ celsius: Double) -> Int {
+    // Write your solution here.
+    return 0
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Converts the freezing point of water")
+func freezing() {
+    #expect(celsiusToFahrenheit(0) == 32)
+}
+
+@Test("Converts the boiling point of water")
+func boiling() {
+    #expect(celsiusToFahrenheit(100) == 212)
+}
+
+@Test("-40 °C equals -40 °F")
+func minusForty() {
+    #expect(celsiusToFahrenheit(-40) == -40)
+}
+
+@Test("Keeps the decimals")
+func decimals() {
+    #expect(abs(celsiusToFahrenheit(36.6) - 97.88) < 0.0001)
+}
+
+@Test("Rounds to the nearest integer instead of truncating")
+func rounding() {
+    #expect(roundedFahrenheit(36.6) == 98)
+    #expect(roundedFahrenheit(-17.9) == 0)
+}
+::: solution
+func celsiusToFahrenheit(_ celsius: Double) -> Double {
+    celsius * 9 / 5 + 32
+}
+
+func roundedFahrenheit(_ celsius: Double) -> Int {
+    Int(celsiusToFahrenheit(celsius).rounded())
+}

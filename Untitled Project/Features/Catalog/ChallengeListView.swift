@@ -17,7 +17,7 @@ struct ChallengeListView: View {
             ForEach(ChallengeRoute.allCases) { route in
                 let challenges = catalog.challenges(in: route)
                 if !challenges.isEmpty {
-                    Section(route.title) {
+                    Section {
                         ForEach(challenges) { challenge in
                             Button {
                                 model.open(.challenge(challenge.id))
@@ -27,6 +27,8 @@ struct ChallengeListView: View {
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("challenge-\(challenge.id)")
                         }
+                    } header: {
+                        Text(route.title)
                     }
                 }
             }

@@ -9,12 +9,12 @@ nonisolated enum ChallengeRoute: String, Codable, CaseIterable, Sendable, Identi
 
     var id: String { rawValue }
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
-        case .fundamentos: "Fundamentos"
-        case .idiomatico: "Swift idiomático"
-        case .avanzado: "Swift avanzado"
-        case .testing: "Testing"
+        case .fundamentos: LocalizedStringResource("Fundamentos", comment: "Learning route name: Swift fundamentals")
+        case .idiomatico: LocalizedStringResource("Swift idiomático", comment: "Learning route name: idiomatic Swift")
+        case .avanzado: LocalizedStringResource("Swift avanzado", comment: "Learning route name: advanced Swift")
+        case .testing: LocalizedStringResource("Testing", comment: "Learning route name: software testing")
         }
     }
 }
@@ -25,11 +25,20 @@ nonisolated enum ChallengeDifficulty: String, Codable, CaseIterable, Sendable, C
     case intermedio
     case avanzado
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
-        case .principiante: "Principiante"
-        case .intermedio: "Intermedio"
-        case .avanzado: "Avanzado"
+        case .principiante: LocalizedStringResource("Principiante", comment: "Challenge difficulty level: beginner")
+        case .intermedio: LocalizedStringResource("Intermedio", comment: "Challenge difficulty level: intermediate")
+        case .avanzado: LocalizedStringResource("Avanzado", comment: "Challenge difficulty level: advanced")
+        }
+    }
+
+    /// Versión en mayúsculas para la etiqueta de dificultad.
+    var badgeTitle: LocalizedStringResource {
+        switch self {
+        case .principiante: LocalizedStringResource("PRINCIPIANTE", comment: "Uppercase badge for the beginner difficulty level")
+        case .intermedio: LocalizedStringResource("INTERMEDIO", comment: "Uppercase badge for the intermediate difficulty level")
+        case .avanzado: LocalizedStringResource("AVANZADO", comment: "Uppercase badge for the advanced difficulty level")
         }
     }
 

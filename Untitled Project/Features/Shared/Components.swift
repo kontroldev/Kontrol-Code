@@ -18,11 +18,12 @@ struct Card<Content: View>: View {
 }
 
 /// Etiqueta en mayúsculas pequeñas usada como título de tarjeta.
+/// El texto se escribe ya en mayúsculas para que cada idioma decida su forma.
 struct CardLabel: View {
-    let text: String
+    let text: LocalizedStringResource
 
     var body: some View {
-        Text(text.uppercased())
+        Text(text)
             .font(.caption.weight(.semibold))
             .foregroundStyle(.secondary)
             .accessibilityAddTraits(.isHeader)
@@ -33,13 +34,14 @@ struct DifficultyBadge: View {
     let difficulty: ChallengeDifficulty
 
     var body: some View {
-        Text(difficulty.title.uppercased())
+        Text(difficulty.badgeTitle)
             .font(.caption2.weight(.bold))
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .foregroundStyle(.tint)
             .background(.tint.opacity(0.15), in: .capsule)
-            .accessibilityLabel("Dificultad: \(difficulty.title)")
+            .accessibilityLabel(Text("Dificultad: \(String(localized: difficulty.title))",
+                                     comment: "VoiceOver label for the difficulty badge. The variable is the difficulty level."))
     }
 }
 
@@ -47,7 +49,11 @@ struct StatusLabel: View {
     let status: ProgressStatus
 
     var body: some View {
-        Label(status.title, systemImage: symbol)
+        Label {
+            Text(status.title)
+        } icon: {
+            Image(systemName: symbol)
+        }
             .font(.callout.weight(.medium))
             .foregroundStyle(color)
             .labelStyle(.titleAndIcon)
@@ -76,7 +82,7 @@ struct LocalModeFooter: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Label("Mac local", systemImage: "circle.fill")
+            Label(String(localized: "Mac local", comment: "Sidebar footer: everything runs on this Mac"), systemImage: "circle.fill")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.green)
                 .labelStyle(TightLabelStyle())
@@ -92,11 +98,12 @@ struct LocalModeFooter: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var toolchainText: String {
+    private var toolchainText: LocalizedStringResource {
         switch toolchain {
-        case .checking: "Buscando Swift…"
-        case .ready(let version): "Swift \(version)"
-        case .unavailable: "Swift no disponible"
+        case .checking: LocalizedStringResource("Buscando Swift…", comment: "Sidebar footer while looking for the Swift toolchain")
+        case .ready(let version):
+            LocalizedStringResource("Swift \(version.description)", comment: "Sidebar footer. The variable is the installed Swift version.")
+        case .unavailable: LocalizedStringResource("Swift no disponible", comment: "Sidebar footer when Swift is not available")
         }
     }
 }

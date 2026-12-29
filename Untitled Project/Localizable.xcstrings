@@ -1,0 +1,1786 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "¡Ruta completada!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Path Completed!"
+          }
+        }
+      }
+    },
+    "¿Borrar todo el progreso?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete All Progress?"
+          }
+        }
+      }
+    },
+    "¿Restablecer el código inicial?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reset to Starter Code?"
+          }
+        }
+      }
+    },
+    "%@ · Reto %@" : {
+      "comment" : "Lab header. The first variable is the learning route name; the second is the two-digit challenge number.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ · Challenge %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Reto %2$@"
+          }
+        }
+      }
+    },
+    "%@ · Swift" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ · Swift"
+          }
+        }
+      }
+    },
+    "%@ · Valoración orientativa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ · Approximate assessment"
+          }
+        }
+      }
+    },
+    "%@ de la ruta Swift" : {
+      "comment" : "Below the progress bar. The variable is the completed percentage, e.g. 25%.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ of the Swift path"
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "comment" : "VoiceOver label for a test row. The first variable is the test status; the second is the test name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@: %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld de %lld" : {
+      "comment" : "VoiceOver value for a progress bar. The first variable is completed challenges; the second is the total.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld of %2$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "%lld de %lld retos completados" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld of %2$lld challenges completed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld de %2$lld retos completados"
+          }
+        }
+      }
+    },
+    "%lld de %lld tests fallan" : {
+      "comment" : "Run result headline. The first variable is the number of failing tests; the second is the total number of tests.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld of %2$lld tests failed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld de %2$lld tests fallan"
+          }
+        }
+      }
+    },
+    "%lld intentos" : {
+      "comment" : "Number of test runs for a challenge. The variable is the count; varies by plural.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld attempt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld attempts"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld intento"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld intentos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld pistas" : {
+      "comment" : "Number of hints revealed for a challenge. The variable is the count; varies by plural.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld hint"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld hints"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld pista"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld pistas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld/%lld tests correctos" : {
+      "comment" : "Run result headline. The first variable is the number of passing tests; the second is the total number of tests.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld/%2$lld tests passed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld tests correctos"
+          }
+        }
+      }
+    },
+    "Abre el reto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opens the challenge"
+          }
+        }
+      }
+    },
+    "Activa Apple Intelligence en Ajustes del Sistema para usar el mentor." : {
+      "comment" : "Mentor unavailable: Apple Intelligence is turned off in System Settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turn on Apple Intelligence in System Settings to use the mentor."
+          }
+        }
+      }
+    },
+    "Actívalo en Ajustes cuando quieras." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You can turn it on in Settings anytime."
+          }
+        }
+      }
+    },
+    "Ajustes" : {
+      "comment" : "Sidebar item and screen title: app settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Algo detuvo el programa (por ejemplo, un índice fuera de rango o un desempaquetado forzado de nil)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Something stopped the program (for example, an index out of range or force unwrapping nil)."
+          }
+        }
+      }
+    },
+    "Analizando tu código en el Mac…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Analyzing your code on your Mac…"
+          }
+        }
+      }
+    },
+    "API propia (Claude, Gemini) o modelos locales como Ollama." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your own API key (Claude, Gemini) or local models like Ollama."
+          }
+        }
+      }
+    },
+    "Apple Intelligence" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Intelligence"
+          }
+        }
+      }
+    },
+    "Apple Intelligence no está disponible en este momento." : {
+      "comment" : "Mentor unavailable for another reason",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Intelligence isn’t available right now."
+          }
+        }
+      }
+    },
+    "Aprendizaje" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Learning"
+          }
+        }
+      }
+    },
+    "Avanzado" : {
+      "comment" : "Challenge difficulty level: advanced",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Advanced"
+          }
+        }
+      }
+    },
+    "AVANZADO" : {
+      "comment" : "Uppercase badge for the advanced difficulty level",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ADVANCED"
+          }
+        }
+      }
+    },
+    "Borrar progreso" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete Progress"
+          }
+        }
+      }
+    },
+    "Borrar progreso local…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete Local Progress…"
+          }
+        }
+      }
+    },
+    "Buscando el toolchain de Swift…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Looking for the Swift toolchain…"
+          }
+        }
+      }
+    },
+    "Buscando Swift…" : {
+      "comment" : "Sidebar footer while looking for the Swift toolchain",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Looking for Swift…"
+          }
+        }
+      }
+    },
+    "Caso límite: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edge case: %@"
+          }
+        }
+      }
+    },
+    "ChatGPT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ChatGPT"
+          }
+        }
+      }
+    },
+    "COMPATIBLE" : {
+      "comment" : "Uppercase badge: Apple Intelligence is supported on this Mac",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SUPPORTED"
+          }
+        }
+      }
+    },
+    "Compilando y ejecutando los tests en tu Mac… La primera vez puede tardar un poco." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Compiling and running the tests on your Mac… This may take a moment the first time."
+          }
+        }
+      }
+    },
+    "Completado" : {
+      "comment" : "Challenge status: all tests passed",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Completed"
+          }
+        }
+      }
+    },
+    "completado el %@" : {
+      "comment" : "Completion date of a challenge, lowercase because it follows other details. The variable is the date.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "completed on %@"
+          }
+        }
+      }
+    },
+    "Comprobar de nuevo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Check Again"
+          }
+        }
+      }
+    },
+    "Configurar mentor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set Up Mentor"
+          }
+        }
+      }
+    },
+    "Continúa tu ruta de aprendizaje de Swift." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Continue your Swift learning path."
+          }
+        }
+      }
+    },
+    "Continuar reto" : {
+      "comment" : "Button to resume a started challenge",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Continue Challenge"
+          }
+        }
+      }
+    },
+    "Correcto" : {
+      "comment" : "Test status for VoiceOver: passed",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passed"
+          }
+        }
+      }
+    },
+    "Dificultad: %@" : {
+      "comment" : "VoiceOver label for the difficulty badge. The variable is the difficulty level.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Difficulty: %@"
+          }
+        }
+      }
+    },
+    "Disponible" : {
+      "comment" : "Challenge status: not started yet",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Available"
+          }
+        }
+      }
+    },
+    "Editor de código de %@" : {
+      "comment" : "VoiceOver label for the code editor. The variable is the challenge title.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Code editor for %@"
+          }
+        }
+      }
+    },
+    "Ejecución cancelada." : {
+      "comment" : "Error detail: the test run was cancelled",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The run was canceled."
+          }
+        }
+      }
+    },
+    "Ejecuta los tests antes de pedir revisión." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Run the tests before requesting a review."
+          }
+        }
+      }
+    },
+    "Ejecuta los tests con tu código actual para poder pedir revisión" : {
+      "comment" : "Tooltip on the disabled review button",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Run the tests with your current code to request a review"
+          }
+        }
+      }
+    },
+    "Ejecutar tests" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Run Tests"
+          }
+        }
+      }
+    },
+    "El código no compila" : {
+      "comment" : "Run result headline when the learner's code does not compile",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The code doesn’t compile"
+          }
+        }
+      }
+    },
+    "El mentor es opcional. Los tests y tu progreso funcionan siempre sin IA." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The mentor is optional. Tests and your progress always work without AI."
+          }
+        }
+      }
+    },
+    "El mentor no pudo generar la revisión: %@" : {
+      "comment" : "Error shown when the AI mentor fails. The variable is the underlying system error message.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The mentor couldn’t generate the review: %@"
+          }
+        }
+      }
+    },
+    "El modelo de Apple Intelligence se está preparando. Inténtalo más tarde." : {
+      "comment" : "Mentor unavailable: the on-device model is still downloading or preparing",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The Apple Intelligence model is getting ready. Try again later."
+          }
+        }
+      }
+    },
+    "El reto no contiene tests ejecutables." : {
+      "comment" : "Error detail: the challenge has no runnable tests",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "This challenge doesn’t contain any runnable tests."
+          }
+        }
+      }
+    },
+    "Elige tu mentor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choose Your Mentor"
+          }
+        }
+      }
+    },
+    "Empezar reto" : {
+      "comment" : "Button to start a new challenge",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start Challenge"
+          }
+        }
+      }
+    },
+    "En curso" : {
+      "comment" : "Challenge status: started but not completed",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "In Progress"
+          }
+        }
+      }
+    },
+    "EN CURSO" : {
+      "comment" : "Uppercase label on the next-step card for a challenge already started",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "IN PROGRESS"
+          }
+        }
+      }
+    },
+    "Entorno de Swift" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Swift Environment"
+          }
+        }
+      }
+    },
+    "Enunciado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Instructions"
+          }
+        }
+      }
+    },
+    "Error desconocido" : {
+      "comment" : "Fallback when the challenge catalog fails to load for an unknown reason",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unknown error"
+          }
+        }
+      }
+    },
+    "Este Mac no es compatible con Apple Intelligence." : {
+      "comment" : "Mentor unavailable: this Mac does not support Apple Intelligence",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "This Mac doesn’t support Apple Intelligence."
+          }
+        }
+      }
+    },
+    "EVALUACIÓN DEL MENTOR" : {
+      "comment" : "Uppercase card title: the AI mentor's assessment",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MENTOR ASSESSMENT"
+          }
+        }
+      }
+    },
+    "Explorar retos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Explore Challenges"
+          }
+        }
+      }
+    },
+    "Falla" : {
+      "comment" : "Test status for VoiceOver: failed",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Failed"
+          }
+        }
+      }
+    },
+    "Fallo sin descripción" : {
+      "comment" : "Shown when a failing test reports no message",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Failure with no description"
+          }
+        }
+      }
+    },
+    "FASE POSTERIOR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "COMING LATER"
+          }
+        }
+      }
+    },
+    "Fundamentos" : {
+      "comment" : "Learning route name: Swift fundamentals",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fundamentals"
+          }
+        }
+      }
+    },
+    "GitHub Copilot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "GitHub Copilot"
+          }
+        }
+      }
+    },
+    "Has cambiado el código desde la última ejecución." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You’ve changed the code since the last run."
+          }
+        }
+      }
+    },
+    "Has superado todos los retos disponibles. Puedes repetirlos para probar otros enfoques." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You’ve completed all available challenges. You can repeat them to try other approaches."
+          }
+        }
+      }
+    },
+    "Hecho por Raul Gallego en" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Made by Raul Gallego at"
+          }
+        }
+      }
+    },
+    "Inicio" : {
+      "comment" : "Sidebar item and screen title: home screen",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Home"
+          }
+        }
+      }
+    },
+    "Inicio de sesión con tu cuenta. Pendiente de validar el acceso para apps open source." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sign in with your account. Access for open-source apps is pending validation."
+          }
+        }
+      }
+    },
+    "Intermedio" : {
+      "comment" : "Challenge difficulty level: intermediate",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intermediate"
+          }
+        }
+      }
+    },
+    "INTERMEDIO" : {
+      "comment" : "Uppercase badge for the intermediate difficulty level",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "INTERMEDIATE"
+          }
+        }
+      }
+    },
+    "Kontrol App Studio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kontrol App Studio"
+          }
+        }
+      }
+    },
+    "Kontrol Code" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kontrol Code"
+          }
+        }
+      }
+    },
+    "Kontrol Code necesita Swift %@ o posterior; se encontró %@." : {
+      "comment" : "Error shown when Swift is too old. The first variable is the minimum supported version (e.g. 6.0.0); the second is the installed version.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kontrol Code requires Swift %1$@ or later; version %2$@ was found."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kontrol Code necesita Swift %1$@ o posterior; se encontró %2$@."
+          }
+        }
+      }
+    },
+    "La ejecución se detuvo por un error en tiempo de ejecución" : {
+      "comment" : "Run result headline when the program crashed",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The run stopped because of a runtime error"
+          }
+        }
+      }
+    },
+    "La IA aconseja. Los tests determinan el resultado funcional." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "AI gives advice. Tests determine whether your code works."
+          }
+        }
+      }
+    },
+    "Línea %lld" : {
+      "comment" : "Compiler message location. The variable is the line number.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Line %lld"
+          }
+        }
+      }
+    },
+    "Lo que has hecho bien" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What You Did Well"
+          }
+        }
+      }
+    },
+    "Los tests no encuentran lo que esperan: revisa que respetas los nombres y la firma pedidos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The tests can’t find what they expect. Check that you’re using the requested names and signature."
+          }
+        }
+      }
+    },
+    "Los tests se ejecutan en tu Mac. Solo el enunciado, tu código y los resultados de los tests se envían al mentor, y únicamente cuando pides una revisión." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tests run on your Mac. Only the instructions, your code, and the test results are sent to the mentor, and only when you request a review."
+          }
+        }
+      }
+    },
+    "Mac local" : {
+      "comment" : "Sidebar footer: everything runs on this Mac",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Local Mac"
+          }
+        }
+      }
+    },
+    "Mentor desactivado" : {
+      "comment" : "Mentor card when the AI mentor is turned off",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mentor Off"
+          }
+        }
+      }
+    },
+    "Mi progreso" : {
+      "comment" : "Sidebar item and screen title: the learner's progress",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "My Progress"
+          }
+        }
+      }
+    },
+    "Mostrar pista, %lld de %lld vistas" : {
+      "comment" : "VoiceOver label for the hint button. The first variable is hints seen; the second is the total.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Show hint, %1$lld of %2$lld viewed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mostrar pista, %1$lld de %2$lld vistas"
+          }
+        }
+      }
+    },
+    "Muestra la siguiente pista" : {
+      "comment" : "Tooltip on the hint button",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Show the next hint"
+          }
+        }
+      }
+    },
+    "No disponible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unavailable"
+          }
+        }
+      }
+    },
+    "NO DISPONIBLE" : {
+      "comment" : "Uppercase badge: Apple Intelligence is not available",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "UNAVAILABLE"
+          }
+        }
+      }
+    },
+    "No se ejecutaron los tests." : {
+      "comment" : "Error detail: the tests did not run",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The tests didn’t run."
+          }
+        }
+      }
+    },
+    "No se encontró Swift. Instala Xcode o las Command Line Tools (xcode-select --install)." : {
+      "comment" : "Error shown when Swift is not installed. Keep the command in parentheses unchanged.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Swift wasn’t found. Install Xcode or the Command Line Tools (xcode-select --install)."
+          }
+        }
+      }
+    },
+    "No se encontró un toolchain de Swift compatible" : {
+      "comment" : "Run result headline when no usable Swift toolchain is installed",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No compatible Swift toolchain was found"
+          }
+        }
+      }
+    },
+    "No se pudieron cargar los retos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Couldn’t Load Challenges"
+          }
+        }
+      }
+    },
+    "No se pudo ejecutar el reto" : {
+      "comment" : "Run result headline when the challenge could not be run for an internal reason",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The challenge couldn’t run"
+          }
+        }
+      }
+    },
+    "No se pudo leer la versión de Swift instalada." : {
+      "comment" : "Error shown when the installed Swift version cannot be determined",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Couldn’t read the installed Swift version."
+          }
+        }
+      }
+    },
+    "No terminó" : {
+      "comment" : "Test status for VoiceOver: started but did not finish",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Didn’t Finish"
+          }
+        }
+      }
+    },
+    "Objetivos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Goals"
+          }
+        }
+      }
+    },
+    "Omitido" : {
+      "comment" : "Test status for VoiceOver: skipped",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skipped"
+          }
+        }
+      }
+    },
+    "Otros proveedores / IA local" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Other Providers / Local AI"
+          }
+        }
+      }
+    },
+    "Pedir revisión" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Request Review"
+          }
+        }
+      }
+    },
+    "Perderás los cambios de este reto. Tu progreso y tus intentos se conservan." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You’ll lose your changes to this challenge. Your progress and attempts are kept."
+          }
+        }
+      }
+    },
+    "Pista (%lld/%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hint (%1$lld/%2$lld)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pista (%1$lld/%2$lld)"
+          }
+        }
+      }
+    },
+    "Pista %lld" : {
+      "comment" : "Title of a later hint. The variable is the hint number.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hint %lld"
+          }
+        }
+      }
+    },
+    "Pista conceptual" : {
+      "comment" : "Title of the first, conceptual hint",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Conceptual Hint"
+          }
+        }
+      }
+    },
+    "Pistas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hints"
+          }
+        }
+      }
+    },
+    "Por ruta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "By Path"
+          }
+        }
+      }
+    },
+    "Pregunta para reflexionar: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Question to think about: %@"
+          }
+        }
+      }
+    },
+    "Preparando…" : {
+      "comment" : "Mentor card while the review is about to start",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Getting Ready…"
+          }
+        }
+      }
+    },
+    "Principiante" : {
+      "comment" : "Challenge difficulty level: beginner",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beginner"
+          }
+        }
+      }
+    },
+    "PRINCIPIANTE" : {
+      "comment" : "Uppercase badge for the beginner difficulty level",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "BEGINNER"
+          }
+        }
+      }
+    },
+    "Privacidad y control" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Privacy and Control"
+          }
+        }
+      }
+    },
+    "Progreso de la ruta Swift" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Swift path progress"
+          }
+        }
+      }
+    },
+    "Progreso en %@" : {
+      "comment" : "VoiceOver label for a route's progress bar. The variable is the route name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Progress in %@"
+          }
+        }
+      }
+    },
+    "Puedes desactivar el mentor y seguir practicando sin IA." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You can turn off the mentor and keep practicing without AI."
+          }
+        }
+      }
+    },
+    "Puedes seguir practicando sin IA." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You can keep practicing without AI."
+          }
+        }
+      }
+    },
+    "Pulsa «Ejecutar tests» (⌘R) para comprobar tu solución." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Click “Run Tests” (⌘R) to check your solution."
+          }
+        }
+      }
+    },
+    "Restablecer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reset"
+          }
+        }
+      }
+    },
+    "Restablecer el código inicial" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reset to starter code"
+          }
+        }
+      }
+    },
+    "RESULTADO DE TESTS LOCALES" : {
+      "comment" : "Uppercase card title: result of the tests run on this Mac",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LOCAL TEST RESULTS"
+          }
+        }
+      }
+    },
+    "Resultados de los tests" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Test results"
+          }
+        }
+      }
+    },
+    "Resultados de Swift Testing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Swift Testing Results"
+          }
+        }
+      }
+    },
+    "Retos" : {
+      "comment" : "Sidebar item and screen title: list of coding challenges",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Challenges"
+          }
+        }
+      }
+    },
+    "Revisa si hay un bucle infinito o una espera que nunca termina." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Check for an infinite loop or a wait that never ends."
+          }
+        }
+      }
+    },
+    "Revisa tu código con la rúbrica" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Check Your Code Against the Rubric"
+          }
+        }
+      }
+    },
+    "Revisa tu solución" : {
+      "comment" : "Tooltip on the review button",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Request a review of your solution"
+          }
+        }
+      }
+    },
+    "Revisión" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Review"
+          }
+        }
+      }
+    },
+    "Revisión de tu solución" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Review of Your Solution"
+          }
+        }
+      }
+    },
+    "Ruta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Path"
+          }
+        }
+      }
+    },
+    "Se ejecuta en tu Mac: tu código no sale del dispositivo y no necesitas cuenta." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Runs on your Mac. Your code never leaves the device, and you don’t need an account."
+          }
+        }
+      }
+    },
+    "Se eliminarán tu código guardado, intentos y retos completados de este Mac. No se puede deshacer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your saved code, attempts, and completed challenges will be deleted from this Mac. You can’t undo this action."
+          }
+        }
+      }
+    },
+    "Se superó el tiempo máximo de ejecución" : {
+      "comment" : "Run result headline when the tests took too long",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The run exceeded the time limit"
+          }
+        }
+      }
+    },
+    "SIGUIENTE" : {
+      "comment" : "Uppercase label on the next-step card for the next challenge to start",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "UP NEXT"
+          }
+        }
+      }
+    },
+    "Siguiente reto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next Challenge"
+          }
+        }
+      }
+    },
+    "Sin ejecución" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not Run Yet"
+          }
+        }
+      }
+    },
+    "Sin servidor propio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No app servers"
+          }
+        }
+      }
+    },
+    "Solution.swift" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Solution.swift"
+          }
+        }
+      }
+    },
+    "Solution.swift · línea %lld" : {
+      "comment" : "Compiler message location in the learner's file. The variable is the line number.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Solution.swift · line %lld"
+          }
+        }
+      }
+    },
+    "Swift" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Swift"
+          }
+        }
+      }
+    },
+    "Swift %@" : {
+      "comment" : "Sidebar footer. The variable is the installed Swift version.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Swift %@"
+          }
+        }
+      }
+    },
+    "Swift %@ listo para ejecutar tests" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Swift %@ is ready to run tests"
+          }
+        }
+      }
+    },
+    "Swift avanzado" : {
+      "comment" : "Learning route name: advanced Swift",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Advanced Swift"
+          }
+        }
+      }
+    },
+    "Swift idiomático" : {
+      "comment" : "Learning route name: idiomatic Swift",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Idiomatic Swift"
+          }
+        }
+      }
+    },
+    "Swift no disponible" : {
+      "comment" : "Sidebar footer when Swift is not available",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Swift unavailable"
+          }
+        }
+      }
+    },
+    "Testing" : {
+      "comment" : "Learning route name: software testing",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Testing"
+          }
+        }
+      }
+    },
+    "Tests del reto · línea %lld" : {
+      "comment" : "Compiler message location in the challenge's test file. The variable is the line number.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Challenge tests · line %lld"
+          }
+        }
+      }
+    },
+    "Todavía no has empezado ningún reto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You haven’t started any challenges yet."
+          }
+        }
+      }
+    },
+    "TU PROGRESO" : {
+      "comment" : "Uppercase card title: your progress",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "YOUR PROGRESS"
+          }
+        }
+      }
+    },
+    "Tu siguiente paso" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your Next Step"
+          }
+        }
+      }
+    },
+    "Tus soluciones" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your Solutions"
+          }
+        }
+      }
+    },
+    "Una oportunidad de mejora" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "One Thing to Improve"
+          }
+        }
+      }
+    },
+    "Usar como mentor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Use as mentor"
+          }
+        }
+      }
+    },
+    "Verificado en tu Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verified on your Mac"
+          }
+        }
+      }
+    },
+    "Vinculación mediante inicio de sesión oficial." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Connect by signing in with your official account."
+          }
+        }
+      }
+    },
+    "Volver al editor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back to Editor"
+          }
+        }
+      }
+    },
+    "Workspace" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Workspace"
+          }
+        }
+      }
+    },
+    "Ya has visto todas las pistas" : {
+      "comment" : "Tooltip on the hint button when no hints are left",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You’ve seen all the hints"
+          }
+        }
+      }
+    },
+    "Ya has visto todas las pistas. La solución completa no se muestra: ¡tú puedes!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You’ve seen all the hints. The full solution isn’t shown, but you can do it!"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

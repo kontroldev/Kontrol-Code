@@ -83,7 +83,9 @@ struct SettingsView: View {
     }
 
     private var availabilityBadge: some View {
-        Text(isMentorAvailable ? "COMPATIBLE" : "NO DISPONIBLE")
+        Text(isMentorAvailable
+             ? LocalizedStringResource("COMPATIBLE", comment: "Uppercase badge: Apple Intelligence is supported on this Mac")
+             : LocalizedStringResource("NO DISPONIBLE", comment: "Uppercase badge: Apple Intelligence is not available"))
             .font(.caption2.weight(.bold))
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
@@ -91,7 +93,7 @@ struct SettingsView: View {
             .background((isMentorAvailable ? Color.green : Color.secondary).opacity(0.15), in: .capsule)
     }
 
-    private func laterProviderCard(title: String, symbol: String, detail: String) -> some View {
+    private func laterProviderCard(title: LocalizedStringResource, symbol: String, detail: LocalizedStringResource) -> some View {
         Card {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: symbol)

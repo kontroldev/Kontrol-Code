@@ -9,15 +9,15 @@ struct HomeView: View {
     @Query private var progressRecords: [ChallengeProgress]
     @State private var route: ChallengeRoute = .fundamentos
 
-    private var statuses: [String: ProgressStatus] {
-        Dictionary(progressRecords.map { ($0.challengeID, $0.status) }, uniquingKeysWith: { first, _ in first })
-    }
-
-    private var summary: ProgressSummary {
-        ProgressSummary(statuses: statuses, challengeIDs: catalog.challenges.map(\.id))
-    }
-
-    private var nextChallenge: Challenge? {
+    var body: some View {
+        let statuses = Dictionary(
+            progressRecords.map { record in
+                (record.challengeID, record.status)
+            },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let challengeIDs = catalog.challenges.map(\.id)
+        let summary = ProgressSummary(statuses: statuses, challengeIDs: challengeIDs)
         let entries = Dictionary(
             progressRecords.map { record in
                 (record.challengeID, NextStepPlanner.Entry(
@@ -28,11 +28,10 @@ struct HomeView: View {
             },
             uniquingKeysWith: { first, _ in first }
         )
-        return NextStepPlanner.next(orderedIDs: catalog.challenges.map(\.id), entries: entries)
-            .flatMap(catalog.challenge(id:))
-    }
+        let nextChallengeID = NextStepPlanner.next(orderedIDs: challengeIDs, entries: entries)
+        let nextChallenge = nextChallengeID.flatMap(catalog.challenge(id:))
+        let visibleChallenges = catalog.challenges(in: route)
 
-    var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -41,8 +40,13 @@ struct HomeView: View {
                 }
 
                 HStack(alignment: .top, spacing: 16) {
-                    nextStepCard
-                    progressCard.frame(maxWidth: 280)
+                    HomeNextStepCard(
+                        challenge: nextChallenge,
+                        status: nextChallenge.flatMap { statuses[$0.id] } ?? .available,
+                        onSelect: { model.openChallenge($0, from: .home) }
+                    )
+                    HomeProgressCard(summary: summary)
+                        .frame(maxWidth: 280)
                 }
 
                 HStack {
@@ -58,7 +62,7 @@ struct HomeView: View {
                 }
 
                 VStack(spacing: 8) {
-                    ForEach(catalog.challenges(in: route)) { challenge in
+                    ForEach(visibleChallenges) { challenge in
                         Button {
                             model.openChallenge(challenge.id, from: .home)
                         } label: {
@@ -76,21 +80,33 @@ struct HomeView: View {
         }
         .navigationTitle("Inicio")
     }
+}
 
-    @ViewBuilder
-    private var nextStepCard: some View {
+private struct HomeNextStepCard: View {
+    let challenge: Challenge?
+    let status: ProgressStatus
+    let onSelect: (String) -> Void
+
+    var body: some View {
         Card {
-            if let next = nextChallenge {
-                let status = statuses[next.id] ?? .available
-                Text(status == .inProgress ? "EN CURSO" : "SIGUIENTE")
+            if let challenge {
+                Text(status == .inProgress
+                     ? LocalizedStringResource("EN CURSO", comment: "Uppercase label on the next-step card for a challenge already started")
+                     : LocalizedStringResource("SIGUIENTE", comment: "Uppercase label on the next-step card for the next challenge to start"))
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.tint)
-                Text(next.title).font(.title.bold())
-                Text(next.summary).foregroundStyle(.secondary)
+                Text(challenge.title).font(.title.bold())
+                Text(challenge.summary).foregroundStyle(.secondary)
                 Button {
-                    model.openChallenge(next.id, from: .home)
+                    onSelect(challenge.id)
                 } label: {
-                    Label(status == .inProgress ? "Continuar reto" : "Empezar reto", systemImage: "arrow.right")
+                    Label {
+                        Text(status == .inProgress
+                             ? LocalizedStringResource("Continuar reto", comment: "Button to resume a started challenge")
+                             : LocalizedStringResource("Empezar reto", comment: "Button to start a new challenge"))
+                    } icon: {
+                        Image(systemName: "arrow.right")
+                    }
                 }
                 .buttonStyle(.borderedProminent)
                 .padding(.top, 4)
@@ -102,17 +118,23 @@ struct HomeView: View {
             }
         }
     }
+}
 
-    private var progressCard: some View {
+private struct HomeProgressCard: View {
+    let summary: ProgressSummary
+
+    var body: some View {
         Card {
-            CardLabel(text: "Tu progreso")
-            Text("\(summary.completed) / \(summary.total)")
+            CardLabel(text: LocalizedStringResource("TU PROGRESO", comment: "Uppercase card title: your progress"))
+            Text(verbatim: "\(summary.completed) / \(summary.total)")
                 .font(.largeTitle.bold().monospacedDigit())
                 .accessibilityIdentifier("progressCount")
             ProgressView(value: summary.fraction)
                 .accessibilityLabel("Progreso de la ruta Swift")
                 .accessibilityValue("\(summary.completed) de \(summary.total) retos completados")
-            Text("\(summary.percentText) de la ruta Swift").foregroundStyle(.secondary)
+            Text("\(summary.fraction.formatted(.percent.precision(.fractionLength(0)))) de la ruta Swift",
+                 comment: "Below the progress bar. The variable is the completed percentage, e.g. 25%.")
+                .foregroundStyle(.secondary)
         }
     }
 }

@@ -65,13 +65,22 @@ nonisolated struct RunReport: Sendable, Equatable {
 
     var headline: String {
         switch outcome {
-        case .passed: "\(passedCount)/\(totalCount) tests correctos"
-        case .testsFailed: "\(totalCount - passedCount) de \(totalCount) tests fallan"
-        case .compilationFailed: "El código no compila"
-        case .crashed: "La ejecución se detuvo por un error en tiempo de ejecución"
-        case .timedOut: "Se superó el tiempo máximo de ejecución"
-        case .toolchainUnavailable: "No se encontró un toolchain de Swift compatible"
-        case .infrastructureError: "No se pudo ejecutar el reto"
+        case .passed:
+            String(localized: "\(passedCount)/\(totalCount) tests correctos",
+                   comment: "Run result headline. The first variable is the number of passing tests; the second is the total number of tests.")
+        case .testsFailed:
+            String(localized: "\(totalCount - passedCount) de \(totalCount) tests fallan",
+                   comment: "Run result headline. The first variable is the number of failing tests; the second is the total number of tests.")
+        case .compilationFailed:
+            String(localized: "El código no compila", comment: "Run result headline when the learner's code does not compile")
+        case .crashed:
+            String(localized: "La ejecución se detuvo por un error en tiempo de ejecución", comment: "Run result headline when the program crashed")
+        case .timedOut:
+            String(localized: "Se superó el tiempo máximo de ejecución", comment: "Run result headline when the tests took too long")
+        case .toolchainUnavailable:
+            String(localized: "No se encontró un toolchain de Swift compatible", comment: "Run result headline when no usable Swift toolchain is installed")
+        case .infrastructureError:
+            String(localized: "No se pudo ejecutar el reto", comment: "Run result headline when the challenge could not be run for an internal reason")
         }
     }
 }

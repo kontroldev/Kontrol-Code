@@ -62,8 +62,15 @@ nonisolated struct ChallengeCatalog: Sendable {
 nonisolated enum ChallengeCatalogLoader {
     static let fileExtension = "challenge"
 
+    /// Los retos están localizados (`es.lproj`, `en.lproj`…): se cargan los del idioma
+    /// en el que se muestra la app. Los identificadores son iguales en todos los idiomas,
+    /// así que el progreso guardado no depende del idioma.
     static func load(from bundle: Bundle = .main) throws(ChallengeCatalogError) -> ChallengeCatalog {
-        let urls = bundle.urls(forResourcesWithExtension: fileExtension, subdirectory: nil) ?? []
+        let localization = bundle.preferredLocalizations.first
+        var urls = bundle.urls(forResourcesWithExtension: fileExtension, subdirectory: nil, localization: localization) ?? []
+        if urls.isEmpty {
+            urls = bundle.urls(forResourcesWithExtension: fileExtension, subdirectory: nil) ?? []
+        }
         return try load(urls: urls)
     }
 
