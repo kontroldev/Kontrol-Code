@@ -12,7 +12,8 @@ Una aplicación educativa nativa para macOS, creada para ayudar a la comunidad a
 ![SwiftData](https://img.shields.io/badge/SwiftData-0057D9?logo=swift&logoColor=white)
 ![Swift Testing](https://img.shields.io/badge/Swift%20Testing-34C759?logo=swift&logoColor=white)
 ![Status](https://img.shields.io/badge/Estado-Alpha-orange)
-[![Licencia](https://img.shields.io/badge/Licencia-PolyForm%20Noncommercial-blue)](LICENSE)
+[![Código](https://img.shields.io/badge/C%C3%B3digo-MIT-blue)](LICENSE)
+[![Contenido](https://img.shields.io/badge/Contenido-Derechos%20reservados-orange)](CONTENT-LICENSE.md)
 [![Contribuciones](https://img.shields.io/badge/Contribuciones-Bienvenidas-brightgreen)](CONTRIBUTING.md)
 
 Un proyecto de [Kontrol App Studio](https://github.com/kontroldev).
@@ -31,7 +32,7 @@ El objetivo es ofrecer a la comunidad un entorno de aprendizaje gratuito, accesi
 
 **El objetivo no es memorizar soluciones, sino entenderlas.**
 
-Kontrol Code es un proyecto educativo y colaborativo de código fuente disponible (*source available*) para usos no comerciales. Está pensado tanto para quienes empiezan a programar como para desarrolladores que quieran reforzar sus conocimientos de Swift.
+Kontrol Code es un proyecto educativo y colaborativo. Su código fuente se publica bajo la licencia MIT, mientras que el contenido educativo mantiene todos los derechos reservados (consulta [Licencia](#licencia)). Está pensado tanto para quienes empiezan a programar como para desarrolladores que quieran reforzar sus conocimientos de Swift.
 
 > [!NOTE]
 > El proyecto se encuentra en fase alpha. El código fuente es público y las contribuciones son bienvenidas, pero todavía se están validando la seguridad, la calidad y los derechos de distribución del catálogo. No es una versión final ni se anuncia una fecha de lanzamiento.
@@ -57,7 +58,7 @@ El catálogo actual contiene 20 retos, organizados en cuatro bloques:
 | Bloque | Contenido | Retos |
 | --- | --- | ---: |
 | Fundamentos | Tipos, condiciones, bucles, funciones, cadenas y colecciones. | 6 |
-| Swift idiomático | Optionals, errores, enums, structs, protocolos y extensiones. | 6 |
+| Swift intermedio | Optionals, errores, enums, structs, protocolos y extensiones. | 6 |
 | Swift avanzado | Genéricos, closures, async/await, actores, inmutabilidad y transformación de datos. | 6 |
 | Testing | Diseño de casos límite y pruebas parametrizadas. | 2 |
 | **Total** | | **20** |
@@ -84,21 +85,15 @@ git clone https://github.com/kontroldev/kontrol-code.git
 cd kontrol-code
 ```
 
-Abre el proyecto de Xcode que esté presente en el repositorio:
+Abre el proyecto en Xcode:
 
 ```bash
-if [ -d "kontrol-code.xcodeproj" ]; then
-  open kontrol-code.xcodeproj
-else
-  open "Untitled Project.xcodeproj"
-fi
+open kontrol-code.xcodeproj
 ```
-
-El nombre anterior del proyecto puede aparecer en revisiones publicadas antes del cambio de nombre.
 
 En Xcode:
 
-1. Selecciona el esquema de la aplicación y el destino **My Mac**.
+1. Selecciona el esquema **kontrol-code** y el destino **My Mac**.
 2. Si Xcode solicita configurar la firma, utiliza tu propio equipo de desarrollo o una configuración de firma local compatible. No necesitas el equipo de firma de Kontrol App Studio.
 3. Pulsa **⌘R** para compilar y ejecutar.
 4. Si el ejecutor no localiza Swift, comprueba la instalación de Xcode y de la toolchain.
@@ -140,44 +135,39 @@ flowchart TD
 ### Estructura del proyecto
 
 ```text
-Untitled Project/
-├── App/                # Punto de entrada, estado y navegación
-├── Assets.xcassets/     # Recursos visuales
+kontrol-code.xcodeproj/   # Proyecto de Xcode
+kontrol-code/             # Código de la aplicación
+├── App/                  # Punto de entrada, estado y navegación
+├── Assets.xcassets/      # Icono, logotipo y colores
 ├── Content/
-│   └── Challenges/     # Retos en español e inglés
+│   └── Challenges/       # Retos (es.lproj y en.lproj)
 ├── Core/
-│   ├── Challenges/    # Catálogo y validación de retos
-│   ├── Markdown/      # Procesamiento de contenido
-│   ├── Mentor/        # Mentor educativo
-│   ├── Progress/      # Persistencia y reglas de progreso
-│   └── Runner/        # Compilación y ejecución local
-└── Features/          # Pantallas y componentes
+│   ├── Challenges/       # Catálogo y validación de retos
+│   ├── Markdown/         # Procesamiento de contenido
+│   ├── Mentor/           # Mentor educativo
+│   ├── Progress/         # Persistencia y reglas de progreso
+│   └── Runner/           # Compilación y ejecución local
+├── Features/             # Pantallas y componentes
+└── Localizable.xcstrings # Textos de la interfaz en español e inglés
 
-KontrolCodeTests/      # Pruebas unitarias y de integración
-KontrolCodeUITests/    # Pruebas de interfaz
-docs/                # Documentación de seguridad y procedencia
-.github/             # Normas de colaboración en GitHub
+KontrolCodeTests/         # Pruebas unitarias y de integración
+KontrolCodeUITests/       # Pruebas de interfaz
+Recursos/                 # Imágenes del proyecto
+docs/                     # Documentación de seguridad y procedencia
+.github/                  # Normas de colaboración en GitHub
 ```
 
 ## Testing y calidad
 
 El proyecto ya incluye suites con Swift Testing y pruebas de interfaz con XCTest. La validación abarca el catálogo, el parser de retos, la ejecución de soluciones, los diagnósticos del compilador, el progreso y el mentor.
 
-Para ejecutar las pruebas desde Xcode, selecciona el esquema de la aplicación y pulsa **⌘U**.
+Para ejecutar las pruebas desde Xcode, selecciona el esquema **kontrol-code** y pulsa **⌘U**.
 
-Si prefieres utilizar Terminal, identifica primero el proyecto y sus esquemas:
-
-```bash
-PROJECT="kontrol-code.xcodeproj"
-[ -d "$PROJECT" ] || PROJECT="Untitled Project.xcodeproj"
-xcodebuild -list -project "$PROJECT"
-```
-
-Con el esquema actual, el comando de referencia es:
+Si prefieres utilizar Terminal:
 
 ```bash
-xcodebuild -project "$PROJECT" \
-  -scheme "Untitled Project" \
+xcodebuild -project kontrol-code.xcodeproj \
+  -scheme "kontrol-code" \
   -destination 'platform=macOS' \
   test
 ```
@@ -254,7 +244,7 @@ Todas las propuestas se revisarán antes de incorporarlas al repositorio oficial
 
 ### Añadir un reto de Swift
 
-Los retos se almacenan en archivos `.challenge` dentro de `Untitled Project/Content/Challenges/`:
+Los retos se almacenan en archivos `.challenge` dentro de `kontrol-code/Content/Challenges/`:
 
 - `es.lproj/`: versión en español.
 - `en.lproj/`: versión en inglés.
@@ -265,24 +255,28 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el formato completo, la
 
 ## Licencia
 
-El código propio de la aplicación Kontrol Code se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE).
+Kontrol Code utiliza dos licencias distintas:
 
-La intención del proyecto es que cualquier persona pueda aprender, estudiar el código y colaborar sin convertir la aplicación en un producto de explotación comercial no autorizada.
+| Estado | Qué incluye | Condiciones |
+| --- | --- | --- |
+| 🟢 **Código abierto — [MIT License](LICENSE)** | Todos los archivos `.swift` de la aplicación y de las pruebas, y la configuración del proyecto de Xcode. | Pueden utilizarse, modificarse, redistribuirse e incluso comercializarse, respetando los avisos de autoría. |
+| 🟠 **Derechos reservados — [Contenido educativo](CONTENT-LICENSE.md)** | Los retos (`.challenge`: enunciados, pistas, código inicial, pruebas, soluciones y traducciones), los textos de la interfaz (`.xcstrings`), las imágenes, el icono, los logotipos, los archivos JSON y demás recursos, tutoriales y vídeos. | Están excluidos de la licencia MIT y no pueden redistribuirse bajo ella. |
 
-| Puedes, conforme a la licencia | No puedes, salvo autorización o permiso aplicable |
+### Por qué dos licencias
+
+He tomado esta decisión para fomentar el aprendizaje y la colaboración, pero evitar que otras personas copien íntegramente la aplicación y la publiquen en la App Store.
+
+El código es la parte que más ayuda a quien está aprendiendo: puedes estudiarlo, reutilizar sus ideas y soluciones técnicas en tus propios proyectos y proponer mejoras. El contenido educativo es el trabajo que da identidad a Kontrol Code, por lo que se reserva para que no pueda publicarse una copia de la aplicación con sus retos, sus textos y su imagen.
+
+| Puedes | No puedes, sin autorización por escrito |
 | --- | --- |
-| Descargar y estudiar el código propio. | Revender la aplicación con fines comerciales no autorizados. |
-| Clonar y modificar el código para los usos permitidos. | Explotar comercialmente el código fuera de los términos de la licencia. |
-| Proponer mejoras mediante Pull Requests. | Presentar una versión derivada como la aplicación oficial de Kontrol App Studio. |
-| Compartir versiones para usos permitidos, conservando los avisos exigidos. | Eliminar los avisos de licencia y atribución exigidos. |
+| Estudiar, modificar y reutilizar el código `.swift`, incluso en proyectos comerciales, conservando el aviso de copyright. | Copiar o redistribuir los retos, los textos, las imágenes o el resto del contenido educativo. |
+| Clonar el repositorio y ejecutar la aplicación en tu Mac para aprender. | Publicar en la App Store, o en cualquier otra tienda, una aplicación que incluya el contenido de Kontrol Code. |
+| Proponer mejoras de código y de contenido mediante Pull Requests. | Usar el nombre, el logotipo o la identidad visual de Kontrol Code o Kontrol App Studio en un producto derivado o insinuar que es oficial. |
 
-La licencia permite los usos contemplados en su texto, incluidas determinadas excepciones institucionales. Este resumen no sustituye a la licencia completa.
+Este resumen no sustituye a los textos completos de [LICENSE](LICENSE), [CONTENT-LICENSE.md](CONTENT-LICENSE.md) y [NOTICE](NOTICE).
 
-Kontrol Code es un proyecto *source available*, no software libre ni código abierto según la definición de la Open Source Initiative, ya que restringe los usos comerciales que no estén autorizados.
-
-La licencia del software propio **no concede automáticamente derechos sobre los retos existentes de procedencia externa o pendiente de verificar**, sus enunciados, código inicial, tests, soluciones o traducciones. Los materiales de terceros conservan sus licencias aplicables. No debe redistribuirse el catálogo ni la alpha que lo incluye hasta verificar los permisos. Tampoco se revocan derechos concedidos válidamente con anterioridad.
-
-El nombre, logotipo e identidad visual de Kontrol Code y Kontrol App Studio no se licencian para identificar productos derivados ni insinuar afiliación. Consulta [NOTICE](NOTICE) y [CONTRIBUTING.md](CONTRIBUTING.md).
+Los materiales de terceros conservan sus licencias aplicables y la procedencia de los retos existentes sigue en revisión ([registro de procedencia](docs/CHALLENGE_SOURCES.md)). Tampoco se revocan los derechos concedidos válidamente con anterioridad.
 
 ## Autor
 

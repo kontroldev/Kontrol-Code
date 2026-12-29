@@ -1,0 +1,114 @@
+::: meta
+{
+  "id": "avanzado-transformacion-datos",
+  "version": 1,
+  "number": 18,
+  "title": "Data Transformation",
+  "summary": "Group sales by product and build a stable ranking.",
+  "route": "swift-avanzado",
+  "difficulty": "avanzado",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Group with Dictionary(_:uniquingKeysWith:)",
+    "Sort by more than one criterion",
+    "Chain map, sorted, and prefix"
+  ],
+  "signature": "func topProducts(_ sales: [Sale], limit: Int) -> [String]",
+  "estimatedMinutes": 25,
+  "hints": [
+    "Start with revenueByProduct: turn each sale into a (product, amount) pair and combine repeated products by adding them up.",
+    "For the ranking, sort by revenue in descending order and, for ties, by name in ascending order. Then apply prefix(max(limit, 0))."
+  ],
+  "rubric": [
+    "Reuses revenueByProduct in topProducts",
+    "Breaking ties by name makes the result deterministic",
+    "A limit of 0 or a negative limit returns an empty array"
+  ]
+}
+::: statement
+Each `Sale` has a product, the units sold, and the unit price in cents. Implement:
+
+1. `revenueByProduct(_:)`: a dictionary of product → total revenue (`units × price`).
+2. `topProducts(_:limit:)`: the names of the `limit` products with the most revenue, from highest to lowest. If two products are tied, the one whose name comes first alphabetically goes first. If `limit` is 0 or negative, return `[]`.
+
+### Example
+
+```
+let sales = [Sale(product: "Tea", units: 3, unitPriceCents: 200),
+             Sale(product: "Coffee", units: 2, unitPriceCents: 300),
+             Sale(product: "Tea", units: 1, unitPriceCents: 200)]
+revenueByProduct(sales)        // ["Tea": 800, "Coffee": 600]
+topProducts(sales, limit: 1)   // ["Tea"]
+```
+::: starter
+struct Sale {
+    let product: String
+    let units: Int
+    let unitPriceCents: Int
+}
+
+func revenueByProduct(_ sales: [Sale]) -> [String: Int] {
+    // Write your solution here.
+    [:]
+}
+
+func topProducts(_ sales: [Sale], limit: Int) -> [String] {
+    // Write your solution here.
+    []
+}
+::: tests
+import Testing
+@testable import Solution
+
+let sales = [
+    Sale(product: "Tea", units: 3, unitPriceCents: 200),
+    Sale(product: "Coffee", units: 2, unitPriceCents: 300),
+    Sale(product: "Tea", units: 1, unitPriceCents: 200),
+    Sale(product: "Juice", units: 1, unitPriceCents: 600),
+    Sale(product: "Water", units: 1, unitPriceCents: 100),
+]
+
+@Test("Adds up the revenue for each product")
+func revenue() {
+    #expect(revenueByProduct(sales) == ["Tea": 800, "Coffee": 600, "Juice": 600, "Water": 100])
+}
+
+@Test("No sales means no revenue")
+func noSales() {
+    #expect(revenueByProduct([]).isEmpty)
+    #expect(topProducts([], limit: 3).isEmpty)
+}
+
+@Test("Sorts by revenue and breaks ties by name")
+func ranking() {
+    #expect(topProducts(sales, limit: 3) == ["Tea", "Coffee", "Juice"])
+}
+
+@Test("A limit larger than the number of products returns all of them")
+func largeLimit() {
+    #expect(topProducts(sales, limit: 10) == ["Tea", "Coffee", "Juice", "Water"])
+}
+
+@Test("A limit of 0 or a negative limit returns an empty array", arguments: [0, -1])
+func nonPositiveLimit(limit: Int) {
+    #expect(topProducts(sales, limit: limit).isEmpty)
+}
+::: solution
+struct Sale {
+    let product: String
+    let units: Int
+    let unitPriceCents: Int
+}
+
+func revenueByProduct(_ sales: [Sale]) -> [String: Int] {
+    Dictionary(sales.map { ($0.product, $0.units * $0.unitPriceCents) }, uniquingKeysWith: +)
+}
+
+func topProducts(_ sales: [Sale], limit: Int) -> [String] {
+    revenueByProduct(sales)
+        .sorted { lhs, rhs in
+            lhs.value != rhs.value ? lhs.value > rhs.value : lhs.key < rhs.key
+        }
+        .prefix(max(limit, 0))
+        .map(\.key)
+}

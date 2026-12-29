@@ -13,15 +13,20 @@
 
 ## Licencia y procedencia
 
-El código propio de la aplicación se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). Los retos existentes requieren una auditoría de procedencia antes de su distribución. Para nuevos retos genuinamente originales que se licencien bajo los términos no comerciales del proyecto, declara `PolyForm-Noncommercial-1.0.0` en `origin.license`. No copies enunciados, código, pruebas, soluciones ni traducciones de terceros sin verificar autorización. Las adaptaciones autorizadas conservan su licencia y atribución de origen; si no está clara su compatibilidad, no se aceptarán hasta revisarla. Registra la fuente en [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
+El repositorio usa dos licencias (consulta [NOTICE](NOTICE)):
 
-Aporta únicamente contenido para el que tengas los derechos necesarios. Al contribuir bajo la licencia del repositorio, autorizas su uso conforme a esos términos; si se necesita una autorización comercial adicional para una futura distribución oficial, se solicitará un acuerdo separado antes de incorporar la contribución. Los derechos no se transfieren automáticamente al mantenedor.
+- **Código (`.swift`) y configuración del proyecto:** [MIT License](LICENSE). Las aportaciones de código se aceptan bajo esta licencia.
+- **Contenido educativo** (retos, textos, imágenes y demás recursos): [todos los derechos reservados](CONTENT-LICENSE.md). Al aportar contenido, autorizas al mantenedor a incluirlo y distribuirlo en Kontrol Code en esos términos y conservas tu autoría. En los retos originales, declara `All rights reserved` en `origin.license`.
+
+Los retos existentes requieren una auditoría de procedencia antes de su distribución. No copies enunciados, código, pruebas, soluciones ni traducciones de terceros sin verificar autorización. Las adaptaciones autorizadas conservan su licencia y atribución de origen; si no está clara su compatibilidad, no se aceptarán hasta revisarla. Registra la fuente en [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
+
+Aporta únicamente contenido para el que tengas los derechos necesarios. Los derechos de autor no se transfieren al mantenedor: solo autorizas el uso descrito arriba.
 
 No incluyas credenciales, datos personales ni material que no tengas permiso de compartir. No utilices los nombres o logotipos del proyecto para presentar una versión derivada como oficial.
 
 ## Formato `.challenge`
 
-Cada reto es un archivo de texto en `Untitled Project/Content/Challenges/es.lproj/` (español) y su
+Cada reto es un archivo de texto en `kontrol-code/Content/Challenges/es.lproj/` (español) y su
 traducción con el mismo nombre de archivo y el mismo `id` en `en.lproj/` (inglés). Tiene cinco secciones
 obligatorias, en este orden y sin contenido antes de la primera:
 
@@ -48,7 +53,7 @@ Solución de referencia (debe pasar todos los tests). No se muestra en la app.
 | `version` | Entero > 0. Súbelo si cambias tests o firma |
 | `number` | Posición en el catálogo; los números son contiguos desde 1 y únicos |
 | `title`, `summary`, `signature` | Texto no vacío |
-| `route` | `fundamentos`, `swift-idiomatico`, `swift-avanzado` o `testing` |
+| `route` | `fundamentos`, `swift-intermedio`, `swift-avanzado` o `testing` |
 | `difficulty` | `principiante`, `intermedio` o `avanzado` |
 | `origin` | `kind` (`original` o `adaptation`), `author`, `license`; las adaptaciones exigen `sourceURL` |
 | `objectives`, `rubric` | Listas no vacías |

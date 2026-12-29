@@ -1,5 +1,23 @@
-Required Notice: Copyright (c) 2026 Raúl Gallego — Kontrol App Studio (https://github.com/kontroldev)
+Copyright (c) 2026 Raúl Gallego — Kontrol App Studio (https://github.com/kontroldev)
 
-Only the application software owned by the licensor is provided under the PolyForm Noncommercial License 1.0.0 (see LICENSE), except where otherwise indicated. Existing challenge content, including statements, starter code, tests, solutions and translations, is excluded from this grant pending provenance and rights review. Third-party material retains its applicable notices and licenses; this notice does not grant rights to any such material. No valid previously granted license is revoked by this notice.
+This repository is distributed under two different terms:
 
-The Kontrol Code and Kontrol App Studio names, logos and visual identity are reserved; the software license does not grant authorization to brand a derivative as an official product or imply endorsement. For uses outside the permissions of the software license, request separate authorization from the relevant rights holder.
+1. Source code — MIT License (see LICENSE).
+   Applies to the source code files (`.swift`) of the application and its tests,
+   and to the Xcode project configuration.
+
+2. Educational content and resources — All rights reserved (see CONTENT-LICENSE.md).
+   Applies to the challenges (`.challenge` files, including their statements,
+   starter code, tests, solutions, metadata and translations), string catalogs
+   (`.xcstrings`), images, icons, logos, JSON resource files, tutorials, videos
+   and any other educational material. These files are excluded from the MIT
+   License and may not be redistributed under it.
+
+Third-party material retains its applicable notices and licenses; this notice
+does not grant rights to any such material. The provenance of the existing
+challenges is pending review (see docs/CHALLENGE_SOURCES.md). No valid
+previously granted license is revoked by this notice.
+
+The Kontrol Code and Kontrol App Studio names, logos and visual identity are
+reserved. Neither license authorizes branding a derivative as an official
+product or implying endorsement.

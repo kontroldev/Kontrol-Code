@@ -1,0 +1,127 @@
+::: meta
+{
+  "id": "idiomatico-protocolos",
+  "version": 1,
+  "number": 11,
+  "title": "Protocolos",
+  "summary": "Haz que distintas figuras cumplan un mismo protocolo y trabaja con ellas juntas.",
+  "route": "swift-intermedio",
+  "difficulty": "intermedio",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Conformar tipos a un protocolo",
+    "Usar existenciales con any",
+    "Programar contra la abstracción y no contra el tipo concreto"
+  ],
+  "signature": "func totalArea(of shapes: [any Shape]) -> Double",
+  "estimatedMinutes": 15,
+  "hints": [
+    "El protocolo define qué deben ofrecer las figuras, no cómo. Cada struct calcula su propia área.",
+    "Para el círculo usa Double.pi * radius * radius. totalArea no necesita saber qué figura es cada una: suma shape.area con reduce."
+  ],
+  "rubric": [
+    "totalArea no comprueba tipos concretos (sin is ni as?)",
+    "Cada figura implementa su propia fórmula",
+    "No modifica el protocolo"
+  ]
+}
+::: statement
+El protocolo `Shape` ya está declarado. Completa:
+
+- `Rectangle.area`: `width × height`.
+- `Circle.area`: `π × radius²`.
+- `totalArea(of:)`: suma el área de cualquier lista de figuras. Una lista vacía suma `0`.
+
+### Ejemplo
+
+```
+let shapes: [any Shape] = [Rectangle(width: 2, height: 3), Circle(radius: 1)]
+totalArea(of: shapes)  // 9.14159…
+```
+::: starter
+protocol Shape {
+    var name: String { get }
+    var area: Double { get }
+}
+
+struct Rectangle: Shape {
+    let width: Double
+    let height: Double
+    var name: String { "rectángulo" }
+
+    var area: Double {
+        // Escribe aquí tu solución.
+        0
+    }
+}
+
+struct Circle: Shape {
+    let radius: Double
+    var name: String { "círculo" }
+
+    var area: Double {
+        // Escribe aquí tu solución.
+        0
+    }
+}
+
+func totalArea(of shapes: [any Shape]) -> Double {
+    // Escribe aquí tu solución.
+    0
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Calcula el área de un rectángulo")
+func rectangleArea() {
+    #expect(Rectangle(width: 2, height: 3).area == 6)
+}
+
+@Test("Calcula el área de un círculo")
+func circleArea() {
+    #expect(abs(Circle(radius: 2).area - 12.566370614359172) < 1e-9)
+}
+
+@Test("Suma figuras de distinto tipo")
+func mixedShapes() {
+    let shapes: [any Shape] = [Rectangle(width: 2, height: 3), Circle(radius: 1), Rectangle(width: 1, height: 1)]
+    #expect(abs(totalArea(of: shapes) - (7 + Double.pi)) < 1e-9)
+}
+
+@Test("Una lista vacía suma cero")
+func emptyList() {
+    #expect(totalArea(of: []) == 0)
+}
+
+@Test("Acepta nuevos tipos que cumplan el protocolo")
+func customShape() {
+    struct Square: Shape {
+        let side: Double
+        var name: String { "cuadrado" }
+        var area: Double { side * side }
+    }
+    #expect(totalArea(of: [Square(side: 3)]) == 9)
+}
+::: solution
+protocol Shape {
+    var name: String { get }
+    var area: Double { get }
+}
+
+struct Rectangle: Shape {
+    let width: Double
+    let height: Double
+    var name: String { "rectángulo" }
+    var area: Double { width * height }
+}
+
+struct Circle: Shape {
+    let radius: Double
+    var name: String { "círculo" }
+    var area: Double { Double.pi * radius * radius }
+}
+
+func totalArea(of shapes: [any Shape]) -> Double {
+    shapes.reduce(0) { $0 + $1.area }
+}

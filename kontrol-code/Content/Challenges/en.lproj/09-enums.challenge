@@ -1,0 +1,115 @@
+::: meta
+{
+  "id": "idiomatico-enums",
+  "version": 1,
+  "number": 9,
+  "title": "Enums",
+  "summary": "Model a traffic light with an enum that knows its next state.",
+  "route": "swift-intermedio",
+  "difficulty": "intermedio",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Add computed properties to an enum",
+    "Use an exhaustive switch without default",
+    "Iterate over the cases with CaseIterable"
+  ],
+  "signature": "enum TrafficLight: CaseIterable { case red, green, yellow }",
+  "estimatedMinutes": 12,
+  "hints": [
+    "An enum can have computed properties: inside them, switch self gives you the current case.",
+    "Avoid default in the switch: if a case is added tomorrow, the compiler will warn you. For the full cycle, add up the durations of TrafficLight.allCases."
+  ],
+  "rubric": [
+    "The switch statements are exhaustive and have no default",
+    "The logic lives in the enum itself",
+    "cycleDuration is computed from allCases"
+  ]
+}
+::: statement
+Complete the `TrafficLight` enum:
+
+- `next`: the next state. The cycle is **red → green → yellow → red**.
+- `durationInSeconds`: red 30, green 25, yellow 5.
+- `static var cycleDuration`: the total duration of a full cycle, computed from all the cases.
+
+### Example
+
+```
+TrafficLight.red.next                  // .green
+TrafficLight.yellow.durationInSeconds  // 5
+TrafficLight.cycleDuration             // 60
+```
+::: starter
+enum TrafficLight: CaseIterable {
+    case red, green, yellow
+
+    var next: TrafficLight {
+        // Write your solution here.
+        self
+    }
+
+    var durationInSeconds: Int {
+        // Write your solution here.
+        0
+    }
+
+    static var cycleDuration: Int {
+        // Write your solution here.
+        0
+    }
+}
+::: tests
+import Testing
+@testable import Solution
+
+@Test("Follows the red, green, yellow cycle", arguments: [
+    (TrafficLight.red, TrafficLight.green),
+    (.green, .yellow),
+    (.yellow, .red),
+])
+func nextState(current: TrafficLight, expected: TrafficLight) {
+    #expect(current.next == expected)
+}
+
+@Test("Each state has its own duration")
+func durations() {
+    #expect(TrafficLight.red.durationInSeconds == 30)
+    #expect(TrafficLight.green.durationInSeconds == 25)
+    #expect(TrafficLight.yellow.durationInSeconds == 5)
+}
+
+@Test("Three steps return to the starting state")
+func fullCycle() {
+    for light in TrafficLight.allCases {
+        #expect(light.next.next.next == light)
+    }
+}
+
+@Test("Computes the total cycle duration")
+func cycleDuration() {
+    #expect(TrafficLight.cycleDuration == 60)
+}
+::: solution
+enum TrafficLight: CaseIterable {
+    case red, green, yellow
+
+    var next: TrafficLight {
+        switch self {
+        case .red: .green
+        case .green: .yellow
+        case .yellow: .red
+        }
+    }
+
+    var durationInSeconds: Int {
+        switch self {
+        case .red: 30
+        case .green: 25
+        case .yellow: 5
+        }
+    }
+
+    static var cycleDuration: Int {
+        allCases.reduce(0) { $0 + $1.durationInSeconds }
+    }
+}

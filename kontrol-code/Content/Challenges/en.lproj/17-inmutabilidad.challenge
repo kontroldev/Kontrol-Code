@@ -1,0 +1,115 @@
+::: meta
+{
+  "id": "avanzado-inmutabilidad",
+  "version": 1,
+  "number": 17,
+  "title": "Immutability",
+  "summary": "Change an immutable configuration by returning new copies.",
+  "route": "swift-avanzado",
+  "difficulty": "avanzado",
+  "origin": { "kind": "original", "author": "Kontrol App Studio", "license": "All rights reserved" },
+  "objectives": [
+    "Design types with let properties",
+    "Return modified copies instead of mutating",
+    "Keep invariants in the initializer"
+  ],
+  "signature": "func with(fontSize: Int) -> EditorSettings",
+  "estimatedMinutes": 15,
+  "hints": [
+    "Since every property is a let, the only way to \"change\" something is to create a new EditorSettings with the values you want.",
+    "Put the size limit in the init with min(max(fontSize, 8), 32): that way any copy created with with(fontSize:) respects it automatically."
+  ],
+  "rubric": [
+    "The original value never changes",
+    "The size limit is applied in a single place",
+    "Doesn't use var for the properties"
+  ]
+}
+::: statement
+`EditorSettings` is **immutable**: all of its properties are `let`. Complete:
+
+- The initializer must limit `fontSize` to the range `8...32`.
+- `with(theme:)` and `with(fontSize:)` return a **copy** with that value changed and everything else the same.
+
+### Example
+
+```
+let base = EditorSettings(theme: "light", fontSize: 14, showsLineNumbers: true)
+let big = base.with(fontSize: 99)
+big.fontSize   // 32
+base.fontSize  // 14 (unchanged)
+```
+::: starter
+struct EditorSettings: Equatable {
+    let theme: String
+    let fontSize: Int
+    let showsLineNumbers: Bool
+
+    init(theme: String, fontSize: Int, showsLineNumbers: Bool) {
+        self.theme = theme
+        self.fontSize = fontSize
+        self.showsLineNumbers = showsLineNumbers
+    }
+
+    func with(theme: String) -> EditorSettings {
+        // Write your solution here.
+        self
+    }
+
+    func with(fontSize: Int) -> EditorSettings {
+        // Write your solution here.
+        self
+    }
+}
+::: tests
+import Testing
+@testable import Solution
+
+let base = EditorSettings(theme: "light", fontSize: 14, showsLineNumbers: true)
+
+@Test("Changes the theme and keeps everything else")
+func changesTheme() {
+    let dark = base.with(theme: "dark")
+    #expect(dark == EditorSettings(theme: "dark", fontSize: 14, showsLineNumbers: true))
+}
+
+@Test("Changes the font size and keeps everything else")
+func changesFontSize() {
+    let bigger = base.with(fontSize: 18)
+    #expect(bigger.fontSize == 18)
+    #expect(bigger.theme == "light")
+    #expect(bigger.showsLineNumbers)
+}
+
+@Test("The original doesn't change")
+func originalUnchanged() {
+    _ = base.with(theme: "dark").with(fontSize: 20)
+    #expect(base.theme == "light")
+    #expect(base.fontSize == 14)
+}
+
+@Test("Limits the font size", arguments: [(99, 32), (0, 8), (-5, 8), (8, 8), (32, 32)])
+func clampsFontSize(requested: Int, expected: Int) {
+    #expect(base.with(fontSize: requested).fontSize == expected)
+    #expect(EditorSettings(theme: "x", fontSize: requested, showsLineNumbers: false).fontSize == expected)
+}
+::: solution
+struct EditorSettings: Equatable {
+    let theme: String
+    let fontSize: Int
+    let showsLineNumbers: Bool
+
+    init(theme: String, fontSize: Int, showsLineNumbers: Bool) {
+        self.theme = theme
+        self.fontSize = min(max(fontSize, 8), 32)
+        self.showsLineNumbers = showsLineNumbers
+    }
+
+    func with(theme: String) -> EditorSettings {
+        EditorSettings(theme: theme, fontSize: fontSize, showsLineNumbers: showsLineNumbers)
+    }
+
+    func with(fontSize: Int) -> EditorSettings {
+        EditorSettings(theme: theme, fontSize: fontSize, showsLineNumbers: showsLineNumbers)
+    }
+}

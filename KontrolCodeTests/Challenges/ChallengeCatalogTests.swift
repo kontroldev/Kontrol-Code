@@ -81,7 +81,7 @@ struct BundledCatalogTests {
     @Test("Reparte los retos por ruta según el currículo (6/6/6/2)")
     func routeDistribution() {
         #expect(catalog.challenges(in: .fundamentos).count == 6)
-        #expect(catalog.challenges(in: .idiomatico).count == 6)
+        #expect(catalog.challenges(in: .intermedio).count == 6)
         #expect(catalog.challenges(in: .avanzado).count == 6)
         #expect(catalog.challenges(in: .testing).count == 2)
     }
