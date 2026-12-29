@@ -1,6 +1,6 @@
 # Registro de procedencia de los retos
 
-**Revisión pendiente: no publicar el catálogo ni la release que lo incluye hasta verificar los permisos.** Los 20 retos tienen versiones ES/EN. El registro no presupone que los contenidos sean originales ni que los derechos estén concedidos. Los metadatos existentes deberán corregirse tras la verificación.
+**Revisión pendiente: no publicar el catálogo ni la release que lo incluye hasta verificar los permisos.** Los 20 retos tienen versiones ES/EN. El registro no presupone que los contenidos sean originales ni que los derechos estén concedidos. Los metadatos existentes deberán corregirse tras la verificación. Consulta también la [política de contenido educativo e identidad visual](../LICENSE-CONTENT.md).
 
 Para cada reto, identificar si solo se tomó la idea y se redactó de forma independiente, o si se reprodujo/adaptó texto, código, pruebas, solución o traducción. En caso de adaptación, registrar URL exacta, autor, licencia/permiso y condiciones de atribución. No incluir contenido sin autorización; sustituirlo por un reto original escrito independientemente cuando corresponda.
 
