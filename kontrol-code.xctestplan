@@ -1,0 +1,35 @@
+{
+  "configurations" : [
+    {
+      "id" : "5E1C0F2A-7B3D-4C8E-9A61-2F4D8B7C1E03",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : false,
+    "threadPerformanceCheckerRuntimeIssueDetection" : {
+      "severity" : "silent"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:kontrol-code.xcodeproj",
+        "identifier" : "C24E503530E3C99100AB3636",
+        "name" : "KontrolCodeTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:kontrol-code.xcodeproj",
+        "identifier" : "C24E503F30E3C99400AB3636",
+        "name" : "KontrolCodeUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

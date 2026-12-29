@@ -18,6 +18,12 @@ final class KontrolCodeUITests: XCTestCase {
         return app
     }
 
+    func testZZTempEnv() throws {
+        for (k, v) in ProcessInfo.processInfo.environment where k.contains("PERFC") || k.contains("DYLD") || k.contains("XCT") {
+            print("ENVDUMP \(k)=\(v)")
+        }
+    }
+
     @MainActor
     func testHomeShowsNextStepAndProgress() throws {
         let app = launchApp()

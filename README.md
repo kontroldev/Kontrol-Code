@@ -78,6 +78,33 @@ Cada reto incluye un enunciado, objetivos, código inicial, pistas, criterios de
 - Una toolchain de Swift 6.0 o posterior para ejecutar los retos.
 - Apple Intelligence es opcional: el mentor requiere un Mac compatible, Apple Intelligence activado y el modelo disponible en el dispositivo.
 
+### Instalar la app desde una release
+
+Si no quieres compilar el proyecto, puedes descargar la app ya compilada desde la página de [releases](https://github.com/kontroldev/kontrol-code/releases):
+
+1. Descarga `KontrolCode-<versión>-macOS.zip` y, si quieres, comprueba su integridad con el archivo `.sha256` que lo acompaña:
+
+   ```bash
+   shasum -a 256 -c KontrolCode-<versión>-macOS.zip.sha256
+   ```
+
+2. Descomprime el zip y mueve `KontrolCode.app` a la carpeta **Aplicaciones**.
+3. Instala Xcode o, como mínimo, las Command Line Tools (`xcode-select --install`). Sin una toolchain de Swift la app se abre, pero no puede compilar ni ejecutar los retos.
+
+> [!IMPORTANT]
+> Durante la alpha, la app no está firmada con Developer ID ni notarizada por Apple. La primera vez que la abras, macOS mostrará un aviso indicando que no puede verificar la app y solo ofrecerá moverla a la papelera o cancelar. En las versiones recientes de macOS, abrirla con clic derecho → **Abrir** ya no evita este bloqueo.
+
+Para abrirla la primera vez, elige una de estas opciones:
+
+- **Desde Ajustes del Sistema:** intenta abrir la app, pulsa **Cancelar** y ve a **Ajustes del Sistema → Privacidad y seguridad**. Al final de la sección **Seguridad** aparecerá un aviso sobre KontrolCode: pulsa **Abrir igualmente** y confirma con tu contraseña.
+- **Desde Terminal:** elimina el atributo de cuarentena que macOS añade a los archivos descargados:
+
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/KontrolCode.app
+  ```
+
+Después de este paso, la app se abrirá con normalidad. Haz esto solo con copias descargadas de este repositorio y, preferiblemente, tras verificar el checksum.
+
 ### Clonar y abrir el proyecto
 
 ```bash
