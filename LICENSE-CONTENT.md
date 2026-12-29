@@ -1,18 +1,18 @@
 # Derechos sobre el contenido educativo e identidad visual
 
-Kontrol Code es un proyecto educativo y colaborativo de código fuente disponible (*source available*). Esta política distingue el software de los materiales que acompañan a la aplicación. No sustituye a la licencia del código ni a los permisos de terceros.
+Kontrol Code es un proyecto educativo y colaborativo con código fuente propio bajo licencia MIT. Esta política distingue el software de los materiales que acompañan a la aplicación. No sustituye a la licencia del código ni a los permisos de terceros.
 
 ## 1. Código fuente de la aplicación
 
-El software propio de Kontrol Code se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE), salvo indicación expresa de otra licencia aplicable.
+El código Swift propio de la aplicación y la configuración del proyecto Xcode de Kontrol Code se ofrecen bajo la [licencia MIT](LICENSE), salvo indicación expresa de otra licencia aplicable.
 
-Esta licencia permite estudiar, modificar y distribuir el software para los fines permitidos por sus términos. No concede una autorización general de explotación comercial ni se extiende automáticamente al contenido educativo o a la identidad visual.
+La licencia MIT permite utilizar, modificar, redistribuir y comercializar el código cubierto, conservando el aviso de copyright y el texto de la licencia. No se extiende automáticamente al contenido educativo, los materiales de terceros ni la identidad visual.
 
 ## 2. Contenido educativo
 
 Los archivos `.challenge` del catálogo (incluidos sus enunciados, objetivos, pistas, código inicial, pruebas, soluciones y traducciones) constituyen contenido educativo a efectos de esta política, aunque incluyan fragmentos de código.
 
-El contenido original cuya titularidad corresponda a Raúl Gallego — Kontrol App Studio y que se identifique expresamente como «derechos reservados» no queda sujeto automáticamente a la licencia del software. Puede consultarse y utilizarse para el aprendizaje personal a partir de copias obtenidas legítimamente, respetando los permisos aplicables. Su reproducción, modificación o redistribución fuera de los usos autorizados, incluida su incorporación a aplicaciones de terceros, requiere autorización del titular, sin perjuicio de las excepciones legales.
+Se reservan los derechos sobre el contenido original cuya titularidad corresponda a Raúl Gallego — Kontrol App Studio, salvo que se indique expresamente una licencia distinta. Esto incluye los recursos educativos y visuales propios; no implica que todos los materiales del repositorio sean de su propiedad. Puede consultarse y utilizarse para el aprendizaje personal a partir de copias obtenidas legítimamente, respetando los permisos aplicables. Su reproducción, modificación o redistribución fuera de los usos autorizados, incluida su incorporación a aplicaciones de terceros, requiere autorización del titular, sin perjuicio de las excepciones legales.
 
 El material que lleve una licencia específica válida conserva los permisos de esa licencia. Las aportaciones de colaboradores mantienen su autoría y se rigen por la licencia acordada al incorporarlas (consulta [CONTRIBUTING.md](CONTRIBUTING.md)). El proyecto no adquiere automáticamente sus derechos de autor.
 

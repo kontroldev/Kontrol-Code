@@ -12,7 +12,8 @@ Una aplicación educativa nativa para macOS, creada para ayudar a la comunidad a
 ![SwiftData](https://img.shields.io/badge/SwiftData-0057D9?logo=swift&logoColor=white)
 ![Swift Testing](https://img.shields.io/badge/Swift%20Testing-34C759?logo=swift&logoColor=white)
 ![Status](https://img.shields.io/badge/Estado-Alpha-orange)
-[![Licencia](https://img.shields.io/badge/Licencia-PolyForm%20Noncommercial-blue)](LICENSE)
+[![Código](https://img.shields.io/badge/C%C3%B3digo-MIT-blue)](LICENSE)
+[![Contenido propio](https://img.shields.io/badge/Contenido%20propio-Derechos%20reservados-orange)](LICENSE-CONTENT.md)
 [![Contribuciones](https://img.shields.io/badge/Contribuciones-Bienvenidas-brightgreen)](CONTRIBUTING.md)
 
 Un proyecto de [Kontrol App Studio](https://github.com/kontroldev).
@@ -31,7 +32,7 @@ El objetivo es ofrecer a la comunidad un entorno de aprendizaje gratuito, accesi
 
 **El objetivo no es memorizar soluciones, sino entenderlas.**
 
-Kontrol Code es un proyecto educativo y colaborativo de código fuente disponible (*source available*) para usos no comerciales. Está pensado tanto para quienes empiezan a programar como para desarrolladores que quieran reforzar sus conocimientos de Swift.
+Kontrol Code es un proyecto educativo y colaborativo cuyo código fuente propio es de código abierto bajo la licencia MIT. El contenido educativo y la identidad visual tienen condiciones independientes. Está pensado tanto para quienes empiezan a programar como para desarrolladores que quieran reforzar sus conocimientos de Swift.
 
 > [!NOTE]
 > El proyecto se encuentra en fase alpha. El código fuente es público y las contribuciones son bienvenidas, pero todavía se están validando la seguridad, la calidad y los derechos de distribución del catálogo. No es una versión final ni se anuncia una fecha de lanzamiento.
@@ -265,20 +266,25 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el formato completo, la
 
 ## Licencia
 
-Kontrol Code distingue tres ámbitos de derechos para favorecer el aprendizaje y la colaboración, sin autorizar automáticamente la explotación comercial del proyecto ni la reutilización de todos sus materiales.
+Kontrol Code distingue dos ámbitos de derechos:
 
-| Ámbito | Condiciones |
+| Ámbito | Licencia y permisos |
 | --- | --- |
-| Código fuente propio de la aplicación | [PolyForm Noncommercial License 1.0.0](LICENSE). Puedes estudiarlo, clonarlo, modificarlo y distribuirlo para los usos permitidos por la licencia. |
-| Contenido educativo | [Política de contenido](LICENSE-CONTENT.md). Los retos, enunciados, pistas, código inicial, tests, soluciones y traducciones tienen un régimen independiente, sujeto a su autoría y licencia aplicable. |
-| Identidad visual | Los derechos propios sobre los nombres, logotipos, iconos y elementos de marca se reservan; no puedes presentar derivados como productos oficiales ni insinuar afiliación. Consulta [NOTICE](NOTICE). |
+| [Código fuente — MIT](LICENSE) | El código Swift propio de la aplicación y la configuración del proyecto Xcode pueden estudiarse, utilizarse, modificarse, redistribuirse e incluso comercializarse, respetando los avisos de autoría y las condiciones de la licencia. |
+| [Contenido educativo e identidad visual — Derechos reservados](LICENSE-CONTENT.md) | Los derechos sobre el contenido original y los recursos de titularidad de Kontrol App Studio se reservan. Los retos, enunciados, pistas, soluciones, pruebas del catálogo, imágenes, textos, iconos, logotipos y otros materiales no se licencian automáticamente bajo MIT. Los contenidos de terceros o colaboradores conservan sus licencias y permisos aplicables. |
 
-Las contribuciones se reciben mediante Pull Requests, con revisión del mantenedor y respeto a los derechos de cada autor. Consulta [CONTRIBUTING.md](CONTRIBUTING.md).
+### ¿Por qué he elegido este modelo?
 
-**La licencia PolyForm no autoriza la explotación comercial fuera de sus términos.** Incluye determinados usos institucionales y educativos, según su texto completo. Kontrol Code es un proyecto *source available*, no software libre ni código abierto según la definición de la Open Source Initiative.
+He tomado esta decisión para fomentar el aprendizaje, el intercambio de conocimientos y la colaboración dentro de la comunidad Swift. Quiero que cualquier persona pueda estudiar el código de Kontrol Code, aprender de su arquitectura, aportar mejoras y utilizar lo aprendido en sus propios proyectos.
+
+Al mismo tiempo, quiero proteger el trabajo creativo que hay detrás de la aplicación y evitar que otras personas copien íntegramente sus contenidos y su identidad para publicar una versión prácticamente idéntica en la App Store sin autorización.
+
+La diferencia es importante: **puedes reutilizar el código MIT, incluso en proyectos comerciales, pero esa licencia no concede permisos sobre el contenido educativo ni la identidad visual.** Es una forma de compartir el conocimiento sin renunciar a los derechos sobre los materiales originales.
+
+Las contribuciones al proyecto son bienvenidas mediante Pull Requests, con revisión del mantenedor y respeto a los derechos de cada autor. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y [NOTICE](NOTICE).
 
 > [!IMPORTANT]
-> La procedencia y licencias de los 20 retos actuales siguen pendientes de revisión. No se concede una licencia general sobre este catálogo. No debe redistribuirse el catálogo ni la alpha que lo incluye hasta verificar los permisos. Los materiales de terceros conservan sus licencias y no se revocan derechos concedidos válidamente con anterioridad. Consulta [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
+> La procedencia y licencias de los 20 retos actuales siguen pendientes de revisión. No se presume que sean propiedad de Kontrol App Studio ni que se puedan redistribuir bajo MIT. No debe redistribuirse el catálogo ni la alpha que lo incluye hasta verificar los permisos. Los materiales de terceros conservan sus licencias; no se revocan derechos concedidos válidamente con anterioridad. Consulta [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
 
 ## Autor
 

@@ -13,12 +13,12 @@
 
 ## Licencia y procedencia
 
-El código propio de la aplicación se ofrece bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). El contenido educativo y la identidad visual se rigen de forma separada por la [política de contenido](LICENSE-CONTENT.md), sin perjuicio de los permisos específicos aplicables.
+El código propio de la aplicación se ofrece bajo la [licencia MIT](LICENSE). El contenido educativo y la identidad visual se rigen de forma separada por la [política de contenido](LICENSE-CONTENT.md), sin perjuicio de los permisos específicos aplicables.
 
-- Al aportar código de la aplicación bajo la licencia del repositorio, autorizas su uso conforme a los términos de PolyForm Noncommercial.
-- Para un reto nuevo genuinamente original que decidas aportar bajo los términos no comerciales del proyecto, declara `PolyForm-Noncommercial-1.0.0` en `origin.license` e identifica tu autoría. Si propones otra licencia o un permiso específico, documéntalo y acuerda su compatibilidad con el mantenedor antes de integrar la aportación.
+- Al aportar código Swift o configuración del proyecto bajo la licencia del repositorio, autorizas su uso conforme a los términos de MIT, incluido su uso comercial.
+- Los retos y demás materiales educativos no se licencian automáticamente bajo MIT. Si aportas un reto original, identifica tu autoría y la licencia o permiso real en `origin.license`. Acuerda expresamente con el mantenedor los permisos de uso, adaptación y distribución necesarios para incorporarlo al catálogo y a la aplicación oficial.
 - Las adaptaciones autorizadas conservan su licencia, autoría y atribución. No copies enunciados, código, pruebas, soluciones ni traducciones de terceros sin comprobar el permiso. Registra la fuente en [CHALLENGE_SOURCES.md](docs/CHALLENGE_SOURCES.md).
-- Los derechos no se transfieren automáticamente al mantenedor. Cualquier autorización comercial adicional o cambio de licencia deberá acordarse expresamente con los titulares correspondientes.
+- Los derechos no se transfieren automáticamente al mantenedor. Cualquier permiso adicional o cambio de licencia deberá acordarse expresamente con los titulares correspondientes.
 - Los retos existentes requieren una auditoría de procedencia antes de su distribución. La revisión de una contribución al catálogo no sustituye esa auditoría.
 
 No incluyas credenciales, datos personales ni material que no tengas permiso de compartir. No utilices los nombres o logotipos del proyecto para presentar una versión derivada como oficial.
