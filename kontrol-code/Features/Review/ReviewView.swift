@@ -97,10 +97,11 @@ struct ReviewView: View {
             case .loading:
                 HStack {
                     ProgressView().controlSize(.small)
-                    if provider.isRemote {
-                        Text("Enviando tu código a \(provider.vendorName)…")
-                    } else {
+                    switch provider {
+                    case .appleIntelligence:
                         Text("Analizando tu código en el Mac…")
+                    case .localModel:
+                        Text("Esperando al modelo local… La primera revisión puede tardar mientras se carga.")
                     }
                 }
             case .failed:

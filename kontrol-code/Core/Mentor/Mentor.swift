@@ -40,8 +40,8 @@ nonisolated enum MentorError: Error, Equatable, Sendable, CustomStringConvertibl
     }
 }
 
-/// Proveedor de mentoría. Permite añadir otros proveedores (ChatGPT, Copilot, API propia…)
-/// en fases posteriores sin tocar la interfaz.
+/// Proveedor de mentoría (Apple Intelligence o un modelo local).
+/// Permite añadir otros proveedores sin tocar la interfaz.
 nonisolated protocol MentorProvider: Sendable {
     var displayName: String { get }
     func availability() -> MentorAvailability

@@ -79,12 +79,6 @@
         }
       }
     },
-    "%@ rechazó la clave. Revísala en Ajustes (y sus permisos)." : {
-      "comment" : "Mentor error: the API key is invalid or lacks permissions. The variable is a company name."
-    },
-    "%@ rechazó revisar este código." : {
-      "comment" : "Mentor error: the provider's safety system declined the request. The variable is a company name."
-    },
     "%@: %@" : {
       "comment" : "Catalog error for a specific file. The first variable is the file name; the second is the reason.\nVoiceOver label for a test row. The first variable is the test status; the second is the test name.",
       "localizations" : {
@@ -310,9 +304,6 @@
         }
       }
     },
-    "Al pedir una revisión se envían a %@ el enunciado, tu código y los resultados de los tests." : {
-
-    },
     "Algo detuvo el programa (por ejemplo, un índice fuera de rango o un desempaquetado forzado de nil)." : {
       "localizations" : {
         "en" : {
@@ -323,26 +314,12 @@
         }
       }
     },
-    "Añade tu clave de %@ en Ajustes para usar este mentor." : {
-      "comment" : "Mentor unavailable: the API key is missing. The variable is a company name (OpenAI, Anthropic, GitHub)."
-    },
     "Analizando tu código en el Mac…" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Analyzing your code on your Mac…"
-          }
-        }
-      }
-    },
-    "API propia (Claude, Gemini) o modelos locales como Ollama." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Your own API key (Claude, Gemini) or local models like Ollama."
           }
         }
       }
@@ -441,9 +418,6 @@
         }
       }
     },
-    "Cancelar" : {
-
-    },
     "Caso límite: %@" : {
       "localizations" : {
         "en" : {
@@ -453,29 +427,6 @@
           }
         }
       }
-    },
-    "Cerrar sesión" : {
-
-    },
-    "ChatGPT" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "ChatGPT"
-          }
-        }
-      }
-    },
-    "Clave de API" : {
-      "comment" : "Placeholder for the API key field"
-    },
-    "Clave guardada en el Llavero" : {
-
-    },
-    "Código %@" : {
-
     },
     "COMPATIBLE" : {
       "comment" : "Uppercase badge: Apple Intelligence is supported on this Mac",
@@ -530,12 +481,6 @@
         }
       }
     },
-    "Conectado como @%@" : {
-
-    },
-    "CONFIGURADO" : {
-      "comment" : "Uppercase badge: an API key for this AI provider is saved"
-    },
     "Configurar mentor" : {
       "localizations" : {
         "en" : {
@@ -578,9 +523,6 @@
         }
       }
     },
-    "Copiar código y abrir GitHub" : {
-
-    },
     "Correcto" : {
       "comment" : "Test status for VoiceOver: passed",
       "localizations" : {
@@ -592,8 +534,8 @@
         }
       }
     },
-    "Crear token" : {
-      "comment" : "Link to GitHub to create a personal access token"
+    "Detectar modelos" : {
+
     },
     "Dificultad: %@" : {
       "comment" : "VoiceOver label for the difficulty badge. The variable is the difficulty level.",
@@ -704,9 +646,6 @@
         }
       }
     },
-    "El código ha caducado. Vuelve a iniciar sesión." : {
-      "comment" : "GitHub login error: the device code expired before the user authorized"
-    },
     "El código no compila" : {
       "comment" : "Run result headline when the learner's code does not compile",
       "localizations" : {
@@ -728,9 +667,6 @@
           }
         }
       }
-    },
-    "El inicio de sesión se interrumpió. Inténtalo de nuevo." : {
-      "comment" : "GitHub login error: the login task was interrupted unexpectedly"
     },
     "El mentor es opcional. Los tests y tu progreso funcionan siempre sin IA." : {
       "localizations" : {
@@ -764,6 +700,9 @@
         }
       }
     },
+    "El modelo local se negó a revisar este código. Prueba con otro modelo." : {
+      "comment" : "Mentor error: the local model refused the request"
+    },
     "el número debe ser ≥ 1" : {
       "comment" : "Validation detail, lowercase: the challenge number must be at least 1",
       "localizations" : {
@@ -786,6 +725,15 @@
         }
       }
     },
+    "El servidor no tiene ningún modelo disponible. Descarga uno en LM Studio u Ollama." : {
+      "comment" : "Settings: the local server answered but lists no models. LM Studio and Ollama are app names."
+    },
+    "Elegir" : {
+
+    },
+    "Elige en Ajustes el modelo que tienes cargado en LM Studio u Ollama." : {
+      "comment" : "Mentor unavailable: no local model chosen. LM Studio and Ollama are app names."
+    },
     "Elige tu mentor" : {
       "localizations" : {
         "en" : {
@@ -795,9 +743,6 @@
           }
         }
       }
-    },
-    "Eliminar clave" : {
-
     },
     "Empezar reto" : {
       "comment" : "Button to start a new challenge",
@@ -852,9 +797,6 @@
         }
       }
     },
-    "Enviando tu código a %@…" : {
-
-    },
     "Error desconocido" : {
       "comment" : "Fallback when the challenge catalog fails to load for an unknown reason",
       "localizations" : {
@@ -866,7 +808,7 @@
         }
       }
     },
-    "Esperando la autorización…" : {
+    "Esperando al modelo local… La primera revisión puede tardar mientras se carga." : {
 
     },
     "Este Mac no es compatible con Apple Intelligence." : {
@@ -956,16 +898,6 @@
         }
       }
     },
-    "FASE POSTERIOR" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "COMING LATER"
-          }
-        }
-      }
-    },
     "Fundamentos" : {
       "comment" : "Learning route name: Swift fundamentals",
       "localizations" : {
@@ -977,35 +909,6 @@
         }
       }
     },
-    "Gemini o modelos locales como Ollama." : {
-
-    },
-    "GitHub autorizó el acceso, pero no se pudo leer el token del Llavero. Consulta el registro de diagnóstico." : {
-      "comment" : "GitHub login error: the token was saved but could not be read back from the Keychain"
-    },
-    "GitHub Copilot" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "GitHub Copilot"
-          }
-        }
-      }
-    },
-    "GitHub devolvió un error: %@" : {
-      "comment" : "GitHub login error. The variable is the error code returned by GitHub."
-    },
-    "Guardando el acceso en el Llavero…" : {
-
-    },
-    "Guardar" : {
-
-    },
-    "Has alcanzado el límite de uso de %@. Inténtalo más tarde." : {
-      "comment" : "Mentor error: rate limit or quota reached. The variable is a company name."
-    },
     "Has cambiado el código desde la última ejecución." : {
       "localizations" : {
         "en" : {
@@ -1015,9 +918,6 @@
           }
         }
       }
-    },
-    "Has cancelado la autorización en GitHub." : {
-      "comment" : "GitHub login error: the user denied access"
     },
     "Has superado todos los retos disponibles. Puedes repetirlos para probar otros enfoques." : {
       "localizations" : {
@@ -1061,9 +961,6 @@
         }
       }
     },
-    "Iniciar sesión con GitHub" : {
-
-    },
     "Inicio" : {
       "comment" : "Sidebar item and screen title: home screen",
       "localizations" : {
@@ -1071,17 +968,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Home"
-          }
-        }
-      }
-    },
-    "Inicio de sesión con tu cuenta. Pendiente de validar el acceso para apps open source." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Sign in with your account. Access for open-source apps is pending validation."
           }
         }
       }
@@ -1107,9 +993,6 @@
           }
         }
       }
-    },
-    "Introduce este código en GitHub para autorizar a Kontrol Code:" : {
-
     },
     "Kontrol App Studio" : {
       "localizations" : {
@@ -1148,8 +1031,8 @@
         }
       }
     },
-    "La app de GitHub no tiene activado el inicio de sesión por dispositivo." : {
-      "comment" : "GitHub login error: device flow is disabled in the GitHub App settings"
+    "La dirección del servidor local no es válida. Usa, por ejemplo, http://localhost:1234/v1." : {
+      "comment" : "Mentor unavailable: the local server URL typed in Settings is invalid. Keep the example URL as is."
     },
     "la duración estimada debe ser > 0" : {
       "comment" : "Validation detail, lowercase: the estimated duration must be positive",
@@ -1211,8 +1094,8 @@
         }
       }
     },
-    "La respuesta de %@ no tiene el formato esperado." : {
-      "comment" : "Mentor error: the provider returned an unexpected response. The variable is a company name."
+    "La respuesta del modelo local no tiene el formato esperado. Prueba con un modelo más grande." : {
+      "comment" : "Mentor error: the local model returned an unexpected response"
     },
     "La respuesta se cortó antes de terminar. Inténtalo de nuevo." : {
       "comment" : "Mentor error: the model response was truncated"
@@ -1261,6 +1144,9 @@
         }
       }
     },
+    "Las revisiones las hace el modelo de tu Mac: no se envía nada a Internet mientras el servidor sea local." : {
+
+    },
     "Línea %lld" : {
       "comment" : "Compiler message location. The variable is the line number.",
       "localizations" : {
@@ -1272,6 +1158,12 @@
         }
       }
     },
+    "LISTO" : {
+      "comment" : "Uppercase badge: the local AI model is configured"
+    },
+    "LM Studio: abre la pestaña Developer y pulsa Start Server. Ollama: usa `http://localhost:11434/v1`." : {
+
+    },
     "Lo que has hecho bien" : {
       "localizations" : {
         "en" : {
@@ -1281,9 +1173,6 @@
           }
         }
       }
-    },
-    "Los modelos de GitHub incluidos con tu cuenta (también con Copilot). Inicia sesión con tu propia cuenta de GitHub: las revisiones usan tu cuota de GitHub Models. También puedes usar un token personal con el permiso «Models: read»." : {
-      "comment" : "Settings: description of the GitHub Models mentor provider. 'Models: read' is the literal name of a GitHub token permission."
     },
     "los tests deben contener al menos un @Test" : {
       "comment" : "Validation detail, lowercase. Keep '@Test' unchanged.",
@@ -1384,6 +1273,9 @@
     },
     "Modelo" : {
 
+    },
+    "Modelo local (LM Studio, Ollama)" : {
+      "comment" : "Name of the local AI model provider. LM Studio and Ollama are app names."
     },
     "Mostrar pista, %lld de %lld vistas" : {
       "comment" : "VoiceOver label for the hint button. The first variable is hints seen; the second is the total.",
@@ -1487,11 +1379,8 @@
         }
       }
     },
-    "No se pudo conectar con %@. Comprueba tu conexión a Internet." : {
-      "comment" : "Mentor error: network failure. The variable is a company name."
-    },
-    "No se pudo conectar con GitHub. Comprueba tu conexión a Internet." : {
-      "comment" : "GitHub login error: network failure"
+    "No se pudo conectar con el servidor local (%@). Comprueba que LM Studio u Ollama está abierto y con el servidor iniciado." : {
+      "comment" : "Mentor error: the local AI server is not reachable. The variable is host:port. LM Studio and Ollama are app names."
     },
     "No se pudo ejecutar el reto" : {
       "comment" : "Run result headline when the challenge could not be run for an internal reason",
@@ -1503,9 +1392,6 @@
           }
         }
       }
-    },
-    "No se pudo guardar la clave en el Llavero: %@" : {
-      "comment" : "Error saving an API key to the macOS Keychain. The variable is the system error message."
     },
     "no se pudo leer (%@)" : {
       "comment" : "Catalog error reason, lowercase. The variable is the system error message.",
@@ -1540,6 +1426,9 @@
         }
       }
     },
+    "Nombre del modelo" : {
+      "comment" : "Placeholder for the local model name field"
+    },
     "Número de reto repetido: %lld." : {
       "comment" : "Catalog error. The variable is a challenge number that appears twice.",
       "localizations" : {
@@ -1561,9 +1450,6 @@
         }
       }
     },
-    "Obtener clave" : {
-      "comment" : "Link to the provider's website to create an API key"
-    },
     "Omitido" : {
       "comment" : "Test status for VoiceOver: skipped",
       "localizations" : {
@@ -1571,16 +1457,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Skipped"
-          }
-        }
-      }
-    },
-    "Otros proveedores / IA local" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Other Providers / Local AI"
           }
         }
       }
@@ -1604,9 +1480,6 @@
           }
         }
       }
-    },
-    "Pidiendo un código a GitHub…" : {
-
     },
     "Pista (%lld/%lld)" : {
       "localizations" : {
@@ -1739,9 +1612,6 @@
           }
         }
       }
-    },
-    "Proveedor no válido." : {
-      "comment" : "Mentor unavailable: internal configuration error"
     },
     "Puedes desactivar el mentor y seguir practicando sin IA." : {
       "localizations" : {
@@ -1896,9 +1766,6 @@
         }
       }
     },
-    "Revocar acceso en GitHub" : {
-
-    },
     "Ruta" : {
       "localizations" : {
         "en" : {
@@ -1918,9 +1785,6 @@
           }
         }
       }
-    },
-    "Se ejecuta en tu Mac." : {
-      "comment" : "Settings: Apple Intelligence description"
     },
     "Se eliminarán tu código guardado, intentos y retos completados de este Mac. No se puede deshacer." : {
       "localizations" : {
@@ -1965,6 +1829,9 @@
         }
       }
     },
+    "Servidor" : {
+
+    },
     "SIGUIENTE" : {
       "comment" : "Uppercase label on the next-step card for the next challenge to start",
       "localizations" : {
@@ -1986,8 +1853,8 @@
         }
       }
     },
-    "SIN CLAVE" : {
-      "comment" : "Uppercase badge: no API key saved for this AI provider"
+    "SIN CONFIGURAR" : {
+      "comment" : "Uppercase badge: no local AI model chosen yet"
     },
     "Sin ejecución" : {
       "localizations" : {
@@ -2126,9 +1993,6 @@
         }
       }
     },
-    "Token personal de GitHub" : {
-      "comment" : "Placeholder for the GitHub personal access token field"
-    },
     "TU PROGRESO" : {
       "comment" : "Uppercase card title: your progress",
       "localizations" : {
@@ -2170,11 +2034,8 @@
         }
       }
     },
-    "Usa tu clave de API de Anthropic. El uso se factura en tu cuenta de Claude Console, que es distinta de la suscripción a Claude." : {
-      "comment" : "Settings: description of the Anthropic (Claude) mentor provider"
-    },
-    "Usa tu clave de API de OpenAI. El uso se factura en tu cuenta de la plataforma de OpenAI, que es distinta de la suscripción a ChatGPT." : {
-      "comment" : "Settings: description of the OpenAI mentor provider"
+    "Usa un modelo descargado en tu Mac con LM Studio u Ollama. Es gratis, funciona sin conexión y no necesita cuenta. Necesita un Mac con Apple Silicon y memoria suficiente para el modelo." : {
+      "comment" : "Settings: description of the local model mentor provider. LM Studio and Ollama are app names."
     },
     "Usar como mentor" : {
       "localizations" : {
@@ -2186,26 +2047,12 @@
         }
       }
     },
-    "Usar un token personal" : {
-
-    },
     "Verificado en tu Mac" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Verified on your Mac"
-          }
-        }
-      }
-    },
-    "Vinculación mediante inicio de sesión oficial." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Connect by signing in with your official account."
           }
         }
       }

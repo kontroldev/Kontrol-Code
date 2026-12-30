@@ -10,7 +10,7 @@ struct SettingsView: View {
     @AppStorage(MentorPreferences.providerKey) private var providerRawValue = MentorProviderKind.appleIntelligence.rawValue
     @State private var showsDeleteConfirmation = false
     /// Se guarda en estado y se refresca al volver a la app: la disponibilidad puede cambiar
-    /// mientras está abierta (p. ej. al activar Apple Intelligence o al guardar una clave).
+    /// mientras está abierta (p. ej. al activar Apple Intelligence o al elegir un modelo local).
     @State private var availabilities: [MentorProviderKind: MentorAvailability] = [:]
     @Environment(\.scenePhase) private var scenePhase
 
@@ -40,20 +40,10 @@ struct SettingsView: View {
                 }
 
                 appleIntelligenceCard
-                ForEach(MentorProviderKind.allCases.filter(\.isRemote)) { kind in
-                    RemoteMentorCard(
-                        kind: kind,
-                        availability: availabilities[kind],
-                        isSelected: selection(for: kind),
-                        credentials: model.credentials,
-                        githubLoginController: kind == .githubModels ? model.githubLogin : nil,
-                        onCredentialsChanged: refreshMentorAvailability
-                    )
-                }
-                laterProviderCard(
-                    title: "Otros proveedores / IA local",
-                    symbol: "cpu",
-                    detail: "Gemini o modelos locales como Ollama."
+                LocalModelCard(
+                    availability: availabilities[.localModel],
+                    isSelected: selection(for: .localModel),
+                    onConfigurationChanged: refreshMentorAvailability
                 )
 
                 toolchainCard
@@ -65,8 +55,6 @@ struct SettingsView: View {
         }
         .navigationTitle("Ajustes")
         .onAppear { refreshMentorAvailability() }
-        // Un login con GitHub puede terminar aunque Ajustes no estuviera visible.
-        .onChange(of: model.githubLogin.completedLogins) { refreshMentorAvailability() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { refreshMentorAvailability() }
         }
@@ -114,8 +102,6 @@ struct SettingsView: View {
         availabilities = Dictionary(uniqueKeysWithValues: MentorProviderKind.allCases.map {
             ($0, model.mentor(for: $0).availability())
         })
-        let github = availabilities[.githubModels] == .available
-        MentorDiagnostics.mentor.info("availability refrescada githubModels=\(github ? "available" : "unavailable", privacy: .public)")
     }
 
     private var availabilityBadge: some View {
@@ -127,29 +113,6 @@ struct SettingsView: View {
             .padding(.vertical, 3)
             .foregroundStyle(isMentorAvailable ? .primary : .secondary)
             .background((isMentorAvailable ? Color.green : Color.secondary).opacity(0.2), in: .capsule)
-    }
-
-    private func laterProviderCard(title: LocalizedStringResource, symbol: String, detail: LocalizedStringResource) -> some View {
-        Card {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: symbol)
-                    .font(.title2)
-                    .frame(width: 44, height: 44)
-                    .background(.quaternary, in: .rect(cornerRadius: 10))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.title3.bold())
-                    Text(detail).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Text("FASE POSTERIOR")
-                    .font(.caption2.weight(.bold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(.quaternary, in: .capsule)
-            }
-        }
-        .accessibilityElement(children: .combine)
     }
 
     private var toolchainCard: some View {

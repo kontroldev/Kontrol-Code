@@ -11,10 +11,11 @@ Kontrol Code funciona **íntegramente en tu Mac**.
 - **Mentor con Apple Intelligence (opcional, desactivado por defecto):** usa el modelo de
   Foundation Models **en el dispositivo**. Recibe el enunciado, tu código (recortado a 6000
   caracteres), el resumen de los tests y la rúbrica, con rutas personales anonimizadas.
-- **Proveedores externos (OpenAI, Anthropic, GitHub Models), opcionales y desactivados por
-  defecto:** solo se usan si guardas tu propia clave de API o token (o inicias sesión con GitHub, que
-  solo concede el permiso de lectura de modelos) y activas ese proveedor como mentor. Al pedir una revisión, la app envía al proveedor elegido **los mismos datos** que a
-  Apple Intelligence (enunciado, código recortado, resumen de tests y rúbrica, sin rutas
-  personales), directamente desde tu Mac y sin pasar por ningún servidor propio. Se aplica la
-  política de privacidad de ese proveedor. Las claves se guardan en el Llavero de macOS y nunca en
-  preferencias ni ficheros; puedes borrarlas desde Ajustes.
+- **Mentor con un modelo local (LM Studio u Ollama), opcional y desactivado por defecto:** la app
+  envía **los mismos datos** que a Apple Intelligence al servidor que indiques en Ajustes (por
+  defecto `http://localhost:1234/v1`). Si el servidor está en tu Mac, nada sale del equipo. Si
+  escribes la dirección de otra máquina, los datos viajan a ella por la red sin cifrar.
+- **Sin claves ni cuentas para el mentor:** la app no guarda claves de API ni tokens.
+- **Mentores retirados:** las versiones anteriores permitían usar ChatGPT (OpenAI) y Claude
+  (Anthropic) con una clave de API, y GitHub Models con un token de GitHub. Al actualizar, la app
+  borra esas claves y tokens del Llavero de macOS.

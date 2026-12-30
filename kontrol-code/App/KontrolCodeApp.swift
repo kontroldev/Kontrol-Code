@@ -16,12 +16,15 @@ struct KontrolCodeApp: App {
             _model = State(initialValue: AppModel(
                 runner: UITestingRunner(),
                 mentor: UITestingMentor(),
-                credentials: InMemoryCredentialStore(),
                 isProgressStorageTemporary: progressStore.isTemporary
             ))
             return
         }
         #endif
+        // ChatGPT y Claude se retiraron (requerían pagar la API) y GitHub Models cerró en julio de 2026:
+        // se limpian sus preferencias y claves.
+        MentorPreferences.removeLegacyProviders()
+        LegacyCredentialCleanup.run()
         _model = State(initialValue: AppModel(isProgressStorageTemporary: progressStore.isTemporary))
     }
 

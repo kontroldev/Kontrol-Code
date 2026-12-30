@@ -48,7 +48,7 @@ La implementación actual incluye:
 - **Pistas progresivas:** recibe orientación sin descubrir directamente la solución.
 - **Seguimiento del progreso:** guarda localmente tu código, tus intentos y los retos completados con SwiftData.
 - **Mentor opcional con Apple Intelligence:** recibe sugerencias y preguntas para reflexionar mediante Foundation Models, en Macs compatibles, sin que tu código salga del dispositivo.
-- **Mentores externos opcionales:** ChatGPT (OpenAI), Claude (Anthropic) o GitHub Models, usando tu propia clave de API o token. Las claves se guardan en el Llavero de macOS. Consulta [Mentor con IA](#mentor-con-ia).
+- **Mentor opcional con un modelo local:** usa un modelo descargado con LM Studio u Ollama, gratis y sin cuenta. Consulta [Mentor con IA](#mentor-con-ia).
 - **Español e inglés:** catálogo disponible en ambos idiomas.
 - **Sin cuentas ni servidor obligatorio:** el aprendizaje básico no depende de una conexión a servicios externos.
 
@@ -78,7 +78,7 @@ Cada reto incluye un enunciado, objetivos, código inicial, pistas, criterios de
 - Git.
 - Una toolchain de Swift 6.0 o posterior para ejecutar los retos.
 - Apple Intelligence es opcional: el mentor requiere un Mac compatible, Apple Intelligence activado y el modelo disponible en el dispositivo.
-- Los mentores externos también son opcionales: necesitan conexión a Internet y una clave de API de OpenAI o Anthropic, o un token personal de GitHub con el permiso `Models: read`.
+- El mentor con modelo local también es opcional: necesita [LM Studio](https://lmstudio.ai) u [Ollama](https://ollama.com) con un modelo descargado.
 
 ### Instalar la app desde una release
 
@@ -122,42 +122,61 @@ La alpha ejecuta código local sin aislamiento completo. Utiliza únicamente có
 
 El mentor es **opcional y está desactivado por defecto**. Los tests y el progreso funcionan siempre sin IA: el mentor aconseja, pero el resultado funcional lo deciden los tests.
 
-Desde **Ajustes → Elige tu mentor** puedes activar uno de estos proveedores (solo uno a la vez):
+Los dos mentores son **gratuitos y se ejecutan en tu Mac**: Kontrol Code es una herramienta de aprendizaje y no debe obligar a pagar una API ni a crear una cuenta para completar la formación. Desde **Ajustes → Elige tu mentor** puedes activar uno de ellos (solo uno a la vez):
 
-| Proveedor | Dónde se ejecuta | Qué necesitas | Modelo por defecto |
-| --- | --- | --- | --- |
-| Apple Intelligence | En tu Mac | Un Mac compatible con Apple Intelligence activado | Modelo del sistema |
-| ChatGPT (OpenAI) | API de OpenAI | [Clave de API de OpenAI](https://platform.openai.com/api-keys) | `gpt-5` |
-| Claude (Anthropic) | API de Anthropic | [Clave de API de Anthropic](https://platform.claude.com/settings/keys) | `claude-opus-5-5` |
-| GitHub Models | API de GitHub Models | Tu cuenta de GitHub (**Iniciar sesión con GitHub**) o un [token personal](https://github.com/settings/personal-access-tokens/new) con el permiso `Models: read` | `openai/gpt-4.1` |
+| Mentor | Dónde se ejecuta | Qué necesitas |
+| --- | --- | --- |
+| Apple Intelligence | En tu Mac, con Foundation Models | Un Mac compatible con Apple Intelligence activado |
+| Modelo local | En tu Mac, con [LM Studio](https://lmstudio.ai) u [Ollama](https://ollama.com) | Un Mac con Apple Silicon, la app abierta con su servidor iniciado y un modelo descargado |
 
-- **Tus claves, tu cuenta:** la app no incluye claves propias ni pasa por ningún servidor intermedio. Las peticiones van directamente desde tu Mac al proveedor y el uso se factura en tu cuenta. Las claves de API de OpenAI y Anthropic son distintas de las suscripciones a ChatGPT y Claude.
-- **Iniciar sesión con GitHub:** la app muestra un código, lo introduces en github.com y GitHub autoriza a Kontrol Code solo con el permiso de lectura de modelos (`Models: read`). No se usa contraseña ni servidor propio. Al cerrar sesión se borra el token del Mac; para revocarlo también en GitHub, usa [Applications → Authorized GitHub Apps](https://github.com/settings/apps/authorizations).
-- **Llavero de macOS:** las claves se guardan en el Llavero, nunca en preferencias ni en ficheros, y puedes borrarlas desde Ajustes.
-- **Mismos datos para todos:** a cualquier proveedor se le envían solo el enunciado, tu código (recortado a 6000 caracteres), el resumen de los tests y la rúbrica, sin rutas personales, y únicamente cuando abres la revisión.
-- **Modelo configurable:** puedes cambiar el modelo de cada proveedor externo en Ajustes.
-- **GitHub Copilot:** Copilot no ofrece una API pública de chat para apps de terceros. Por eso la integración usa GitHub Models, la API oficial de modelos de GitHub, accesible con tu cuenta de GitHub.
+- **Sin cuentas ni claves:** ninguno de los dos necesita registrarse ni guardar claves de API.
+- **Mismos datos para los dos:** solo se usan el enunciado, tu código (recortado a 6000 caracteres), el resumen de los tests y la rúbrica, sin rutas personales, y únicamente cuando abres la revisión.
+- **Tu código no sale del Mac:** con el modelo local, siempre que el servidor sea `localhost`. Si en **Servidor** escribes la dirección de otra máquina, los datos viajan a ella por la red sin cifrar.
 
 Consulta la [política de privacidad](PRIVACY.md) para más detalles.
 
-### Elegir el modelo
+### Usar un modelo local (LM Studio u Ollama)
 
-Cada proveedor externo tiene un campo **Modelo** en su tarjeta de Ajustes. El texto se envía tal cual a la API, sin validarlo: si no existe, la revisión falla con un error HTTP. Si lo dejas vacío se usa el modelo por defecto de la tabla anterior. En GitHub Models el identificador tiene la forma `publicador/modelo` (por ejemplo `openai/gpt-4.1-mini` o `meta/llama-3.3-70b-instruct`); la lista vigente está en el [catálogo de GitHub Models](https://github.com/marketplace/models).
+Kontrol Code se conecta a la API compatible con OpenAI (`/chat/completions`) que ofrecen LM Studio y Ollama; no hace falta MCP ni ningún complemento.
 
-### Añadir otro proveedor de IA
+**Con LM Studio:**
 
-Cualquier servicio con una API de chat compatible con OpenAI (`/chat/completions`) o con la de Anthropic (`/v1/messages`) se añade sin tocar el resto de la app. Los pasos son:
+1. Instala [LM Studio](https://lmstudio.ai) y descarga un modelo. Para revisar código Swift funcionan bien los modelos de código de 7B a 14B parámetros (por ejemplo, de la familia Qwen Coder), según la memoria de tu Mac.
+2. En la pestaña **Developer**, carga el modelo y pulsa **Start Server**.
+3. En Kontrol Code, ve a **Ajustes → Modelo local**. El servidor por defecto es `http://localhost:1234/v1`.
+4. Pulsa **Detectar modelos**, elige el modelo y activa **Usar como mentor**.
 
-1. **Nuevo caso en `MentorProviderKind`** (`Core/Mentor/MentorProviderKind.swift`). Añade el `case` y completa todos los `switch` del fichero: `displayName`, `vendorName`, `remoteAPI`, `endpoint`, `defaultModel` y `credentialHelpURL`. El compilador señala los que falten. Para una API compatible con OpenAI usa `.chatCompletions`; para una como la de Anthropic, `.anthropicMessages`.
-2. **Cabeceras especiales (opcional).** Si el proveedor las exige, añádelas en `RemoteMentor.makeURLRequest` (`Core/Mentor/RemoteMentor.swift`), como ya se hace con `X-GitHub-Api-Version` para GitHub Models. La autenticación por defecto es `Authorization: Bearer <clave>` en `.chatCompletions` y `x-api-key` en `.anthropicMessages`.
-3. **Tarjeta de Ajustes.** En `Features/Settings/RemoteMentorCard.swift` añade el icono (`symbol`) y la descripción (`detail`). La tarjeta aparece sola en **Ajustes → Elige tu mentor** porque `SettingsView` recorre `MentorProviderKind.allCases`.
-4. **Textos.** Añade las cadenas nuevas a `Localizable.xcstrings` en español e inglés.
-5. **Tests.** Añade un caso en `KontrolCodeTests/Mentor/RemoteMentorTests.swift` que compruebe la URL, las cabeceras y el cuerpo de la petición. Los tests usan `HTTPTransport` y `InMemoryCredentialStore`, así que no necesitan red ni Llavero.
-6. **Documentación.** Añade el proveedor a la tabla de arriba y a [PRIVACY.md](PRIVACY.md), porque esos datos salen del Mac hacia un tercero.
+**Con Ollama:**
 
-La clave se guarda en el Llavero con el nombre del caso (`rawValue`) como cuenta, sin cambios adicionales. Un login propio (como el de GitHub) es opcional y requiere un controlador aparte, siguiendo `GitHubLoginController`.
+1. Instala [Ollama](https://ollama.com) y descarga un modelo (`ollama pull <modelo>`).
+2. En **Ajustes → Modelo local**, cambia el servidor a `http://localhost:11434/v1`, pulsa **Detectar modelos** y elige el modelo.
 
-Si el servicio no ofrece ninguna de esas dos APIs, hay que añadir un nuevo valor a `RemoteAPI` y su rama en `makeURLRequest` y en `parseReview`.
+Cualquier otro servidor con una API compatible con OpenAI también funciona: basta con escribir su dirección en **Servidor**.
+
+**Consejos y problemas habituales:**
+
+- Usa `localhost` en la dirección y no `127.0.0.1`: macOS bloquea las conexiones HTTP a direcciones IP sin una excepción de App Transport Security.
+- La primera revisión puede tardar más mientras el modelo se carga en memoria; la app espera hasta 5 minutos.
+- Si la revisión falla con «no tiene el formato esperado», el modelo no ha respetado el formato de respuesta: prueba con un modelo más grande.
+- Si falla con «No se pudo conectar con el servidor local», comprueba que LM Studio u Ollama está abierto y con el servidor iniciado.
+- Para ver el diagnóstico del mentor (nunca incluye tu código ni la respuesta del modelo), ejecuta en Terminal:
+
+  ```bash
+  /usr/bin/log stream --level debug --predicate 'subsystem == "com.kontroldev.KontrolCode"'
+  ```
+
+  Usa la ruta completa: en zsh, `log` a secas es un comando interno distinto.
+
+### Mentores retirados
+
+Las versiones anteriores ofrecían otros mentores que ya no están disponibles:
+
+- **ChatGPT (OpenAI) y Claude (Anthropic):** se retiraron porque obligaban a pagar su API, que se factura aparte de las suscripciones a ChatGPT y Claude.
+- **GitHub Models:** GitHub [cerró el servicio el 30 de julio de 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Copilot no ofrece una API que puedan usar apps de terceros.
+
+Al actualizar, la app borra del Llavero las claves y tokens que guardaban esos mentores y, si uno de ellos estaba activo, desactiva el mentor para que elijas otro en Ajustes.
+
+Si propones un mentor nuevo, debe ser gratuito para el alumno y respetar los mismos datos mínimos. El código está en `Core/Mentor/` (`MentorProvider`, `LocalModelMentor`) y su tarjeta de Ajustes en `Features/Settings/`. Los tests de `KontrolCodeTests/Mentor/` usan `HTTPTransport` para simular el servidor, así que no necesitan red.
 
 ## Tecnologías
 
@@ -170,8 +189,7 @@ Kontrol Code apuesta por el ecosistema nativo de Apple, sin dependencias externa
 | [AppKit](https://developer.apple.com/documentation/appkit) | Editor de código e integración con el sistema. |
 | [SwiftData](https://developer.apple.com/xcode/swiftdata/) | Persistencia local del código y el progreso. |
 | [Foundation Models](https://developer.apple.com/documentation/foundationmodels) | Mentor educativo con el modelo de Apple Intelligence en el dispositivo. |
-| [URLSession](https://developer.apple.com/documentation/foundation/urlsession) | Conexión con los mentores externos (OpenAI, Anthropic y GitHub Models), sin SDK de terceros. |
-| [Keychain Services](https://developer.apple.com/documentation/security/keychain-services) | Almacenamiento seguro de las claves de API de los mentores externos. |
+| [URLSession](https://developer.apple.com/documentation/foundation/urlsession) | Conexión con el servidor local del mentor (LM Studio u Ollama), sin SDK de terceros. |
 | [Swift Testing](https://developer.apple.com/xcode/swift-testing/) | Pruebas unitarias, del catálogo y de las soluciones. |
 | [Swift Package Manager](https://www.swift.org/documentation/package-manager/) | Creación y ejecución de los paquetes temporales de validación. |
 | [XCTest](https://developer.apple.com/documentation/xctest) | Pruebas de interfaz de usuario. |
@@ -191,7 +209,7 @@ flowchart TD
     F --> G["Resultados y diagnóstico"]
     G --> A
     G -. "Mentor opcional" .-> H["Apple Intelligence · Foundation Models"]
-    G -. "Mentor opcional (tu clave)" .-> I["OpenAI · Anthropic · GitHub Models"]
+    G -. "Mentor opcional" .-> I["Modelo local · LM Studio u Ollama"]
 ```
 
 ### Estructura del proyecto
@@ -206,7 +224,7 @@ kontrol-code/             # Código de la aplicación
 ├── Core/
 │   ├── Challenges/       # Catálogo y validación de retos
 │   ├── Markdown/         # Procesamiento de contenido
-│   ├── Mentor/           # Mentor educativo (Apple Intelligence y proveedores externos)
+│   ├── Mentor/           # Mentor educativo (Apple Intelligence y modelo local)
 │   ├── Progress/         # Persistencia y reglas de progreso
 │   └── Runner/           # Compilación y ejecución local
 ├── Features/             # Pantallas y componentes
@@ -234,6 +252,13 @@ xcodebuild -project kontrol-code.xcodeproj \
   test
 ```
 
+> [!WARNING]
+> **Problema conocido:** con el formato actual del proyecto (`project.xcproj`), Xcode no lee el test plan `kontrol-code.xctestplan`: **⌘U** no encuentra tests y `xcodebuild test` falla con «the test plan could not be read». Mientras se corrige, puedes comprobar al menos que los tests compilan:
+>
+> ```bash
+> xcodebuild build -project kontrol-code.xcodeproj -target KontrolCodeTests -configuration Debug
+> ```
+
 Si tienes varias instalaciones de Xcode, asegúrate de seleccionar la correcta. Los comandos presuponen que la firma, la toolchain y el entorno de Xcode están configurados. La ejecución completa de la suite y sus resultados deberán verificarse antes de cada release.
 
 Las pruebas de integración comprueban que la solución de referencia supera los tests y que el código inicial no los supera todavía. No reduzcas o elimines comprobaciones válidas para conseguir resultados satisfactorios.
@@ -242,7 +267,7 @@ Las pruebas de integración comprueban que la solución de referencia supera los
 
 - El código y el progreso del alumno se almacenan localmente con SwiftData.
 - No se requiere cuenta ni se ha implementado un servidor propio ni analíticas.
-- El mentor de Apple Intelligence está desactivado por defecto y utiliza el modelo del dispositivo cuando está disponible.
+- El mentor está desactivado por defecto. Apple Intelligence utiliza el modelo del dispositivo y el modelo local, el servidor de LM Studio u Ollama que indiques; ninguno necesita cuenta ni claves de API.
 - El motor de ejecución aplica límites de tiempo y utiliza un entorno reducido para los procesos de compilación y pruebas.
 
 > [!WARNING]
@@ -258,7 +283,7 @@ Si descubres una vulnerabilidad, comunícala de forma privada mediante un aviso 
 | --- | --- | --- |
 | Base de la aplicación | App nativa, editor, catálogo, ejecución y progreso. | Implementado |
 | Ruta de aprendizaje | 20 retos en español e inglés. | Implementado; procedencia pendiente de revisión |
-| Mentor educativo | Integración opcional con Foundation Models. | Implementado |
+| Mentor educativo | Integración opcional con Foundation Models y con modelos locales (LM Studio u Ollama). | Implementado |
 | Calidad y seguridad | Validación de pruebas, accesibilidad y aislamiento de ejecución. | En curso |
 | Crecimiento de la comunidad | Nuevos retos, documentación y mejoras de los colaboradores. | Abierto a propuestas |
 

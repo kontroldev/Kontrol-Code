@@ -21,10 +21,6 @@ final class AppModel {
     private(set) var runningChallengeID: String?
 
     let runner: any ChallengeRunning
-    /// Claves de los proveedores externos (Llavero en la app real).
-    let credentials: any CredentialStore
-    /// Inicio de sesión con GitHub; vive aquí para que no dependa del ciclo de vida de las vistas.
-    let githubLogin: GitHubLoginController
     /// Mentor fijo para tests: si existe, sustituye a cualquier proveedor.
     private let mentorOverride: (any MentorProvider)?
 
@@ -36,14 +32,11 @@ final class AppModel {
     init(
         runner: any ChallengeRunning = ChallengeRunner(workspaceRoot: ChallengeRunner.defaultWorkspaceRoot()),
         mentor: (any MentorProvider)? = nil,
-        credentials: any CredentialStore = KeychainCredentialStore(),
         isProgressStorageTemporary: Bool = false,
         catalogLoader: () throws -> ChallengeCatalog = { try ChallengeCatalogLoader.load() }
     ) {
         self.runner = runner
         self.mentorOverride = mentor
-        self.credentials = credentials
-        self.githubLogin = GitHubLoginController(credentials: credentials)
         self.isProgressStorageTemporary = isProgressStorageTemporary
         do {
             catalog = try catalogLoader()
@@ -69,11 +62,15 @@ final class AppModel {
 
     var isRunning: Bool { runningChallengeID != nil }
 
-    /// Mentor de un proveedor, con el modelo configurado en Ajustes.
+    /// Mentor de un proveedor, con la configuración de Ajustes.
     func mentor(for kind: MentorProviderKind) -> any MentorProvider {
         if let mentorOverride { return mentorOverride }
-        guard kind.isRemote else { return AppleIntelligenceMentor() }
-        return RemoteMentor(kind: kind, model: MentorPreferences.model(for: kind), credentials: credentials)
+        switch kind {
+        case .appleIntelligence:
+            return AppleIntelligenceMentor()
+        case .localModel:
+            return LocalModelMentor(model: MentorPreferences.localModel(), baseURL: MentorPreferences.localBaseURL())
+        }
     }
 
     /// Ejecuta los tests de un reto. Solo se permite una ejecución a la vez.
